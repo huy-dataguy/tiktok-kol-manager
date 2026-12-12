@@ -26,7 +26,10 @@ async function createApp(): Promise<NestFastifyApplication> {
 
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter({ trustProxy: true, disableRequestLogging: true }),
+    // skipMiddie: the app only uses Fastify plugins, never Express-style
+    // `app.use()` middleware. Registering @fastify/middie pulls an ESM-only
+    // path-to-regexp that Vercel's Node loader cannot require().
+    new FastifyAdapter({ trustProxy: true, skipMiddie: true } as never),
     { logger: ['error', 'warn'] },
   );
 

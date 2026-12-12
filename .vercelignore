@@ -1,0 +1,12 @@
+# Files that must never be uploaded by `vercel deploy` from this machine.
+node_modules/
+/dtk/
+logs/
+.runtime/
+backups/
+data/
+.env
+.env.*
+!.env.example
+apps/*/dist/
+apps/*/node_modules/
