@@ -1,0 +1,956 @@
+[
+  {
+    "name": "Đan Thy",
+    "handle": "@thybui.__",
+    "category": "Thời trang",
+    "followers": 16600000,
+    "bio": "Biến hình/makeup/thời trang, trend biến hình viral",
+    "tiktok_url": "https://www.tiktok.com/@thybui.__",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Vũ Ngọc Sơn",
+    "handle": "@drson91",
+    "category": "Sức khỏe & thực phẩm chức năng",
+    "followers": 10100000,
+    "bio": "Trị liệu cơ xương khớp, vật lý trị liệu, hướng dẫn tập luyện và chăm sóc sức khỏe.",
+    "tiktok_url": "https://www.tiktok.com/@drson91",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Kiên Review",
+    "handle": "@kienthanhle90",
+    "category": "Công nghệ",
+    "followers": 8900000,
+    "bio": "Review chân thật 'không ngại nói thật', tự mua bằng tiền túi; review điện thoại, đồ gia dụng, đồ công nghệ",
+    "tiktok_url": "https://www.tiktok.com/@kienthanhle90",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Duy Thẩm",
+    "handle": "@duyyy.real.channel",
+    "category": "Công nghệ",
+    "followers": 8400000,
+    "bio": "Review smartphone, laptop, tablet, smartwatch",
+    "tiktok_url": "https://www.tiktok.com/@duyyy.real.channel",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Babykopo Home",
+    "handle": "@babykopohome",
+    "category": "Mẹ và bé",
+    "followers": 6700000,
+    "bio": "Review đồ ăn, đồ dùng gia đình, món cho bé",
+    "tiktok_url": "https://www.tiktok.com/@babykopohome",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hoshi Phan",
+    "handle": "@hoshiphan",
+    "category": "F&B",
+    "followers": 6000000,
+    "bio": "Đầu bếp chuyên ẩm thực Nhật: sushi/sashimi, ASMR nấu ăn; Học viện Ẩm thực Kamiya",
+    "tiktok_url": "https://www.tiktok.com/@hoshiphan",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Võ Hà Linh",
+    "handle": "@halinhofficial",
+    "category": "Mỹ phẩm",
+    "followers": 5600000,
+    "bio": "Review mỹ phẩm chân thật, khen chê rõ ràng; livestream bán hàng",
+    "tiktok_url": "https://www.tiktok.com/@halinhofficial",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tạ Công Bằng",
+    "handle": "@tacongbang2000",
+    "category": "F&B",
+    "followers": 5000000,
+    "bio": "Nấu ăn miền Tây dân dã cùng bà nội, ẩm thực gia đình hài hước, gần gũi",
+    "tiktok_url": "https://www.tiktok.com/@tacongbang2000",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Triệu Di Tú Nè",
+    "handle": "@trieuditu2512",
+    "category": "F&B",
+    "followers": 4800000,
+    "bio": "Review ẩm thực",
+    "tiktok_url": "https://www.tiktok.com/@trieuditu2512",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Quan Không Gờ",
+    "handle": "@quankhonggo",
+    "category": "F&B",
+    "followers": 4700000,
+    "bio": "Review quán ăn, series ẩm thực nhân văn; series 100 chợ quê",
+    "tiktok_url": "https://www.tiktok.com/@quankhonggo",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Đàm Đức Review",
+    "handle": "@damduc.review",
+    "category": "Gia dụng",
+    "followers": 3800000,
+    "bio": "Review đồ gia dụng, đồ dùng tiện ích và ẩm thực/trải nghiệm (bánh trứng kiến Cao Bằng, kẹo marshmallow, bánh mướt Buôn Mê Thuột).",
+    "tiktok_url": "https://www.tiktok.com/@damduc.review",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hoàng Lam Foodie",
+    "handle": "@hoanglam.foodie",
+    "category": "F&B",
+    "followers": 3800000,
+    "bio": "Review ẩm thực, mukbang, trải nghiệm quán ăn",
+    "tiktok_url": "https://www.tiktok.com/@hoanglam.foodie",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Khoai Lang Thang",
+    "handle": "@khoailangthang",
+    "category": "F&B",
+    "followers": 3700000,
+    "bio": "Street food và du lịch 3 miền",
+    "tiktok_url": "https://www.tiktok.com/@khoailangthang",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Cao Hoàng Mẫn",
+    "handle": "@manhoangcao",
+    "category": "F&B",
+    "followers": 3300000,
+    "bio": "Mukbang/review ẩm thực mẹ–bé cùng bé Coca (manmanvlogs); lifestyle vlogger review food/beauty/travel",
+    "tiktok_url": "https://www.tiktok.com/@manhoangcao",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tiểu Màn Thầu",
+    "handle": "@tieumanthaune",
+    "category": "F&B",
+    "followers": 3300000,
+    "bio": "Review ẩm thực, nói chuyện gần gũi",
+    "tiktok_url": "https://www.tiktok.com/@tieumanthaune",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Pít Ham Ăn",
+    "handle": "@eatwpeach",
+    "category": "F&B",
+    "followers": 3000000,
+    "bio": "Food tour đường phố, review hài hước",
+    "tiktok_url": "https://www.tiktok.com/@eatwpeach",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Mẹ Hương Hương",
+    "handle": "@mehuonghuong",
+    "category": "Mẹ và bé",
+    "followers": 2900000,
+    "bio": "Mẹ chồng U60 dạy con dâu nấu ăn, mẹo vặt gia đình và ứng xử mẹ chồng – nàng dâu",
+    "tiktok_url": "https://www.tiktok.com/@mehuonghuong",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Melon nè",
+    "handle": "@melon.228",
+    "category": "Gia dụng",
+    "followers": 2900000,
+    "bio": "Đồ dùng bếp, đời sống gia đình, livestream đồ gia dụng",
+    "tiktok_url": "https://www.tiktok.com/@melon.228",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tuấn Ngọc đây!",
+    "handle": "@tuanngocday",
+    "category": "Công nghệ",
+    "followers": 2800000,
+    "bio": "Kể chuyện công nghệ, phân tích ưu/nhược điểm",
+    "tiktok_url": "https://www.tiktok.com/@tuanngocday",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ông Anh Thích Nấu Ăn",
+    "handle": "@genjadao",
+    "category": "F&B",
+    "followers": 2800000,
+    "bio": "Nấu ăn và review món ăn",
+    "tiktok_url": "https://www.tiktok.com/@genjadao",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Gia Đình Nhà Su",
+    "handle": "@le.thi.kieu.trang88",
+    "category": "Mẹ và bé",
+    "followers": 2700000,
+    "bio": "Vlog gia đình, khoảnh khắc con cái, đời sống gia đình",
+    "tiktok_url": "https://www.tiktok.com/@le.thi.kieu.trang88",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Fansie Family",
+    "handle": "@befansie",
+    "category": "Mẹ và bé",
+    "followers": 2600000,
+    "bio": "Gia đình 3 người (ba, mẹ, bé Lisa) nhảy múa theo trend, vlog đời sống gia đình vui nhộn",
+    "tiktok_url": "https://www.tiktok.com/@befansie",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hải Đăng Review",
+    "handle": "@haidangrevieww",
+    "category": "F&B",
+    "followers": 2500000,
+    "bio": "Review đồ ăn/món hot TikTok, mukbang và thử thách vị giác",
+    "tiktok_url": "https://www.tiktok.com/@haidangrevieww",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Lương Quỳnh Như",
+    "handle": "@luongquynhnhu148",
+    "category": "Thời trang",
+    "followers": 2500000,
+    "bio": "Makeup, beauty, lifestyle, shopping/affiliate (nghiêng beauty/lifestyle, không phải try-on thuần túy)",
+    "tiktok_url": "https://www.tiktok.com/@luongquynhnhu148",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Dương Dê Reviewer",
+    "handle": "@duongdeofficial",
+    "category": "Công nghệ",
+    "followers": 2500000,
+    "bio": "Review smartphone, tai nghe, laptop",
+    "tiktok_url": "https://www.tiktok.com/@duongdeofficial",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Nguyễn Thị Kim Xuyến",
+    "handle": "@chanhbeauty93",
+    "category": "Mỹ phẩm",
+    "followers": 2400000,
+    "bio": "Review mỹ phẩm, livestream bán mỹ phẩm, chủ thương hiệu Chảnh Beauty; đề cử TikTok Awards Đông Nam Á 2026 (TikTok Shop Creator of the Year)",
+    "tiktok_url": "https://www.tiktok.com/@chanhbeauty93",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Thủng Long Family",
+    "handle": "@thunglongfamily",
+    "category": "Gia dụng",
+    "followers": 2300000,
+    "bio": "Chuyện gia đình, chăm sóc nhà cửa, quảng cáo lồng ghép",
+    "tiktok_url": "https://www.tiktok.com/@thunglongfamily",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Quân Bùi",
+    "handle": "@quan.buii",
+    "category": "Thể thao & Fitness",
+    "followers": 2300000,
+    "bio": "Pole dance chuyên nghiệp, vận động viên vàng múa cột quốc tế, dạy múa cột.",
+    "tiktok_url": "https://www.tiktok.com/@quan.buii",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Trí Phan",
+    "handle": "@saigonspringroll",
+    "category": "F&B",
+    "followers": 2200000,
+    "bio": "Nấu ăn healthy/eat-clean và ăn uống lành mạnh cho dân tập gym, kèm review quán ăn",
+    "tiktok_url": "https://www.tiktok.com/@saigonspringroll",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Huyền Phi",
+    "handle": "@huyenphi_97",
+    "category": "F&B",
+    "followers": 2200000,
+    "bio": "Đặc sản miền Tây (dừa sáp, mứt chùm ruột, pate), nấu ăn dân dã và livestream bán nông sản",
+    "tiktok_url": "https://www.tiktok.com/@huyenphi_97",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Poppy Nguyễn",
+    "handle": "@poppyyy0101",
+    "category": "Thể thao & Fitness",
+    "followers": 2100000,
+    "bio": "Dạy nhảy tại Hà Nội: K-pop dance, dance fitness, lớp nhảy tuyển sinh.",
+    "tiktok_url": "https://www.tiktok.com/@poppyyy0101",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Sammy",
+    "handle": "@sammy.becool",
+    "category": "F&B",
+    "followers": 2100000,
+    "bio": "Hướng dẫn nấu ăn đơn giản, review món ăn",
+    "tiktok_url": "https://www.tiktok.com/@sammy.becool",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tú Mai",
+    "handle": "@tuhuyenvlog",
+    "category": "Mẹ và bé",
+    "followers": 2000000,
+    "bio": "Vlog gia đình, vợ chồng – con cái, nấu ăn gia đình",
+    "tiktok_url": "https://www.tiktok.com/@tuhuyenvlog",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Gia đình Truyền Hình",
+    "handle": "@giadinhtruyenhinh",
+    "category": "Mẹ và bé",
+    "followers": 1900000,
+    "bio": "Vlog gia đình, khoảnh khắc con cái, nội dung gia đình truyền hình",
+    "tiktok_url": "https://www.tiktok.com/@giadinhtruyenhinh",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hà Cooking",
+    "handle": "@bepnhano",
+    "category": "F&B",
+    "followers": 1800000,
+    "bio": "Hướng dẫn nấu ăn bữa cơm gia đình, công thức và mẹo bếp núc",
+    "tiktok_url": "https://www.tiktok.com/@bepnhano",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Kim Khánh Nè",
+    "handle": "@vitaminkk",
+    "category": "F&B",
+    "followers": 1800000,
+    "bio": "Review ẩm thực",
+    "tiktok_url": "https://www.tiktok.com/@vitaminkk",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Khải Khám Phá",
+    "handle": "@khaikhampha",
+    "category": "F&B",
+    "followers": 1700000,
+    "bio": "Review quán ăn/food tour; series \"Sao Ăn Gì Khải Ăn Đó\"",
+    "tiktok_url": "https://www.tiktok.com/@khaikhampha",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Châu Muối",
+    "handle": "@chau_muoi",
+    "category": "Gia dụng",
+    "followers": 1600000,
+    "bio": "Nấu ăn, review đồ gia dụng/nội thất nhà bếp, trang trí nhà cửa (Top 5 KOC Vietnam 2022)",
+    "tiktok_url": "https://www.tiktok.com/@chau_muoi",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Puta Ăn Gì",
+    "handle": "@putaangi",
+    "category": "F&B",
+    "followers": 1500000,
+    "bio": "Review ẩm thực chân thực, thử thách đồ ăn, từ đường phố đến nhà hàng",
+    "tiktok_url": "https://www.tiktok.com/@putaangi",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ăn Sập Hà Nội",
+    "handle": "@ansaphanoi",
+    "category": "F&B",
+    "followers": 1500000,
+    "bio": "Review quán ăn Hà Nội chân thực",
+    "tiktok_url": "https://www.tiktok.com/@ansaphanoi",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Em bé nói tiếng Anh MinHee",
+    "handle": "@growwithminhee",
+    "category": "Giáo dục & kỹ năng/sách",
+    "followers": 1500000,
+    "bio": "Giáo dục sớm, song ngữ cho trẻ: bé nói tiếng Anh, thử thách phát âm, đời sống gia đình song ngữ.",
+    "tiktok_url": "https://www.tiktok.com/@growwithminhee",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ông Giáo Review",
+    "handle": "@onggiaoreview",
+    "category": "Gia dụng",
+    "followers": 1400000,
+    "bio": "Review điềm đạm các sản phẩm hot/gia dụng/nhà cửa để người xem tham khảo trước khi mua",
+    "tiktok_url": "https://www.tiktok.com/@onggiaoreview",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "duybest",
+    "handle": "@duybestvo",
+    "category": "F&B",
+    "followers": 1300000,
+    "bio": "Nội dung ẩm thực",
+    "tiktok_url": "https://www.tiktok.com/@duybestvo",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tạp Hóa PewPew",
+    "handle": "@realpewpew",
+    "category": "Gia dụng",
+    "followers": 1300000,
+    "bio": "Review đồ gia dụng và đồ công nghệ tiện ích (sạc Anker Nano 45W, chăn lạnh M2T, ghế công thái học Deli)",
+    "tiktok_url": "https://www.tiktok.com/@realpewpew",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tuyền Saphia",
+    "handle": "@tuyensaphia_92",
+    "category": "F&B",
+    "followers": 1300000,
+    "bio": "Nấu ăn truyền thống/hiện đại, video nấu nướng mộc mạc tại nhà",
+    "tiktok_url": "https://www.tiktok.com/@tuyensaphia_92",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Vũ Thái Bình",
+    "handle": "@bbskincare1",
+    "category": "Mỹ phẩm",
+    "followers": 1200000,
+    "bio": "Review skincare, test kem chống nắng/tẩy trang/kem dưỡng, livestream bán hàng",
+    "tiktok_url": "https://www.tiktok.com/@bbskincare1",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Vinh Tech",
+    "handle": "@vinhtech",
+    "category": "Công nghệ",
+    "followers": 1200000,
+    "bio": "Mẹo công nghệ, ứng dụng/website hữu ích, dùng thử và đánh giá sản phẩm viral trên mạng",
+    "tiktok_url": "https://www.tiktok.com/@vinhtech",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hoàng Thạch",
+    "handle": "@hoangthachhh",
+    "category": "Mỹ phẩm",
+    "followers": 1200000,
+    "bio": "Makeup artist/beauty boy: hướng dẫn trang điểm từ cơ bản đến nâng cao, mẹo dưỡng da, review mỹ phẩm",
+    "tiktok_url": "https://www.tiktok.com/@hoangthachhh",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Salim",
+    "handle": "@salimhwg",
+    "category": "Mẹ và bé",
+    "followers": 1200000,
+    "bio": "Cuộc sống gia đình, chăm con",
+    "tiktok_url": "https://www.tiktok.com/@salimhwg",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Long Khoa Học",
+    "handle": "@longkhoahoc",
+    "category": "Gia dụng",
+    "followers": 1100000,
+    "bio": "Kiểm chứng thực tế robot hút bụi, máy lau nhà và đồ gia dụng công nghệ (MOVA V50 Ultra, Roborock F25, Dreame H14 Ultra)",
+    "tiktok_url": "https://www.tiktok.com/@longkhoahoc",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Duy Luân Dễ Thương",
+    "handle": "@duyluandethuong",
+    "category": "Công nghệ",
+    "followers": 1100000,
+    "bio": "Review điện thoại, laptop, thiết bị thông minh, dễ hiểu",
+    "tiktok_url": "https://www.tiktok.com/@duyluandethuong",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Huỳnh Đăng Thông",
+    "handle": "@huynhdangthong",
+    "category": "Mỹ phẩm",
+    "followers": 1100000,
+    "bio": "Beauty blogger: review skincare/nước hoa, livestream mỹ phẩm (khách live LANEIGE 05/11/2026)",
+    "tiktok_url": "https://www.tiktok.com/@huynhdangthong",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hà Nội Ăn Gì ?",
+    "handle": "@hanoiangi",
+    "category": "F&B",
+    "followers": 1000000,
+    "bio": "Review quán ăn, món ăn Hà Nội",
+    "tiktok_url": "https://www.tiktok.com/@hanoiangi",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Travip",
+    "handle": "@travip",
+    "category": "Du lịch & trải nghiệm",
+    "followers": 1000000,
+    "bio": "Travel vlog: mẹo du lịch, trải nghiệm điểm đến, đời sống trên máy bay",
+    "tiktok_url": "https://www.tiktok.com/@travip",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "AnhEm TV",
+    "handle": "@anhemtv.vn",
+    "category": "Công nghệ",
+    "followers": 992700,
+    "bio": "Review công nghệ vui vẻ, dễ hiểu",
+    "tiktok_url": "https://www.tiktok.com/@anhemtv.vn",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Góc của Rư",
+    "handle": "@goc.cua.ru",
+    "category": "Mỹ phẩm",
+    "followers": 961740,
+    "bio": "Review mỹ phẩm, làm đẹp, swatch son, chăm sóc da",
+    "tiktok_url": "https://www.tiktok.com/@goc.cua.ru",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Mỏ Khoét Hà Nội",
+    "handle": "@mokhoet_hanoi",
+    "category": "F&B",
+    "followers": 919600,
+    "bio": "Review quán ăn Hà Nội và các vùng miền, dẫn chuyện hài hước",
+    "tiktok_url": "https://www.tiktok.com/@mokhoet_hanoi",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Nguyễn Sang Review",
+    "handle": "@nguyensang.review",
+    "category": "Công nghệ",
+    "followers": 878000,
+    "bio": "Đánh giá thiết bị công nghệ, phụ kiện tiện ích",
+    "tiktok_url": "https://www.tiktok.com/@nguyensang.review",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hoài Decor",
+    "handle": "@hoai_decor",
+    "category": "Gia dụng",
+    "followers": 842200,
+    "bio": "DIY decor hệ nghèo, mô hình trang trí",
+    "tiktok_url": "https://www.tiktok.com/@hoai_decor",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "ngockhanhday",
+    "handle": "@ngockhanhday",
+    "category": "Mẹ và bé",
+    "followers": 762300,
+    "bio": "Review sản phẩm mẹ và bé",
+    "tiktok_url": "https://www.tiktok.com/@ngockhanhday",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Bino chém tiếng Anh",
+    "handle": "@binochemtienganh",
+    "category": "Giáo dục & kỹ năng/sách",
+    "followers": 739300,
+    "bio": "Tiếng Anh giao tiếp hài hước, sửa lỗi phát âm, tips học tiếng Anh; tác giả sách 'Chém tiếng Anh không cần động não' (tên thật Vũ Vi Bình theo REVU)",
+    "tiktok_url": "https://www.tiktok.com/@binochemtienganh",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Loan Hoàng — Gia đình Cam Cam",
+    "handle": "@giadinhcamcam",
+    "category": "Mẹ và bé",
+    "followers": 726300,
+    "bio": "Daily vlog gia đình, chăm con, nấu ăn gia đình",
+    "tiktok_url": "https://www.tiktok.com/@giadinhcamcam",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Uyên có chồng rồi",
+    "handle": "@uyenhanna2810",
+    "category": "Mỹ phẩm",
+    "followers": 662800,
+    "bio": "Review mỹ phẩm, làm đẹp",
+    "tiktok_url": "https://www.tiktok.com/@uyenhanna2810",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Call Me Duy",
+    "handle": "@justvuduy16",
+    "category": "Mỹ phẩm",
+    "followers": 661700,
+    "bio": "Skincare routine, phân tích thành phần",
+    "tiktok_url": "https://www.tiktok.com/@justvuduy16",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Le Pa Da",
+    "handle": "@mr.lepada",
+    "category": "Du lịch & trải nghiệm",
+    "followers": 661300,
+    "bio": "Du lịch trải nghiệm: review resort/villa, điểm đến trong và ngoài nước (Hồ Tràm, Tây An - Binh Mã Dũng)",
+    "tiktok_url": "https://www.tiktok.com/@mr.lepada",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Sơn Sovo",
+    "handle": "@sonsovo.review",
+    "category": "Gia dụng",
+    "followers": 656300,
+    "bio": "Review đồ gia dụng, mẹ và bé, mẹo chọn đồ tiết kiệm",
+    "tiktok_url": "https://www.tiktok.com/@sonsovo.review",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ăn Chơi Điệu Nghệ",
+    "handle": "@anchoidieunghe",
+    "category": "F&B",
+    "followers": 593900,
+    "bio": "Ẩm thực đường phố và nhà hàng Sài Gòn",
+    "tiktok_url": "https://www.tiktok.com/@anchoidieunghe",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Trang Lou",
+    "handle": "@xoaifam",
+    "category": "Mẹ và bé",
+    "followers": 593500,
+    "bio": "Đời sống gia đình, chăm 2 bé Xoài và Dừa",
+    "tiktok_url": "https://www.tiktok.com/@xoaifam",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "FasTrack IELTS",
+    "handle": "@fastrackielts",
+    "category": "Giáo dục & kỹ năng/sách",
+    "followers": 585300,
+    "bio": "Luyện thi IELTS 4 kỹ năng, cập nhật thay đổi đề thi IELTS 2026 (Listening, Writing Task 2)",
+    "tiktok_url": "https://www.tiktok.com/@fastrackielts",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Trinh Meow",
+    "handle": "@trinhmeow.vlogger",
+    "category": "Mỹ phẩm",
+    "followers": 550800,
+    "bio": "Review skincare, mỹ phẩm, routine chăm da",
+    "tiktok_url": "https://www.tiktok.com/@trinhmeow.vlogger",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "mesamreview",
+    "handle": "@mesamreview",
+    "category": "Mẹ và bé",
+    "followers": 539400,
+    "bio": "Review sản phẩm mẹ và bé",
+    "tiktok_url": "https://www.tiktok.com/@mesamreview",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ăn Gì Thương Ơi",
+    "handle": "@angithuongoi",
+    "category": "F&B",
+    "followers": 498900,
+    "bio": "Review đồ ăn",
+    "tiktok_url": "https://www.tiktok.com/@angithuongoi",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "thegioimebimsua",
+    "handle": "@thegioimebimsua",
+    "category": "Mẹ và bé",
+    "followers": 486700,
+    "bio": "Review sản phẩm mẹ và bé",
+    "tiktok_url": "https://www.tiktok.com/@thegioimebimsua",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ninh Tito",
+    "handle": "@ninhtito",
+    "category": "F&B",
+    "followers": 455000,
+    "bio": "Kể chuyện ẩm thực Việt Nam",
+    "tiktok_url": "https://www.tiktok.com/@ninhtito",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Yên Đan",
+    "handle": "@yendan7",
+    "category": "Mỹ phẩm",
+    "followers": 444300,
+    "bio": "Thử kem chống nắng, toner, thử thách làm đẹp",
+    "tiktok_url": "https://www.tiktok.com/@yendan7",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hana Giang Anh",
+    "handle": "@hanagianganhh",
+    "category": "Thể thao & Fitness",
+    "followers": 434800,
+    "bio": "Tập gym, dáng Slim-fit, sức khỏe cơ sàn chậu (Kegel), dinh dưỡng thể hình. Handle thật là @hanagianganhh (2 chữ h); @hanagianganh (1 chữ h) là tài khoản khác, 7 fl/0 video.",
+    "tiktok_url": "https://www.tiktok.com/@hanagianganhh",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Nguyễn Hồng Vân Anh",
+    "handle": "@van.anhng_",
+    "category": "Thời trang",
+    "followers": 426700,
+    "bio": "Đầm váy, phối đồ nhẹ nhàng, thanh lịch",
+    "tiktok_url": "https://www.tiktok.com/@van.anhng_",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Nhà Mom Tuyền",
+    "handle": "@nhamomtuyen",
+    "category": "Mẹ và bé",
+    "followers": 406900,
+    "bio": "Cuộc sống gia đình, review trải nghiệm sản phẩm gia đình",
+    "tiktok_url": "https://www.tiktok.com/@nhamomtuyen",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Chan La Cà",
+    "handle": "@hi.chanlaca",
+    "category": "Du lịch & trải nghiệm",
+    "followers": 403800,
+    "bio": "Du lịch trải nghiệm, khám phá văn hóa địa phương (Ấn Độ, Việt Nam).",
+    "tiktok_url": "https://www.tiktok.com/@hi.chanlaca",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "HàMyy",
+    "handle": "@hamyyng",
+    "category": "Mỹ phẩm",
+    "followers": 373400,
+    "bio": "Review makeup/skincare: cushion YSL, combo dưỡng da PDRN, makeup",
+    "tiktok_url": "https://www.tiktok.com/@hamyyng",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ăn Sập Sài Gòn",
+    "handle": "@ansapsaigon",
+    "category": "F&B",
+    "followers": 371500,
+    "bio": "Food trip từng quận ở TP HCM, review quán Sài Gòn chân thực",
+    "tiktok_url": "https://www.tiktok.com/@ansapsaigon",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Bim Nguyễn",
+    "handle": "@bimnguyen58",
+    "category": "Thời trang",
+    "followers": 330100,
+    "bio": "Phối đồ, styling, thời trang góc nghệ thuật",
+    "tiktok_url": "https://www.tiktok.com/@bimnguyen58",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tony Phùng",
+    "handle": "@tonyphungrv",
+    "category": "Công nghệ",
+    "followers": 322700,
+    "bio": "Review công nghệ mộc mạc, dễ hiểu",
+    "tiktok_url": "https://www.tiktok.com/@tonyphungrv",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Gia đình PTTC",
+    "handle": "@giadinhpttc",
+    "category": "Mẹ và bé",
+    "followers": 306100,
+    "bio": "Vlog gia đình 4 người 2 thế hệ; series 'Bố Tâm dạy mình'; có video hợp tác nhãn hàng (Hatari).",
+    "tiktok_url": "https://www.tiktok.com/@giadinhpttc",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "mecoolnaugi888",
+    "handle": "@mecoolnaugi888",
+    "category": "Gia dụng",
+    "followers": 290100,
+    "bio": "Nội dung đồ dùng gia đình",
+    "tiktok_url": "https://www.tiktok.com/@mecoolnaugi888",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Mai Trinh Hồ",
+    "handle": "@mai.trinh.h",
+    "category": "Mỹ phẩm",
+    "followers": 283200,
+    "bio": "Review makeup, hướng dẫn trang điểm, anti mỹ phẩm kém chất lượng",
+    "tiktok_url": "https://www.tiktok.com/@mai.trinh.h",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Tettanic",
+    "handle": "@tettanic",
+    "category": "Thời trang",
+    "followers": 268500,
+    "bio": "Review thời trang",
+    "tiktok_url": "https://www.tiktok.com/@tettanic",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Nguyen Newin",
+    "handle": "@nguyennewin",
+    "category": "Mỹ phẩm",
+    "followers": 266400,
+    "bio": "Người mẫu/influencer beauty + fashion/lifestyle: makeup tone hồng, unbox Dior",
+    "tiktok_url": "https://www.tiktok.com/@nguyennewin",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Nga.trik",
+    "handle": "@nga.trik",
+    "category": "Thời trang",
+    "followers": 244100,
+    "bio": "Review thời trang",
+    "tiktok_url": "https://www.tiktok.com/@nga.trik",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Ngọc Food",
+    "handle": "@ngocsfood",
+    "category": "F&B",
+    "followers": 216000,
+    "bio": "Review quán nướng, đồ nướng Hà Nội",
+    "tiktok_url": "https://www.tiktok.com/@ngocsfood",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "ReLab",
+    "handle": "@re.lab",
+    "category": "Công nghệ",
+    "followers": 199400,
+    "bio": "Đánh giá chuyên sâu smartphone, laptop, thiết bị công nghệ và mẹo dùng iOS/MacBook.",
+    "tiktok_url": "https://www.tiktok.com/@re.lab",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Bác sĩ Hồ",
+    "handle": "@drquangho",
+    "category": "Mỹ phẩm",
+    "followers": 150900,
+    "bio": "Kiến thức skincare chuẩn y khoa, mụn nội tiết, routine da dầu mụn",
+    "tiktok_url": "https://www.tiktok.com/@drquangho",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Anh chồng công nghệ",
+    "handle": "@anhchongcongnghe",
+    "category": "Công nghệ",
+    "followers": 128500,
+    "bio": "Đồ công nghệ cá nhân, thiết bị hỗ trợ công việc, đồ gia dụng thông minh",
+    "tiktok_url": "https://www.tiktok.com/@anhchongcongnghe",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Rương Công Nghệ",
+    "handle": "@rcn_201",
+    "category": "Công nghệ",
+    "followers": 108000,
+    "bio": "Review và tin tức đồ công nghệ: smartphone, đồng hồ thông minh, phụ kiện (đồng hồ Kislect Elite 2, Xiaomi 17 Pro).",
+    "tiktok_url": "https://www.tiktok.com/@rcn_201",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "AREUM DECOR",
+    "handle": "@areumdecor",
+    "category": "Gia dụng",
+    "followers": 64500,
+    "bio": "Home styling trắng-be-pastel, decor đèn lồng",
+    "tiktok_url": "https://www.tiktok.com/@areumdecor",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Vân Review",
+    "handle": "@thaovan.review",
+    "category": "Gia dụng",
+    "followers": 53200,
+    "bio": "Review đồ gia dụng và đồ công nghệ nhỏ (sạc dự phòng, nệm, hộp cơm giữ nhiệt), gắn link TikTok Shop",
+    "tiktok_url": "https://www.tiktok.com/@thaovan.review",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Mebimmedecor_unbox",
+    "handle": "@mebimmedecor_unbox",
+    "category": "Gia dụng",
+    "followers": 52400,
+    "bio": "Decor nhà cửa, DIY, unbox ngân sách vừa phải",
+    "tiktok_url": "https://www.tiktok.com/@mebimmedecor_unbox",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hiểu Đúng Sức Khỏe – BS Phúc",
+    "handle": "@bstranvanphuc",
+    "category": "Sức khỏe & thực phẩm chức năng",
+    "followers": 44000,
+    "bio": "Kiến thức sức khỏe về vi chất: magie, canxi, vitamin D, omega 3 (BS Trần Văn Phúc).",
+    "tiktok_url": "https://www.tiktok.com/@bstranvanphuc",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hương Mẹ Sam Oliu",
+    "handle": "@huongmesamoliu",
+    "category": "Gia dụng",
+    "followers": 38300,
+    "bio": "Nội dung đồ dùng gia đình",
+    "tiktok_url": "https://www.tiktok.com/@huongmesamoliu",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Trần Đặng Đăng Khoa",
+    "handle": "@trandangdangkhoa",
+    "category": "Du lịch & trải nghiệm",
+    "followers": 23800,
+    "bio": "Du lịch trải nghiệm: leo núi, hành trình xe máy vòng quanh thế giới (từ 01/06/2017).",
+    "tiktok_url": "https://www.tiktok.com/@trandangdangkhoa",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Kim Chii Đỏ Aoo",
+    "handle": "@thich_an_kim_chi",
+    "category": "Thời trang",
+    "followers": 18000,
+    "bio": "Nội dung phụ kiện thời trang",
+    "tiktok_url": "https://www.tiktok.com/@thich_an_kim_chi",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Kênh Gia Dụng",
+    "handle": "@reviewgiadunghottrend",
+    "category": "Gia dụng",
+    "followers": 12900,
+    "bio": "Video đồ gia dụng hot trend",
+    "tiktok_url": "https://www.tiktok.com/@reviewgiadunghottrend",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Nhà Xinh",
+    "handle": "@reviewdodungtrongnha1",
+    "category": "Gia dụng",
+    "followers": 10500,
+    "bio": "Review đồ dùng trong nhà, đồ gia dụng thông minh, sắp xếp gọn gàng nhà bếp. Micro 10,5K, sát ngưỡng dưới của tier Micro.",
+    "tiktok_url": "https://www.tiktok.com/@reviewdodungtrongnha1",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Hợp Võ",
+    "handle": "@vomanhhop",
+    "category": "Thời trang",
+    "followers": null,
+    "bio": "Review thương hiệu thời trang nam trung cấp, phối đồ thanh lịch, tinh tế",
+    "tiktok_url": "https://www.tiktok.com/@vomanhhop",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Mẹ Cốm Review",
+    "handle": "@linh.mechongday994",
+    "category": "Mẹ và bé",
+    "followers": null,
+    "bio": "Review đồ mẹ và bé",
+    "tiktok_url": "https://www.tiktok.com/@linh.mechongday994",
+    "source": "upagency-koc"
+  },
+  {
+    "name": "Trâm Suri Mun",
+    "handle": "@tramsurimun",
+    "category": "Gia dụng",
+    "followers": null,
+    "bio": "Decor phòng theo hình AI",
+    "tiktok_url": "https://www.tiktok.com/@tramsurimun",
+    "source": "upagency-koc"
+  }
+]

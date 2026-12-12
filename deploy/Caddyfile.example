@@ -1,0 +1,34 @@
+# Example only — run behind Tailscale or a private LAN, never expose publicly.
+#
+# Install: copy to /etc/caddy/Caddyfile, replace the host and path, then
+#   sudo systemctl reload caddy
+#
+# Build the web app first:
+#   npm run build -w @kol/web
+#
+# Tailscale TLS: use the full MagicDNS name, e.g.
+#   kolapp.tailXXXX.ts.net {
+# Caddy obtains a certificate from Tailscale's local API automatically when
+# `tailscale cert` is available; otherwise use `tls internal` on a private LAN.
+
+kolapp.example.ts.net {
+	encode gzip
+
+	# API (NestJS). Keep it on loopback; only Caddy reaches it.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	# Built SPA.
+	handle {
+		root * /home/dataguy/Documents/projects/tiktok/apps/web/dist
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}

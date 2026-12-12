@@ -1,0 +1,552 @@
+{
+  "startedAt": "2026-12-11T18:27:11.163Z",
+  "nextOffset": 50,
+  "retries": 0,
+  "batches": [
+    {
+      "batch": 1,
+      "offset": 0,
+      "at": "2026-12-11T18:27:13.525Z",
+      "handles": [
+        "@a.ninhh_",
+        "@duonghoangnguyen96",
+        "@davoslingo",
+        "@dokimphuc.official",
+        "@vinhthichanngon"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@a.ninhh_",
+          "status": "imported",
+          "kolId": "de495ebf-92bb-4b2b-b537-79ad13e32e53",
+          "handle": "a.ninhh_"
+        },
+        {
+          "line": 3,
+          "input": "@duonghoangnguyen96",
+          "status": "imported",
+          "kolId": "d9071878-4a8d-4121-8267-260298c77a10",
+          "handle": "duonghoangnguyen96"
+        },
+        {
+          "line": 4,
+          "input": "@davoslingo",
+          "status": "imported",
+          "kolId": "6f1bf350-821d-41dd-90ad-a92b503081f1",
+          "handle": "davoslingo"
+        },
+        {
+          "line": 5,
+          "input": "@dokimphuc.official",
+          "status": "imported",
+          "kolId": "66a4d4b6-82d0-4553-b6b4-ba6d29b83431",
+          "handle": "dokimphuc.official"
+        },
+        {
+          "line": 6,
+          "input": "@vinhthichanngon",
+          "status": "imported",
+          "kolId": "aa02df2b-c49b-423a-96d8-6390fb2f746f",
+          "handle": "vinhthichanngon"
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "offset": 5,
+      "at": "2026-12-12T00:31:07.182Z",
+      "handles": [
+        "@ranxaneo",
+        "@sophia.beauty99",
+        "@quankhonggo",
+        "@dntminh",
+        "@aley.nguyenx"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@ranxaneo",
+          "status": "imported",
+          "kolId": "553b3190-0800-48da-abba-5bd71afa4d52",
+          "handle": "ranxaneo"
+        },
+        {
+          "line": 3,
+          "input": "@sophia.beauty99",
+          "status": "imported",
+          "kolId": "092c2a6b-db78-4871-a196-2ec6523242a8",
+          "handle": "sophia.beauty99"
+        },
+        {
+          "line": 4,
+          "input": "@quankhonggo",
+          "status": "imported",
+          "kolId": "ecf4d00f-4f7f-496c-8c48-91a50d5def66",
+          "handle": "quankhonggo"
+        },
+        {
+          "line": 5,
+          "input": "@dntminh",
+          "status": "imported",
+          "kolId": "876a8427-337a-466d-b00e-88d8c7ff70eb",
+          "handle": "dntminh"
+        },
+        {
+          "line": 6,
+          "input": "@aley.nguyenx",
+          "status": "imported",
+          "kolId": "aa0e5e50-dcc2-4e3d-a6ca-50cac2385693",
+          "handle": "aley.nguyenx"
+        }
+      ],
+      "watchlistFailingDelta": 5
+    },
+    {
+      "batch": 3,
+      "offset": 10,
+      "at": "2026-12-12T03:34:31.136Z",
+      "handles": [
+        "@longchunchun",
+        "@nglanchi",
+        "@tra.dang.904",
+        "@ben.eagle.vn",
+        "@linhbarbie"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@longchunchun",
+          "status": "imported",
+          "kolId": "d3eead1d-bc7e-4c38-9df8-afbee2221eb9",
+          "handle": "longchunchun"
+        },
+        {
+          "line": 3,
+          "input": "@nglanchi",
+          "status": "imported",
+          "kolId": "224c4ab6-a35b-4b8b-8c17-75adeb84add3",
+          "handle": "nglanchi"
+        },
+        {
+          "line": 4,
+          "input": "@tra.dang.904",
+          "status": "imported",
+          "kolId": "9f229eea-b9a4-4dad-95a2-20f7f280b317",
+          "handle": "tra.dang.904"
+        },
+        {
+          "line": 5,
+          "input": "@ben.eagle.vn",
+          "status": "imported",
+          "kolId": "3ab05e52-af1d-414b-bf88-832481a97e86",
+          "handle": "ben.eagle.vn"
+        },
+        {
+          "line": 6,
+          "input": "@linhbarbie",
+          "status": "imported",
+          "kolId": "d08ad645-46a3-4c83-99e6-9867b261cb22",
+          "handle": "linhbarbie"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    },
+    {
+      "batch": 4,
+      "offset": 15,
+      "at": "2026-12-12T03:51:33.556Z",
+      "handles": [
+        "@huyseoul_idol",
+        "@thybui.__",
+        "@hoaa.hanassii",
+        "@vietphuongthoa98",
+        "@ciin"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@huyseoul_idol",
+          "status": "imported",
+          "kolId": "30837f93-b0c9-4ea3-9889-9067d7f187aa",
+          "handle": "huyseoul_idol"
+        },
+        {
+          "line": 3,
+          "input": "@thybui.__",
+          "status": "imported",
+          "kolId": "915c0940-e233-4872-a9ee-94f73626adcb",
+          "handle": "thybui.__"
+        },
+        {
+          "line": 4,
+          "input": "@hoaa.hanassii",
+          "status": "imported",
+          "kolId": "279356c6-d546-4211-8402-1609ec8c8502",
+          "handle": "hoaa.hanassii"
+        },
+        {
+          "line": 5,
+          "input": "@vietphuongthoa98",
+          "status": "imported",
+          "kolId": "9e67e884-7b19-42db-9e34-51fd7a48849c",
+          "handle": "vietphuongthoa98"
+        },
+        {
+          "line": 6,
+          "input": "@ciin",
+          "status": "imported",
+          "kolId": "c648fa80-9f6d-4bd8-ad3a-ab66900a207e",
+          "handle": "ciin"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    },
+    {
+      "batch": 5,
+      "offset": 20,
+      "at": "2026-12-12T04:08:37.201Z",
+      "handles": [
+        "@hoa_2309",
+        "@tai2701",
+        "@minoilaminn",
+        "@hoangvinhhh",
+        "@letuankhang2002"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@hoa_2309",
+          "status": "imported",
+          "kolId": "533b639b-710d-4f27-b0bf-e4cdd915d558",
+          "handle": "hoa_2309"
+        },
+        {
+          "line": 3,
+          "input": "@tai2701",
+          "status": "imported",
+          "kolId": "ab93aab2-f0e9-46da-9282-c69d8af51bb6",
+          "handle": "tai2701"
+        },
+        {
+          "line": 4,
+          "input": "@minoilaminn",
+          "status": "imported",
+          "kolId": "63dad54c-e324-42e4-8b57-b39e08e0ea51",
+          "handle": "minoilaminn"
+        },
+        {
+          "line": 5,
+          "input": "@hoangvinhhh",
+          "status": "imported",
+          "kolId": "d6e19367-a407-4e97-b5d2-aa608df1de0c",
+          "handle": "hoangvinhhh"
+        },
+        {
+          "line": 6,
+          "input": "@letuankhang2002",
+          "status": "imported",
+          "kolId": "25d04167-7b31-4f94-bc81-8e6b008b249a",
+          "handle": "letuankhang2002"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    },
+    {
+      "batch": 6,
+      "offset": 25,
+      "at": "2026-12-12T04:25:40.210Z",
+      "handles": [
+        "@reencyngo",
+        "@dorychang_03",
+        "@lykio.98",
+        "@tuongvyy",
+        "@vienvibi_899"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@reencyngo",
+          "status": "imported",
+          "kolId": "623f95aa-bcdd-42dc-897e-5b0a77c174ae",
+          "handle": "reencyngo"
+        },
+        {
+          "line": 3,
+          "input": "@dorychang_03",
+          "status": "imported",
+          "kolId": "213cc2f9-5f90-422f-b3c6-499799f856ca",
+          "handle": "dorychang_03"
+        },
+        {
+          "line": 4,
+          "input": "@lykio.98",
+          "status": "imported",
+          "kolId": "dd7b0ef3-be00-4c6e-a4f9-0ad9b33e8c91",
+          "handle": "lykio.98"
+        },
+        {
+          "line": 5,
+          "input": "@tuongvyy",
+          "status": "imported",
+          "kolId": "a9ec335d-7817-48fd-86bc-a958acd74257",
+          "handle": "tuongvyy"
+        },
+        {
+          "line": 6,
+          "input": "@vienvibi_899",
+          "status": "imported",
+          "kolId": "35d8f8ce-0e05-49b8-a22d-26bf45e65e6a",
+          "handle": "vienvibi_899"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    },
+    {
+      "batch": 7,
+      "offset": 30,
+      "at": "2026-12-12T04:42:42.750Z",
+      "handles": [
+        "@thanhyvo",
+        "@datdo0803",
+        "@bacgau1989",
+        "@lebong95",
+        "@chang0000"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@thanhyvo",
+          "status": "imported",
+          "kolId": "610cb3cb-d016-4a99-a072-b96ddb5e3fdf",
+          "handle": "thanhyvo"
+        },
+        {
+          "line": 3,
+          "input": "@datdo0803",
+          "status": "imported",
+          "kolId": "8d3d4214-f62e-4c71-b1bd-2ba9e7849cfe",
+          "handle": "datdo0803"
+        },
+        {
+          "line": 4,
+          "input": "@bacgau1989",
+          "status": "imported",
+          "kolId": "14ad8229-27de-4d85-b7d8-2515e2c2083b",
+          "handle": "bacgau1989"
+        },
+        {
+          "line": 5,
+          "input": "@lebong95",
+          "status": "imported",
+          "kolId": "6b925c4f-b43d-4d1c-937b-f43d3631660b",
+          "handle": "lebong95"
+        },
+        {
+          "line": 6,
+          "input": "@chang0000",
+          "status": "imported",
+          "kolId": "040a5888-81e5-48db-bfee-515dc6058e37",
+          "handle": "chang0000"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    },
+    {
+      "batch": 8,
+      "offset": 35,
+      "at": "2026-12-12T04:59:45.327Z",
+      "handles": [
+        "@kienthanhle90",
+        "@tranthanh123",
+        "@ngoctrinh89",
+        "@meosimmyyt",
+        "@khaicakhia99"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@kienthanhle90",
+          "status": "imported",
+          "kolId": "484d7cf5-2de1-4331-adf4-9ef5b22e351b",
+          "handle": "kienthanhle90"
+        },
+        {
+          "line": 3,
+          "input": "@tranthanh123",
+          "status": "imported",
+          "kolId": "56eadb6c-4287-45ac-8842-2a4e059a4e74",
+          "handle": "tranthanh123"
+        },
+        {
+          "line": 4,
+          "input": "@ngoctrinh89",
+          "status": "imported",
+          "kolId": "b65e2734-c8c3-4804-be29-8453cd16aaa9",
+          "handle": "ngoctrinh89"
+        },
+        {
+          "line": 5,
+          "input": "@meosimmyyt",
+          "status": "imported",
+          "kolId": "6e707167-aa1e-421a-ab2f-d87e50f17328",
+          "handle": "meosimmyyt"
+        },
+        {
+          "line": 6,
+          "input": "@khaicakhia99",
+          "status": "imported",
+          "kolId": "492c6367-0899-48b2-8f4a-e58d11469fdc",
+          "handle": "khaicakhia99"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    },
+    {
+      "batch": 9,
+      "offset": 40,
+      "at": "2026-12-12T05:16:48.887Z",
+      "handles": [
+        "@chaubui",
+        "@quynhanhshyn_",
+        "@hannaholala",
+        "@dinhphatmakeup",
+        "@hanagianganhh"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@chaubui",
+          "status": "imported",
+          "kolId": "a87a52b6-63a3-4c25-b1e2-17e58554979d",
+          "handle": "chaubui"
+        },
+        {
+          "line": 3,
+          "input": "@quynhanhshyn_",
+          "status": "imported",
+          "kolId": "b442b227-78ab-4c0b-8c36-cfd289044ef4",
+          "handle": "quynhanhshyn_"
+        },
+        {
+          "line": 4,
+          "input": "@hannaholala",
+          "status": "imported",
+          "kolId": "06f119e8-c9f8-4d3e-ba46-19e408fa2810",
+          "handle": "hannaholala"
+        },
+        {
+          "line": 5,
+          "input": "@dinhphatmakeup",
+          "status": "imported",
+          "kolId": "63e8be58-b59d-4083-93a0-905f3ae79ef8",
+          "handle": "dinhphatmakeup"
+        },
+        {
+          "line": 6,
+          "input": "@hanagianganhh",
+          "status": "imported",
+          "kolId": "831c7067-0ab4-4244-a3b7-217dc1cf08b4",
+          "handle": "hanagianganhh"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    },
+    {
+      "batch": 10,
+      "offset": 45,
+      "at": "2026-12-12T05:33:51.458Z",
+      "handles": [
+        "@khoailangthang",
+        "@bongtim96",
+        "@babykopohome",
+        "@mehuonghuong",
+        "@tuhuyenvlog"
+      ],
+      "imported": 5,
+      "skipped": 0,
+      "failed": 0,
+      "results": [
+        {
+          "line": 2,
+          "input": "@khoailangthang",
+          "status": "imported",
+          "kolId": "961631a6-5678-4461-8024-43cde0ab6896",
+          "handle": "khoailangthang"
+        },
+        {
+          "line": 3,
+          "input": "@bongtim96",
+          "status": "imported",
+          "kolId": "373f0403-a7fc-4e1b-ab18-fea899cb4981",
+          "handle": "bongtim96"
+        },
+        {
+          "line": 4,
+          "input": "@babykopohome",
+          "status": "imported",
+          "kolId": "97316593-6974-4fac-8302-a2b2b4f2a80d",
+          "handle": "babykopohome"
+        },
+        {
+          "line": 5,
+          "input": "@mehuonghuong",
+          "status": "imported",
+          "kolId": "8eee731b-c610-46e9-9200-99cb21ae79c5",
+          "handle": "mehuonghuong"
+        },
+        {
+          "line": 6,
+          "input": "@tuhuyenvlog",
+          "status": "imported",
+          "kolId": "bf0f2c67-13f6-45a2-bc95-fbd5f61a2c15",
+          "handle": "tuhuyenvlog"
+        }
+      ],
+      "watchlistFailingDelta": 0
+    }
+  ],
+  "done": true,
+  "nextRunAt": null,
+  "riskPauses": [
+    {
+      "at": "2026-12-11T18:31:04.801Z",
+      "batch": 1,
+      "delta": 4,
+      "reason": "observed UPSTREAM_RISK_CONTROL in worker; stopped manually"
+    },
+    {
+      "at": "2026-12-12T00:33:07.260Z",
+      "batch": 2,
+      "delta": 5
+    }
+  ],
+  "finishedAt": "2026-12-12T05:35:51.534Z"
+}

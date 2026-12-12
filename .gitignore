@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+apps/*/dist/
+apps/web/.vite/
+logs/
+.runtime/
+backups/
+.vercel/
+
+# dtk is a separate upstream clone (own .git), not part of this repo
+dtk/
+
+# dtk local test runtime
+dtk/.runtime/
+dtk/.venv/
+dtk/.venv-browser/
+dtk/web/node_modules/
+dtk/web/dist/

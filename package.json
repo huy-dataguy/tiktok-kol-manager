@@ -1,0 +1,27 @@
+{
+  "name": "tiktok-kol-intel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TikTok KOL/KOC intelligence - tracking, analytics, booking pipeline",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @kol/api && npm run build -w @kol/web",
+    "dev:api": "npm run dev -w @kol/api",
+    "dev:web": "npm run dev -w @kol/web",
+    "migrate": "npm run migrate -w @kol/api",
+    "seed": "npm run seed -w @kol/api",
+    "seed:demo": "npm run seed:demo -w @kol/api",
+    "db:local": "node scripts/dev-postgres.mjs",
+    "test": "npm run test -w @kol/api",
+    "typecheck": "npm run typecheck -w @kol/api && npm run typecheck -w @kol/web"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "embedded-postgres": "^19.0.0-beta.20"
+  }
+}

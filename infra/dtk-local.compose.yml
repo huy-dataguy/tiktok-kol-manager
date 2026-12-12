@@ -1,0 +1,26 @@
+# Local Linux deployment: keep dtk's production definitions for Postgres
+# (TimescaleDB) and Redis, but publish them on loopback so dtk runs natively
+# from the repository instead of in containers.
+#
+#   docker compose -p dtk -f dtk/docker/compose.yml \
+#     -f infra/dtk-local.compose.yml up -d postgres redis
+#
+# The `-ha` image is ~2x the size of the standard one and this host is short on
+# disk; the standard image ships the same TimescaleDB extension the migration
+# needs. Switch back to timescale/timescaledb-ha:pg17 when disk allows.
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg17
+    ports:
+      - "127.0.0.1:55432:5432"
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"
+
+# dtk's production network is `internal: true` (no route off the host).
+# Docker refuses to publish ports from an internal network, so the local
+# override turns that off; the ports above are bound to loopback only, which
+# gives the same reachability in practice.
+networks:
+  data:
+    internal: false
