@@ -280,16 +280,13 @@ export function KolsPage() {
               <thead>
                 <tr>
                   <th aria-label="Chọn so sánh" />
-                  <th>KOL</th>
-                  <th>Niche</th>
+                  <th>KOC</th>
                   <th>Followers</th>
                   <th>Median views</th>
                   <th>ER 30d</th>
                   <th>Growth 7d / 30d</th>
                   <th>Giá ước tính</th>
                   <th>Views/1Mđ</th>
-                  <th>Bài mới 7d</th>
-                  <th>Alert</th>
                   <th>Cập nhật</th>
                 </tr>
               </thead>
@@ -317,14 +314,14 @@ export function KolsPage() {
                             <span>
                               <span style={{ fontWeight: 700 }}>{kol.nickname}</span>
                               <span className="muted small" style={{ display: 'block' }}>
-                                @{kol.handle ?? '—'} · Score {kol.score === null ? '—' : kol.score.toFixed(1)}
+                                @{kol.handle ?? '—'} · {kol.niche ?? 'beauty'} · Score{' '}
+                                {kol.score === null ? '—' : kol.score.toFixed(1)}
                               </span>
                             </span>
                           </Link>
                           <ShortlistButton kol={kol} />
                         </div>
                       </td>
-                      <td>{kol.niche ? <Badge tone="brand">{kol.niche}</Badge> : '—'}</td>
                       <td className="num">{formatNumber(kol.followers)}</td>
                       <td className="num">{formatNumber(kol.medianViews30)}</td>
                       <td className="num">{formatPercent(kol.erMedian30)}</td>
@@ -334,8 +331,6 @@ export function KolsPage() {
                       </td>
                       <td className="num">{formatMoney(price)}</td>
                       <td className="num">{formatNumber(vpm)}</td>
-                      <td className="num">{kol.newVideos7d}</td>
-                      <td>{kol.openAlerts > 0 ? <Badge tone="red">{kol.openAlerts}</Badge> : '—'}</td>
                       <td className="muted small">
                         {timeAgo(kol.lastSeenAt)}
                         <div style={{ marginTop: 4 }}>
