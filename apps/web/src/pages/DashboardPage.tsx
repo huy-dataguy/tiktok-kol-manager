@@ -14,20 +14,27 @@ import {
   YAxis,
   ZAxis,
 } from 'recharts';
-import { apiGet } from '../api/client';
-import type { Campaign, DashboardSummary, KolSummary, TopMover, Video } from '../types';
-import { ErrorBox, KpiCard } from '../components/ui';
-import { estimateCastPrice, viewsPerMillion } from '../utils/analytics';
+import { apiGet, apiGetPage } from '../api/client';
+import type { Alert, Booking, Campaign, DashboardSummary, KolSummary, TopMover } from '../types';
+import { Badge, ErrorBox, KpiCard, Loading } from '../components/ui';
+import { ShortlistButton } from '../components/ShortlistButton';
+import { useBrand } from '../brand/BrandProvider';
+import { estimateCastPrice } from '../utils/analytics';
 import {
   formatMoney,
+  formatMoneyShort,
   formatNumber,
   formatPercent,
-  timeAgo,
 } from '../utils/format';
 
-const TIERS = ['nano', 'micro', 'mid', 'macro', 'mega'];
-const NICHES = ['beauty', 'fashion', 'food', 'lifestyle', 'family', 'entertainment', 'education', 'sports', 'tech', 'travel', 'other'];
-const CHART_COLORS = ['#4f46e5', '#0ea5e9', '#12b76a', '#f79009', '#f04438', '#7c3aed', '#0891b2', '#65a30d', '#d946ef', '#64748b'];
+const CHART_COLORS = ['#6d5efc', '#22d3ee', '#12b76a', '#f79009', '#f04438'];
+const TIER_LABELS: Record<string, string> = {
+  nano: 'Nano',
+  micro: 'Micro',
+  mid: 'Mid',
+  macro: 'Macro',
+  mega: 'Mega',
+};
 
 function median(values: number[]): number | null {
   if (values.length === 0) return null;
@@ -45,12 +52,11 @@ function ScatterTooltip({ active, payload }: any) {
     medianViews30: number | null;
     erPct: number;
     price: number | null;
-    niche: string | null;
   };
   return (
     <div className="chart-tooltip">
       <strong>{data.nickname}</strong>
-      <div className="muted small">@{data.handle ?? '—'} · {data.niche ?? '—'}</div>
+      <div className="muted small">@{data.handle ?? '—'}</div>
       <div>Followers: {formatNumber(data.followers)}</div>
       <div>Median views: {formatNumber(data.medianViews30)}</div>
       <div>ER: {data.erPct.toFixed(2)}%</div>
@@ -59,60 +65,10 @@ function ScatterTooltip({ active, payload }: any) {
   );
 }
 
-function GrowthTooltip({ active, payload }: any) {
-  if (!active || !payload?.length) return null;
-  const data = payload[0].payload as {
-    nickname: string;
-    handle: string | null;
-    growthPct: number;
-    consistencyPct: number;
-    followers: number | null;
-  };
-  return (
-    <div className="chart-tooltip">
-      <strong>{data.nickname}</strong>
-      <div className="muted small">@{data.handle ?? '—'}</div>
-      <div>Growth 30d: {data.growthPct.toFixed(2)}%</div>
-      <div>Độ đều: {data.consistencyPct.toFixed(0)}%</div>
-      <div>Followers: {formatNumber(data.followers)}</div>
-    </div>
-  );
-}
-
-function BucketBar({
-  data,
-  color = '#4f46e5',
-}: {
-  data: Array<{ name: string; count: number }>;
-  color?: string;
-}) {
-  return (
-    <div className="chart" style={{ height: 220 }}>
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: -18 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#eef1f6" vertical={false} />
-          <XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} />
-          <YAxis tick={{ fontSize: 10 }} allowDecimals={false} />
-          <Tooltip formatter={(value) => [`${value} KOL`, 'Số lượng']} />
-          <Bar dataKey="count" radius={[5, 5, 0, 0]}>
-            {data.map((_, index) => (
-              <Cell key={index} fill={color} opacity={0.55 + (index % 3) * 0.15} />
-            ))}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
-
 export function DashboardPage() {
-  const [niche, setNiche] = useState('');
+  const { brand } = useBrand();
+  const [budgetInput, setBudgetInput] = useState('');
   const [tier, setTier] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
-  const [minEr, setMinEr] = useState('');
-  const [metric, setMetric] = useState<'followers' | 'medianViews' | 'er' | 'growth7d' | 'growth30d' | 'price'>('medianViews');
-  const [budgetPerKol, setBudgetPerKol] = useState('10000000');
-  const [totalBudget, setTotalBudget] = useState('100000000');
 
   const summary = useQuery({
     queryKey: ['dashboard', 'summary'],
@@ -122,131 +78,107 @@ export function DashboardPage() {
 
   const kols = useQuery({
     queryKey: ['dashboard', 'kols'],
-    queryFn: () => apiGet<KolSummary[]>('/kols?limit=100&sort=followers&order=desc'),
+    queryFn: () => apiGet<KolSummary[]>('/kols?limit=100&sort=score&order=desc'),
   });
 
-  const movers = useQuery({
-    queryKey: ['dashboard', 'movers'],
-    queryFn: () => apiGet<TopMover[]>('/dashboard/top-movers?metric=followers&window=7d&limit=6'),
-  });
-
-  const videos = useQuery({
-    queryKey: ['dashboard', 'videos'],
-    queryFn: () => apiGet<Video[]>('/dashboard/new-videos?hours=48&limit=8'),
+  const shortlist = useQuery({
+    queryKey: ['dashboard', 'shortlist'],
+    queryFn: () => apiGetPage<KolSummary[]>('/kols?shortlisted=true&limit=100'),
   });
 
   const campaigns = useQuery({
     queryKey: ['dashboard', 'campaigns'],
-    queryFn: () => apiGet<Campaign[]>('/campaigns?limit=10'),
+    queryFn: () => apiGet<Campaign[]>('/campaigns'),
   });
 
-  const filtered = useMemo(() => {
-    const max = Number(maxPrice);
-    const minErValue = Number(minEr);
-    return (kols.data ?? []).filter((kol) => {
-      if (niche && kol.niche !== niche) return false;
-      if (tier && kol.tier !== tier) return false;
-      const price = estimateCastPrice(kol.medianViews30);
-      if (Number.isFinite(max) && max > 0 && price !== null && price > max) return false;
-      if (Number.isFinite(minErValue) && minErValue > 0 && (kol.erMedian30 ?? 0) < minErValue) return false;
-      return true;
-    });
-  }, [kols.data, niche, tier, maxPrice, minEr]);
+  const pipeline = useQuery({
+    queryKey: ['dashboard', 'pipeline'],
+    queryFn: () => apiGet<Record<string, Booking[]>>('/bookings/pipeline'),
+  });
 
-  const withPrice = filtered.map((kol) => ({
+  const movers = useQuery({
+    queryKey: ['dashboard', 'movers'],
+    queryFn: () => apiGet<TopMover[]>('/dashboard/top-movers?metric=followers&window=7d&limit=5'),
+  });
+
+  const alerts = useQuery({
+    queryKey: ['dashboard', 'alerts'],
+    queryFn: () => apiGet<Alert[]>('/alerts?limit=50'),
+  });
+
+  const list = kols.data ?? [];
+  const shortlistedIds = useMemo(
+    () => new Set((shortlist.data?.data ?? []).map((kol) => kol.id)),
+    [shortlist.data],
+  );
+
+  const priceOf = (kol: KolSummary) => estimateCastPrice(kol.medianViews30, null, brand.cpm);
+
+  const recommended = useMemo(() => {
+    const cap = brand.monthlyBudget ? brand.monthlyBudget / 3 : null;
+    return list
+      .filter((kol) => !shortlistedIds.has(kol.id))
+      .filter((kol) => (cap === null ? true : (priceOf(kol) ?? Infinity) <= cap))
+      .slice(0, 6);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [list, shortlistedIds, brand.cpm, brand.monthlyBudget]);
+
+  const bookings = useMemo(() => Object.values(pipeline.data ?? {}).flat(), [pipeline.data]);
+  const inProgress = bookings.filter((booking) =>
+    ['prospect', 'contacted', 'negotiating', 'booked'].includes(booking.status),
+  );
+  const completed = bookings.filter((booking) => booking.status === 'completed');
+  const deliveredViews = completed.reduce((sum, booking) => sum + Number(booking.result_views ?? 0), 0);
+  const deliveredSpend = completed.reduce((sum, booking) => sum + Number(booking.quoted_price ?? 0), 0);
+  const deliveredCpm = deliveredViews > 0 ? (deliveredSpend / deliveredViews) * 1000 : null;
+
+  const activeCampaigns = (campaigns.data ?? []).filter((campaign) => campaign.status === 'active');
+  const activeBudget = activeCampaigns.reduce((sum, campaign) => sum + Number(campaign.budget ?? 0), 0);
+
+  const avgEr = median(list.map((kol) => kol.erMedian30 ?? 0).filter((value) => value > 0));
+  const medianPrice = median(list.map((kol) => priceOf(kol) ?? 0).filter((value) => value > 0));
+
+  const chartKols = list.filter(
+    (kol) => (kol.medianViews30 ?? 0) > 0 && kol.erMedian30 !== null && (!tier || kol.tier === tier),
+  );
+  const scatterData = chartKols.map((kol) => ({
     ...kol,
-    price: estimateCastPrice(kol.medianViews30),
+    erPct: (kol.erMedian30 ?? 0) * 100,
   }));
 
-  const scatterData = withPrice
-    .filter((kol) => (kol.medianViews30 ?? 0) > 0 && kol.erMedian30 !== null)
-    .map((kol) => ({
-      ...kol,
-      erPct: (kol.erMedian30 ?? 0) * 100,
-    }));
-  const scatterNiches = [...new Set(scatterData.map((kol) => kol.niche ?? 'other'))];
-  const growthData = withPrice
-    .filter((kol) => kol.growth30d !== null && kol.consistency30 !== null)
-    .map((kol) => ({
-      ...kol,
-      growthPct: (kol.growth30d ?? 0) * 100,
-      consistencyPct: (kol.consistency30 ?? 0) * 100,
-    }));
-
-  const followerBuckets = [
-    { name: '<10K', min: 0, max: 10_000 },
-    { name: '10–100K', min: 10_000, max: 100_000 },
-    { name: '100–500K', min: 100_000, max: 500_000 },
-    { name: '500K–1M', min: 500_000, max: 1_000_000 },
-    { name: '1–10M', min: 1_000_000, max: 10_000_000 },
-    { name: '10M+', min: 10_000_000, max: Number.POSITIVE_INFINITY },
-  ].map((bucket) => ({
-    name: bucket.name,
-    count: withPrice.filter(
-      (kol) => (kol.followers ?? 0) >= bucket.min && (kol.followers ?? 0) < bucket.max,
-    ).length,
+  const tierBuckets = ['nano', 'micro', 'mid', 'macro', 'mega'].map((key) => ({
+    name: TIER_LABELS[key],
+    count: list.filter((kol) => kol.tier === key).length,
   }));
 
-  const priceBuckets = [
-    { name: '<5M', min: 0, max: 5_000_000 },
-    { name: '5–10M', min: 5_000_000, max: 10_000_000 },
-    { name: '10–20M', min: 10_000_000, max: 20_000_000 },
-    { name: '20–50M', min: 20_000_000, max: 50_000_000 },
-    { name: '50M+', min: 50_000_000, max: Number.POSITIVE_INFINITY },
-  ].map((bucket) => ({
-    name: bucket.name,
-    count: withPrice.filter(
-      (kol) => (kol.price ?? 0) >= bucket.min && (kol.price ?? 0) < bucket.max,
-    ).length,
-  }));
-
-  const ranked = useMemo(() => {
-    const list = [...withPrice];
-    list.sort((a, b) => {
-      if (metric === 'price') return (a.price ?? Infinity) - (b.price ?? Infinity);
-      if (metric === 'er') return (b.erMedian30 ?? 0) - (a.erMedian30 ?? 0);
-      if (metric === 'growth7d') return (b.growth7d ?? 0) - (a.growth7d ?? 0);
-      if (metric === 'growth30d') return (b.growth30d ?? 0) - (a.growth30d ?? 0);
-      if (metric === 'followers') return (b.followers ?? 0) - (a.followers ?? 0);
-      return (b.medianViews30 ?? 0) - (a.medianViews30 ?? 0);
-    });
-    return list.slice(0, 10);
-  }, [withPrice, metric]);
-
-  const budget = Number(budgetPerKol);
-  const budgetKols = withPrice
-    .filter((kol) => budget > 0 && kol.price !== null && kol.price <= budget)
-    .sort((a, b) => (viewsPerMillion(b.medianViews30, b.price) ?? 0) - (viewsPerMillion(a.medianViews30, a.price) ?? 0));
-  const budgetReach = budgetKols.reduce((sum, kol) => sum + (kol.medianViews30 ?? 0), 0);
-  const budgetEngagement = budgetKols.reduce(
+  const budget = Number(budgetInput) || brand.monthlyBudget || 300_000_000;
+  const affordable = list
+    .filter((kol) => (priceOf(kol) ?? Infinity) <= budget)
+    .sort((a, b) => (b.medianViews30 ?? 0) - (a.medianViews30 ?? 0));
+  const budgetReach = affordable.reduce((sum, kol) => sum + (kol.medianViews30 ?? 0), 0);
+  const budgetEngagement = affordable.reduce(
     (sum, kol) => sum + (kol.medianViews30 ?? 0) * (kol.erMedian30 ?? 0),
     0,
   );
-  const budgetSpend = budgetKols.reduce((sum, kol) => sum + (kol.price ?? 0), 0);
-  const budgetPosts = Number(totalBudget) > 0 && budget > 0 ? Math.floor(Number(totalBudget) / budget) : 0;
-  const budgetCpm = budgetReach > 0 ? budgetSpend / (budgetReach / 1000) : null;
+  const budgetSpend = affordable.reduce((sum, kol) => sum + (priceOf(kol) ?? 0), 0);
+  const budgetCpm = budgetReach > 0 ? (budgetSpend / budgetReach) * 1000 : null;
 
-  const medianEr = median(withPrice.map((kol) => kol.erMedian30 ?? 0).filter((value) => value > 0));
-  const medianPrice = median(withPrice.map((kol) => kol.price ?? 0).filter((value) => value > 0));
+  const openSignals = (alerts.data ?? []).filter((alert) => alert.status === 'open').slice(0, 4);
 
   return (
     <div>
       <div className="topbar">
         <div>
-          <div className="eyebrow" style={{ color: 'var(--brand)' }}>MARKET EXPLORER</div>
-          <h1 className="page-title" style={{ marginTop: 6 }}>Thị trường KOC</h1>
+          <div className="eyebrow">Trung tâm điều hành · {brand.name}</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Hôm nay bạn cần chọn ai?</h1>
           <p className="page-sub">
-            Dữ liệu trực quan để bạn tự đánh giá, lọc và so sánh theo sản phẩm, ngân sách và
-            quy mô chiến dịch.
+            Tổng hợp danh mục KOC beauty, chiến dịch đang chạy và tín hiệu mới để team brand
+            ra quyết định nhanh.
           </p>
         </div>
         <div className="topbar-actions">
-          <Link className="btn btn-ghost" to="/discovery">
-            Tìm KOC
-          </Link>
-          <Link className="btn btn-primary" to="/kols">
-            Danh sách KOC
-          </Link>
+          <Link className="btn btn-ghost" to="/campaigns">Quản lý chiến dịch</Link>
+          <Link className="btn btn-primary" to="/discovery">Khám phá KOC →</Link>
         </div>
       </div>
 
@@ -256,83 +188,151 @@ export function DashboardPage() {
 
       <div className="grid grid-4">
         <KpiCard
-          label="KOL trong bộ lọc"
-          value={formatNumber(withPrice.length)}
-          hint={`${kols.data?.length ?? 0} KOL tổng cộng`}
+          label="KOC trong danh mục"
+          value={formatNumber(summary.data?.totalKols ?? list.length)}
+          hint={`${shortlist.data?.meta.total ?? 0} KOC trong shortlist`}
         />
         <KpiCard
-          label="Follower portfolio"
-          value={formatNumber(withPrice.reduce((sum, kol) => sum + (kol.followers ?? 0), 0))}
-          hint="Tổng follower của bộ lọc"
+          label="Booking đang xử lý"
+          value={inProgress.length}
+          hint={`${completed.length} booking đã hoàn thành`}
         />
         <KpiCard
-          label="ER trung vị"
-          value={formatPercent(medianEr)}
-          hint="Median ER 30 bài"
+          label="Ngân sách đang chạy"
+          value={formatMoneyShort(activeBudget)}
+          hint={`${activeCampaigns.length} chiến dịch active`}
         />
         <KpiCard
-          label="Giá cast trung vị"
-          value={formatMoney(medianPrice)}
-          hint="Từ median views × CPM 200k/1.000 views"
+          label="Views đã giao"
+          value={formatNumber(deliveredViews)}
+          hint={deliveredCpm === null ? 'Chưa có kết quả' : `CPM thực tế ${formatMoney(Math.round(deliveredCpm))}`}
         />
+      </div>
+
+      <div className="dashboard-split section">
+        <div className="card card-pad">
+          <div className="section-head">
+            <div>
+              <h2 className="section-title">Gợi ý cho {brand.name}</h2>
+              <div className="muted small">
+                KOC beauty có score cao, trong tầm ngân sách {brand.monthlyBudget ? formatMoneyShort(brand.monthlyBudget / 3) : 'linh hoạt'}/KOC.
+                Bấm ☆ để đưa vào shortlist.
+              </div>
+            </div>
+            <Link className="small muted" to="/discovery">Xem tất cả →</Link>
+          </div>
+
+          {kols.isLoading ? <Loading rows={4} /> : null}
+          <div className="rec-grid">
+            {recommended.map((kol) => {
+              const price = priceOf(kol);
+              return (
+                <div className="rec-card" key={kol.id}>
+                  <div className="rec-head">
+                    <Link to={`/kols/${kol.id}`} className="rec-avatar">
+                      {kol.avatarUrl ? (
+                        <img src={kol.avatarUrl} alt={kol.nickname} />
+                      ) : (
+                        <span>{kol.nickname.slice(0, 1).toUpperCase()}</span>
+                      )}
+                    </Link>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <Link to={`/kols/${kol.id}`} className="rec-name">{kol.nickname}</Link>
+                      <div className="muted small">@{kol.handle ?? '—'} · {TIER_LABELS[kol.tier ?? ''] ?? 'KOC'}</div>
+                    </div>
+                    <Badge tone="brand">{kol.score === null ? '—' : kol.score.toFixed(0)}</Badge>
+                  </div>
+                  <div className="rec-stats">
+                    <div><span>Followers</span><strong>{formatNumber(kol.followers)}</strong></div>
+                    <div><span>Median views</span><strong>{formatNumber(kol.medianViews30)}</strong></div>
+                    <div><span>ER 30d</span><strong>{formatPercent(kol.erMedian30)}</strong></div>
+                    <div><span>Giá ước tính</span><strong>{formatMoney(price)}</strong></div>
+                  </div>
+                  <div className="rec-actions">
+                    <ShortlistButton kol={kol} label />
+                    <Link className="btn btn-sm btn-ghost" to={`/kols/${kol.id}`}>Xem hồ sơ</Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="dashboard-side">
+          <div className="card card-pad">
+            <div className="section-head">
+              <div>
+                <h2 className="section-title">Shortlist của bạn</h2>
+                <div className="muted small">{shortlist.data?.meta.total ?? 0} KOC đang cân nhắc</div>
+              </div>
+              <Link className="small muted" to="/shortlist">Mở →</Link>
+            </div>
+            {(shortlist.data?.data ?? []).slice(0, 5).map((kol) => (
+              <div className="mini-row" key={kol.id}>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <Link to={`/kols/${kol.id}`} style={{ fontWeight: 600 }}>{kol.nickname}</Link>
+                  <div className="muted small">@{kol.handle ?? '—'}</div>
+                </div>
+                <div className="mini-metric">
+                  <span>{formatNumber(kol.followers)} fl</span>
+                  <strong>{formatMoney(priceOf(kol))}</strong>
+                </div>
+              </div>
+            ))}
+            {(shortlist.data?.data ?? []).length === 0 ? (
+              <div className="muted small">Chưa có KOC nào. Thêm từ gợi ý bên trái.</div>
+            ) : null}
+          </div>
+
+          <div className="card card-pad">
+            <div className="section-head">
+              <div>
+                <h2 className="section-title">Chiến dịch đang chạy</h2>
+                <div className="muted small">Ngân sách và tiến độ booking</div>
+              </div>
+              <Link className="small muted" to="/campaigns">Tất cả →</Link>
+            </div>
+            {activeCampaigns.slice(0, 3).map((campaign) => {
+              const related = bookings.filter((booking) => booking.campaign_id === campaign.id);
+              const done = related.filter((booking) => booking.status === 'completed').length;
+              return (
+                <div className="campaign-row" key={campaign.id}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                    <strong style={{ fontSize: 13 }}>{campaign.name}</strong>
+                    <span className="muted small">{formatMoneyShort(Number(campaign.budget ?? 0))}</span>
+                  </div>
+                  <div className="campaign-progress">
+                    <div style={{ width: `${Math.min(100, related.length === 0 ? 0 : (done / related.length) * 100)}%` }} />
+                  </div>
+                  <div className="muted small">{done}/{related.length} booking hoàn thành</div>
+                </div>
+              );
+            })}
+            {activeCampaigns.length === 0 ? (
+              <div className="muted small">Chưa có chiến dịch active.</div>
+            ) : null}
+          </div>
+        </div>
       </div>
 
       <div className="card card-pad section">
-        <div className="filters" style={{ gridTemplateColumns: '1.2fr 1fr 1fr 1fr' }}>
-          <div className="field">
-            <label>Ngành hàng</label>
-            <select className="select" value={niche} onChange={(event) => setNiche(event.target.value)}>
-              <option value="">Tất cả ngành</option>
-              {NICHES.map((item) => (
-                <option key={item} value={item}>{item}</option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label>Tier</label>
-            <select className="select" value={tier} onChange={(event) => setTier(event.target.value)}>
-              <option value="">Tất cả tier</option>
-              {TIERS.map((item) => (
-                <option key={item} value={item}>{item}</option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label>Ngân sách tối đa / KOL</label>
-            <input
-              className="input"
-              type="number"
-              placeholder="10000000"
-              value={maxPrice}
-              onChange={(event) => setMaxPrice(event.target.value)}
-            />
-          </div>
-          <div className="field">
-            <label>ER tối thiểu</label>
-            <input
-              className="input"
-              type="number"
-              step="0.01"
-              placeholder="0.03"
-              value={minEr}
-              onChange={(event) => setMinEr(event.target.value)}
-            />
-          </div>
-        </div>
-        <div className="muted small" style={{ marginTop: 8 }}>
-          Giá cast là ước tính từ median views, dùng để so sánh tương đối — không phải báo giá.
-        </div>
-      </div>
-
-      <div className="grid grid-2 section">
-        <div className="card chart-card">
-          <div className="section-head">
-            <div>
-              <h2 className="chart-title">Bản đồ hiệu suất</h2>
-              <div className="muted small">ER (%) × median views · bong bóng = follower</div>
+        <div className="section-head">
+          <div>
+            <h2 className="section-title">Toàn cảnh thị trường beauty</h2>
+            <div className="muted small">
+              ER × median views · {scatterData.length} KOC · trung vị ER {formatPercent(avgEr)} · giá
+              cast trung vị {formatMoney(medianPrice)}
             </div>
           </div>
-          <div className="chart" style={{ height: 340 }}>
+          <select className="select" style={{ width: 150 }} value={tier} onChange={(event) => setTier(event.target.value)}>
+            <option value="">Tất cả tier</option>
+            {['nano', 'micro', 'mid', 'macro', 'mega'].map((item) => (
+              <option key={item} value={item}>{TIER_LABELS[item]}</option>
+            ))}
+          </select>
+        </div>
+        <div className="market-grid">
+          <div className="chart" style={{ height: 300 }}>
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 10, right: 12, bottom: 8, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef1f6" />
@@ -345,220 +345,46 @@ export function DashboardPage() {
                   tick={{ fontSize: 10 }}
                   tickFormatter={(value) => formatNumber(Number(value))}
                 />
-                <YAxis
-                  type="number"
-                  dataKey="erPct"
-                  name="ER"
-                  unit="%"
-                  tick={{ fontSize: 10 }}
-                  width={42}
-                />
-                <ZAxis type="number" dataKey="followers" range={[40, 320]} />
+                <YAxis type="number" dataKey="erPct" name="ER" unit="%" tick={{ fontSize: 10 }} width={42} />
+                <ZAxis type="number" dataKey="followers" range={[40, 300]} />
                 <Tooltip content={<ScatterTooltip />} />
-                {scatterNiches.map((item, index) => (
-                  <Scatter
-                    key={item}
-                    name={item}
-                    data={scatterData.filter((kol) => (kol.niche ?? 'other') === item)}
-                    fill={CHART_COLORS[index % CHART_COLORS.length]}
-                    fillOpacity={0.75}
-                  />
-                ))}
+                <Scatter data={scatterData} fill="#6d5efc" fillOpacity={0.65} />
               </ScatterChart>
             </ResponsiveContainer>
           </div>
-        </div>
-
-        <div className="card chart-card">
-          <div className="section-head">
-            <div>
-              <h2 className="chart-title">Phân bố follower</h2>
-              <div className="muted small">Số KOL theo dải follower</div>
-            </div>
-          </div>
-          <BucketBar data={followerBuckets} />
-          <div className="section-head" style={{ marginTop: 10 }}>
-            <div>
-              <h2 className="chart-title">Phân bố giá cast ước tính</h2>
-              <div className="muted small">Số KOL theo dải giá</div>
-            </div>
-          </div>
-          <BucketBar data={priceBuckets} color="#0ea5e9" />
-        </div>
-      </div>
-
-      <div className="card chart-card section">
-        <div className="section-head">
           <div>
-            <h2 className="chart-title">Tăng trưởng 30 ngày × độ đều</h2>
-            <div className="muted small">
-              Góc trên phải = tăng nhanh và giữ hiệu suất ổn định; bong bóng = follower.
+            <div className="chart-title" style={{ marginBottom: 6 }}>Phân bố theo tier</div>
+            <div className="chart" style={{ height: 190 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={tierBuckets} margin={{ top: 8, right: 8, bottom: 4, left: -20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#eef1f6" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 10 }} />
+                  <YAxis tick={{ fontSize: 10 }} allowDecimals={false} />
+                  <Tooltip formatter={(value) => [`${value} KOC`, 'Số lượng']} />
+                  <Bar dataKey="count" radius={[5, 5, 0, 0]}>
+                    {tierBuckets.map((_, index) => (
+                      <Cell key={index} fill={CHART_COLORS[index % CHART_COLORS.length]} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
             </div>
-          </div>
-        </div>
-        <div className="chart" style={{ height: 280 }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <ScatterChart margin={{ top: 10, right: 12, bottom: 8, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eef1f6" />
-              <XAxis
+            <div className="budget-sim">
+              <label className="muted small">Mô phỏng ngân sách / KOC</label>
+              <input
+                className="input"
                 type="number"
-                dataKey="growthPct"
-                name="Growth 30d"
-                unit="%"
-                tick={{ fontSize: 10 }}
+                placeholder={String(brand.monthlyBudget ?? 300_000_000)}
+                value={budgetInput}
+                onChange={(event) => setBudgetInput(event.target.value)}
               />
-              <YAxis
-                type="number"
-                dataKey="consistencyPct"
-                name="Độ đều"
-                unit="%"
-                tick={{ fontSize: 10 }}
-                width={42}
-              />
-              <ZAxis type="number" dataKey="followers" range={[40, 300]} />
-              <Tooltip content={<GrowthTooltip />} />
-              <Scatter data={growthData} fill="#12b76a" fillOpacity={0.7} />
-            </ScatterChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      <div className="grid grid-2 section">
-        <div className="card">
-          <div className="card-pad" style={{ paddingBottom: 0 }}>
-            <div className="section-head">
-              <div>
-                <h2 className="section-title">Xếp hạng theo chỉ số</h2>
-                <div className="muted small">Chọn chỉ số bạn quan tâm để xếp hạng.</div>
+              <div className="budget-sim-row">
+                <span>{affordable.length} KOC phù hợp</span>
+                <span>{formatNumber(budgetReach)} reach</span>
+                <span>{formatNumber(Math.round(budgetEngagement))} engage</span>
+                <span>{budgetCpm === null ? '—' : `${formatMoney(Math.round(budgetCpm))} CPM`}</span>
               </div>
-              <select
-                className="select"
-                style={{ width: 170 }}
-                value={metric}
-                onChange={(event) => setMetric(event.target.value as typeof metric)}
-              >
-                <option value="medianViews">Median views</option>
-                <option value="er">ER</option>
-                <option value="followers">Followers</option>
-                <option value="growth7d">Growth 7d</option>
-                <option value="growth30d">Growth 30d</option>
-                <option value="price">Giá thấp</option>
-              </select>
             </div>
-          </div>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>KOL</th>
-                  <th>Followers</th>
-                  <th>Median views</th>
-                  <th>ER</th>
-                  <th>Growth 7d / 30d</th>
-                  <th>Giá ước tính</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ranked.map((kol) => (
-                  <tr key={kol.id}>
-                    <td>
-                      <Link to={`/kols/${kol.id}`} style={{ fontWeight: 600 }}>
-                        {kol.nickname}
-                      </Link>
-                      <div className="muted small">@{kol.handle ?? '—'} · {kol.niche ?? '—'}</div>
-                    </td>
-                    <td className="num">{formatNumber(kol.followers)}</td>
-                    <td className="num">{formatNumber(kol.medianViews30)}</td>
-                    <td className="num">{formatPercent(kol.erMedian30)}</td>
-                    <td className="num">
-                      <div>{formatPercent(kol.growth7d)}</div>
-                      <div className="muted small">{formatPercent(kol.growth30d)}</div>
-                    </td>
-                    <td className="num">{formatMoney(kol.price)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="card card-pad">
-          <div className="section-head">
-            <div>
-              <h2 className="section-title">Mô phỏng ngân sách</h2>
-              <div className="muted small">Ước tính số KOL, reach và engagement theo ngân sách.</div>
-            </div>
-          </div>
-          <div className="grid grid-2">
-            <div className="field">
-              <label>Ngân sách / KOL (VND)</label>
-              <input
-                className="input"
-                type="number"
-                value={budgetPerKol}
-                onChange={(event) => setBudgetPerKol(event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label>Tổng ngân sách (VND)</label>
-              <input
-                className="input"
-                type="number"
-                value={totalBudget}
-                onChange={(event) => setTotalBudget(event.target.value)}
-              />
-            </div>
-          </div>
-          <div className="scenario-metrics" style={{ marginTop: 14 }}>
-            <div>
-              <span>KOL phù hợp</span>
-              <strong>{budgetKols.length}</strong>
-            </div>
-            <div>
-              <span>Bài có thể book</span>
-              <strong>{budgetPosts}</strong>
-            </div>
-            <div>
-              <span>Reach 1 bài/KOL</span>
-              <strong>{formatNumber(budgetReach)}</strong>
-            </div>
-            <div>
-              <span>Engagement dự kiến</span>
-              <strong>{formatNumber(Math.round(budgetEngagement))}</strong>
-            </div>
-            <div>
-              <span>CPM thực tế</span>
-              <strong>{budgetCpm === null ? '—' : formatMoney(Math.round(budgetCpm))}</strong>
-            </div>
-          </div>
-          <div className="muted small" style={{ margin: '10px 0' }}>
-            {budgetKols.length > 0
-              ? `Với ${formatMoney(budget)}/KOL, có ${budgetKols.length} KOL trong bộ lọc phù hợp.`
-              : 'Chưa có KOL nào phù hợp ngân sách này.'}
-          </div>
-          <div className="table-wrap" style={{ maxHeight: 240, overflow: 'auto' }}>
-            <table>
-              <thead>
-                <tr>
-                  <th>KOL</th>
-                  <th>Median views</th>
-                  <th>Giá</th>
-                  <th>Views/1Mđ</th>
-                </tr>
-              </thead>
-              <tbody>
-                {budgetKols.slice(0, 8).map((kol) => (
-                  <tr key={kol.id}>
-                    <td>
-                      <Link to={`/kols/${kol.id}`}>{kol.nickname}</Link>
-                    </td>
-                    <td className="num">{formatNumber(kol.medianViews30)}</td>
-                    <td className="num">{formatMoney(kol.price)}</td>
-                    <td className="num">{formatNumber(viewsPerMillion(kol.medianViews30, kol.price))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
@@ -568,16 +394,16 @@ export function DashboardPage() {
           <div className="card-pad" style={{ paddingBottom: 0 }}>
             <div className="section-head">
               <div>
-                <h2 className="section-title">Top tăng follower 7 ngày</h2>
-                <div className="muted small">Dữ liệu tham khảo, không phải khuyến nghị.</div>
+                <h2 className="section-title">KOC đang lên</h2>
+                <div className="muted small">Follower tăng nhanh nhất 7 ngày qua</div>
               </div>
-              <Link className="small muted" to="/compare">So sánh →</Link>
+              <Link className="small muted" to="/kols">Danh sách →</Link>
             </div>
           </div>
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>KOL</th><th>Follower</th><th>Growth</th></tr>
+                <tr><th>KOC</th><th>Followers</th><th>Growth 7d</th></tr>
               </thead>
               <tbody>
                 {(movers.data ?? []).map((mover) => (
@@ -597,47 +423,31 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="card">
-          <div className="card-pad" style={{ paddingBottom: 0 }}>
-            <div className="section-head">
-              <div>
-                <h2 className="section-title">Bài mới 48 giờ</h2>
-                <div className="muted small">Tín hiệu nội dung mới để đối chiếu.</div>
-              </div>
-              <span className="muted small">{videos.data?.length ?? 0} bài</span>
+        <div className="card card-pad">
+          <div className="section-head">
+            <div>
+              <h2 className="section-title">Tín hiệu cần chú ý</h2>
+              <div className="muted small">Biến động của KOC trong danh mục</div>
             </div>
+            <Link className="small muted" to="/alerts">Tất cả →</Link>
           </div>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr><th>KOL</th><th>Caption</th><th>View</th><th>ER</th><th>Đăng</th></tr>
-              </thead>
-              <tbody>
-                {(videos.data ?? []).map((video) => (
-                  <tr key={video.id}>
-                    <td style={{ fontWeight: 600 }}>{video.kolNickname ?? '—'}</td>
-                    <td style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {video.description ?? '—'}
-                    </td>
-                    <td className="num">{formatNumber(video.views)}</td>
-                    <td className="num">{formatPercent(video.er)}</td>
-                    <td className="muted small">{timeAgo(video.createdAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {openSignals.length === 0 ? (
+            <div className="muted small">Không có tín hiệu mở. Danh mục đang ổn định.</div>
+          ) : (
+            <div className="signal-list">
+              {openSignals.map((alert) => (
+                <div className="signal-row" key={alert.id}>
+                  <span className={`signal-dot ${alert.severity}`} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontWeight: 600, fontSize: 13 }}>{alert.message}</div>
+                    <div className="muted small">{alert.type}</div>
+                  </div>
+                  {alert.kol_id ? <Link className="small" to={`/kols/${alert.kol_id}`}>Xem →</Link> : null}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
-
-      <div className="data-health section">
-        <div>
-          <strong>Data health</strong>
-          <span className="muted small">
-            Sync gần nhất {timeAgo(summary.data?.lastSyncAt ?? null)} · {summary.data?.openAlerts ?? 0} cảnh báo
-          </span>
-        </div>
-        <Link className="btn btn-sm btn-ghost" to="/settings">Kiểm tra sync</Link>
       </div>
     </div>
   );

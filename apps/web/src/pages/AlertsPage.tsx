@@ -11,6 +11,21 @@ function severityTone(severity: Alert['severity']): 'red' | 'amber' | 'default' 
   return 'default';
 }
 
+const SEVERITY_LABEL: Record<Alert['severity'], string> = {
+  critical: 'Cần xử lý',
+  warning: 'Cần chú ý',
+  info: 'Thông tin',
+};
+
+const TYPE_LABEL: Record<string, string> = {
+  follower_drop: 'Follower giảm',
+  er_drop: 'Engagement giảm',
+  no_new_video: 'Không đăng bài',
+  breakout: 'Video breakout',
+  growth_up: 'Tăng trưởng',
+  data_error: 'Lỗi dữ liệu',
+};
+
 export function AlertsPage() {
   const queryClient = useQueryClient();
   const alerts = useQuery({
@@ -28,8 +43,12 @@ export function AlertsPage() {
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">Cảnh báo</h1>
-          <p className="page-sub">Theo dõi KOL tụt hiệu suất, ngừng đăng hoặc lỗi dữ liệu.</p>
+          <div className="eyebrow">Theo dõi</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Tín hiệu KOC</h1>
+          <p className="page-sub">
+            Biến động đáng chú ý của KOC trong danh mục: follower, engagement, nhịp đăng bài và
+            video breakout — để brand chủ động điều chỉnh kế hoạch.
+          </p>
         </div>
         <div className="topbar-actions">
           <Badge tone="red">{alerts.data?.filter((alert) => alert.status === 'open').length ?? 0} mở</Badge>
@@ -42,14 +61,14 @@ export function AlertsPage() {
       {alerts.data ? (
         alerts.data.length === 0 ? (
           <div className="card">
-            <EmptyState title="Không có cảnh báo" hint="Hệ thống đang ổn định." />
+            <EmptyState title="Không có tín hiệu mở" hint="Danh mục KOC đang ổn định." />
           </div>
         ) : (
           <div className="card table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Mức độ</th>
+                  <th>Ưu tiên</th>
                   <th>Loại</th>
                   <th>Nội dung</th>
                   <th>KOL</th>
@@ -62,14 +81,14 @@ export function AlertsPage() {
                 {alerts.data.map((alert) => (
                   <tr key={alert.id}>
                     <td>
-                      <Badge tone={severityTone(alert.severity)}>{alert.severity}</Badge>
+                      <Badge tone={severityTone(alert.severity)}>{SEVERITY_LABEL[alert.severity]}</Badge>
                     </td>
-                    <td className="small">{alert.type}</td>
+                    <td className="small">{TYPE_LABEL[alert.type] ?? alert.type}</td>
                     <td>{alert.message}</td>
                     <td>
                       {alert.kol_id ? (
                         <Link to={`/kols/${alert.kol_id}`} className="small">
-                          Xem KOL
+                          Xem hồ sơ
                         </Link>
                       ) : (
                         '—'

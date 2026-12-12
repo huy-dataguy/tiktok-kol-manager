@@ -17,6 +17,7 @@ import type { KolDetail, KolSummary, Video } from '../types';
 import { Avatar, Badge, EmptyState, ErrorBox, Loading } from '../components/ui';
 import { ShortlistButton } from '../components/ShortlistButton';
 import { formatMoney, formatNumber, formatPercent } from '../utils/format';
+import { useBrand } from '../brand/BrandProvider';
 
 function MetricBars({
   title,
@@ -50,6 +51,7 @@ function MetricBars({
 }
 
 export function ComparePage() {
+  const { brand } = useBrand();
   const [params, setParams] = useSearchParams();
   const [selected, setSelected] = useState<string[]>(
     (params.get('ids') ?? '').split(',').filter(Boolean).slice(0, 5),
@@ -69,7 +71,7 @@ export function ComparePage() {
 
   const selectedSet = useMemo(() => new Set(selected), [selected]);
   const rows = compare.data ?? [];
-  const prices = rows.map((kol) => estimateCastPrice(kol.metrics?.medianViews30 ?? null, kol.rateQuote));
+  const prices = rows.map((kol) => estimateCastPrice(kol.metrics?.medianViews30 ?? null, kol.rateQuote, brand.cpm));
 
   const videoQueries = useQueries({
     queries: rows.map((kol) => ({
@@ -111,10 +113,10 @@ export function ComparePage() {
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">So sánh KOL</h1>
+          <div className="eyebrow">Đối chiếu</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>So sánh KOC</h1>
           <p className="page-sub">
-            Chọn 2–5 KOL, đối chiếu metrics và giá ước tính — bạn tự quyết theo sản phẩm,
-            ngân sách và quy mô chiến dịch.
+            Chọn 2–5 KOC, đối chiếu phân bố view, ER và giá ước tính theo CPM của thương hiệu.
           </p>
         </div>
         <div className="topbar-actions">

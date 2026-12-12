@@ -1,233 +1,183 @@
 import { useEffect, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiGet, apiPost, apiPut } from '../api/client';
-import type { SyncStatus } from '../types';
-import { Badge, ErrorBox, Loading } from '../components/ui';
-import { timeAgo } from '../utils/format';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../auth/AuthProvider';
+import { useBrand, type BrandProfile } from '../brand/BrandProvider';
+import { Avatar, Badge } from '../components/ui';
+import { formatMoney } from '../utils/format';
 
-interface Scoring {
-  weights: {
-    er: number;
-    medianViews: number;
-    growth: number;
-    consistency: number;
-    cadence: number;
-  };
-  minViewsForScore: number;
-}
+const CATEGORIES = ['Beauty', 'Skincare', 'Makeup', 'Haircare', 'Fragrance', 'Wellness', 'Lifestyle'];
 
 export function SettingsPage() {
-  const queryClient = useQueryClient();
-  const [scoring, setScoring] = useState<Scoring | null>(null);
+  const { brand, save, saving } = useBrand();
+  const { user } = useAuth();
+  const [form, setForm] = useState<BrandProfile>(brand);
   const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const sync = useQuery({
-    queryKey: ['sync-status'],
-    queryFn: () => apiGet<SyncStatus>('/sync/status'),
-    refetchInterval: 30_000,
-  });
+  useEffect(() => setForm(brand), [brand]);
 
-  const scoringQuery = useQuery({
-    queryKey: ['scoring'],
-    queryFn: () => apiGet<Scoring>('/settings/scoring'),
-  });
+  function update<K extends keyof BrandProfile>(key: K, value: BrandProfile[K]) {
+    setForm((current) => ({ ...current, [key]: value }));
+  }
 
-  useEffect(() => {
-    if (scoringQuery.data) setScoring(scoringQuery.data);
-  }, [scoringQuery.data]);
-
-  const run = useMutation({
-    mutationFn: (job: string) => apiPost('/sync/run', { job }),
-    onSuccess: () => {
-      setMessage('Đã đưa job vào hàng đợi.');
-      void queryClient.invalidateQueries({ queryKey: ['sync-status'] });
-    },
-    onError: (error) => setMessage(error instanceof Error ? error.message : 'Không chạy được sync'),
-  });
-
-  const saveScoring = useMutation({
-    mutationFn: (payload: Scoring) => apiPut('/settings/scoring', payload),
-    onSuccess: () => {
-      setMessage('Đã lưu cấu hình scoring.');
-      void queryClient.invalidateQueries({ queryKey: ['scoring'] });
-    },
-    onError: (error) => setMessage(error instanceof Error ? error.message : 'Không lưu được scoring'),
-  });
-
-  const totalWeight = scoring
-    ? Object.values(scoring.weights).reduce((sum, value) => sum + value, 0)
-    : 0;
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    setMessage(null);
+    setError(null);
+    try {
+      await save({
+        ...form,
+        website: form.website?.trim() ? form.website.trim() : null,
+        monthlyBudget:
+          form.monthlyBudget === null || Number.isNaN(form.monthlyBudget)
+            ? null
+            : Number(form.monthlyBudget),
+        cpm: Number(form.cpm),
+      });
+      setMessage('Đã lưu hồ sơ thương hiệu.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không lưu được hồ sơ');
+    }
+  }
 
   return (
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">Cài đặt & Data health</h1>
-          <p className="page-sub">Trạng thái sync, scoring và watchlist.</p>
+          <div className="eyebrow">Workspace</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Cài đặt thương hiệu</h1>
+          <p className="page-sub">
+            Thông tin này dùng để tính giá cast, gợi ý ngân sách và hiển thị trong báo cáo gửi
+            team.
+          </p>
         </div>
       </div>
 
-      {message ? <div className="banner">{message}</div> : null}
+      {message ? <div className="banner banner-success">{message}</div> : null}
+      {error ? <div className="banner banner-error">{error}</div> : null}
 
-      {sync.isLoading ? <Loading rows={4} /> : null}
-      {sync.isError ? <ErrorBox message={(sync.error as Error).message} /> : null}
-
-      {sync.data ? (
-        <>
-          <div className="grid grid-4">
-            <div className="card card-pad">
-              <div className="kpi-label">DTK database</div>
-              <div className="kpi-value" style={{ fontSize: 20 }}>
-                <Badge tone={sync.data.dtkDatabase === 'ok' ? 'green' : 'red'}>
-                  {sync.data.dtkDatabase}
-                </Badge>
-              </div>
-              <div className="kpi-delta">Lag: {sync.data.lagSeconds ?? '—'} giây</div>
+      <div className="settings-grid">
+        <form className="card card-pad" onSubmit={onSubmit}>
+          <div className="section-head">
+            <div>
+              <h2 className="section-title">Hồ sơ thương hiệu</h2>
+              <div className="muted small">Hiển thị ở sidebar và các báo cáo.</div>
             </div>
-            <div className="card card-pad">
-              <div className="kpi-label">Watchlist</div>
-              <div className="kpi-value" style={{ fontSize: 20 }}>
-                {sync.data.watchlist.total}
-              </div>
-              <div className="kpi-delta">{sync.data.watchlist.failing} entry lỗi</div>
-            </div>
-            <div className="card card-pad">
-              <div className="kpi-label">Snapshots</div>
-              <div className="kpi-value" style={{ fontSize: 20 }}>
-                <Badge tone={sync.data.snapshots?.status === 'ok' ? 'green' : 'amber'}>
-                  {sync.data.snapshots?.status ?? 'idle'}
-                </Badge>
-              </div>
-              <div className="kpi-delta">{timeAgo(sync.data.snapshots?.last_ok_at ?? null)}</div>
-            </div>
-            <div className="card card-pad">
-              <div className="kpi-label">Metrics</div>
-              <div className="kpi-value" style={{ fontSize: 20 }}>
-                <Badge tone={sync.data.metrics?.status === 'ok' ? 'green' : 'amber'}>
-                  {sync.data.metrics?.status ?? 'idle'}
-                </Badge>
-              </div>
-              <div className="kpi-delta">{timeAgo(sync.data.metrics?.last_ok_at ?? null)}</div>
-            </div>
+            <Badge tone="brand">{form.category}</Badge>
           </div>
 
-          <div className="card card-pad section">
-            <div className="section-head">
-              <h2 className="section-title">Chạy sync thủ công</h2>
-            </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button className="btn btn-ghost" onClick={() => run.mutate('archive')} disabled={run.isPending}>
-                Sync archive
-              </button>
-              <button className="btn btn-ghost" onClick={() => run.mutate('snapshots')} disabled={run.isPending}>
-                Sync snapshots
-              </button>
-              <button className="btn btn-ghost" onClick={() => run.mutate('metrics')} disabled={run.isPending}>
-                Tính metrics
-              </button>
-              <button className="btn btn-primary" onClick={() => run.mutate('all')} disabled={run.isPending}>
-                Chạy tất cả
-              </button>
-            </div>
-            <div className="muted small" style={{ marginTop: 10 }}>
-              Sync tự động: archive/snapshots mỗi 15 phút; metrics lúc 04:20 hằng ngày.
-            </div>
-          </div>
-
-          {sync.data.watchlist.entries.length > 0 ? (
-            <div className="card table-wrap section">
-              <div className="card-pad" style={{ paddingBottom: 0 }}>
-                <h2 className="section-title">Watchlist đang lỗi</h2>
-              </div>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Target</th>
-                    <th>Label</th>
-                    <th>Lỗi</th>
-                    <th>Fail streak</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sync.data.watchlist.entries.map((entry) => (
-                    <tr key={entry.id}>
-                      <td className="small">{entry.targetId.slice(0, 18)}…</td>
-                      <td>{entry.label ?? '—'}</td>
-                      <td className="small">{entry.lastError ?? '—'}</td>
-                      <td>
-                        <Badge tone="red">{entry.consecutiveFailures}</Badge>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
-        </>
-      ) : null}
-
-      <div className="card card-pad section">
-        <div className="section-head">
-          <h2 className="section-title">Scoring weights</h2>
-          <Badge tone={Math.abs(totalWeight - 1) < 0.01 ? 'green' : 'amber'}>
-            Tổng: {totalWeight.toFixed(2)}
-          </Badge>
-        </div>
-
-        {scoring ? (
           <div className="grid grid-2">
-            {(
-              [
-                ['er', 'Engagement rate'],
-                ['medianViews', 'Median views'],
-                ['growth', 'Growth'],
-                ['consistency', 'Consistency'],
-                ['cadence', 'Posting cadence'],
-              ] as const
-            ).map(([key, label]) => (
-              <div className="field" key={key}>
-                <label>
-                  {label} ({Math.round(scoring.weights[key] * 100)}%)
-                </label>
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={scoring.weights[key]}
-                  onChange={(event) =>
-                    setScoring({
-                      ...scoring,
-                      weights: { ...scoring.weights, [key]: Number(event.target.value) },
-                    })
-                  }
-                />
-              </div>
-            ))}
             <div className="field">
-              <label>Min views để tính score</label>
+              <label>Tên thương hiệu</label>
+              <input
+                className="input"
+                value={form.name}
+                onChange={(event) => update('name', event.target.value)}
+                required
+              />
+            </div>
+            <div className="field">
+              <label>Ngành hàng</label>
+              <select
+                className="select"
+                value={form.category}
+                onChange={(event) => update('category', event.target.value)}
+              >
+                {CATEGORIES.map((item) => (
+                  <option key={item} value={item}>{item}</option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label>Website</label>
+              <input
+                className="input"
+                type="url"
+                placeholder="https://thuonghieu.vn"
+                value={form.website ?? ''}
+                onChange={(event) => update('website', event.target.value)}
+              />
+            </div>
+            <div className="field">
+              <label>CPM dùng để ước tính giá (VND / 1.000 views)</label>
               <input
                 className="input"
                 type="number"
-                value={scoring.minViewsForScore}
+                min={10000}
+                step={10000}
+                value={form.cpm}
+                onChange={(event) => update('cpm', Number(event.target.value))}
+              />
+            </div>
+            <div className="field">
+              <label>Ngân sách gợi ý mỗi tháng (VND)</label>
+              <input
+                className="input"
+                type="number"
+                min={0}
+                step={1000000}
+                placeholder="800000000"
+                value={form.monthlyBudget ?? ''}
                 onChange={(event) =>
-                  setScoring({ ...scoring, minViewsForScore: Number(event.target.value) })
+                  update('monthlyBudget', event.target.value === '' ? null : Number(event.target.value))
                 }
               />
             </div>
+            <div className="field">
+              <label>Tiền tệ</label>
+              <select
+                className="select"
+                value={form.currency}
+                onChange={(event) => update('currency', event.target.value)}
+              >
+                <option value="VND">VND</option>
+                <option value="USD">USD</option>
+              </select>
+            </div>
           </div>
-        ) : (
-          <div className="muted">Chưa tải được cấu hình scoring.</div>
-        )}
 
-        <div className="modal-actions">
-          <button
-            className="btn btn-primary"
-            disabled={!scoring || saveScoring.isPending}
-            onClick={() => scoring && saveScoring.mutate(scoring)}
-          >
-            Lưu scoring
-          </button>
+          <div className="settings-note">
+            <strong>CPM hiện tại:</strong> {new Intl.NumberFormat('vi-VN').format(form.cpm)}đ / 1.000
+            views. Giá cast hiển thị là ước tính từ median views × CPM; rate đã đàm phán (nếu có)
+            sẽ được ưu tiên.
+          </div>
+
+          <div className="modal-actions">
+            <button className="btn btn-primary" disabled={saving}>
+              {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
+            </button>
+          </div>
+        </form>
+
+        <div className="settings-side">
+          <div className="card card-pad">
+            <h2 className="section-title">Tài khoản</h2>
+            <div className="account-row">
+              <Avatar name={user?.displayName ?? 'Brand'} />
+              <div>
+                <div style={{ fontWeight: 700 }}>{user?.displayName ?? '—'}</div>
+                <div className="muted small">{user?.email ?? '—'}</div>
+              </div>
+              <Badge tone="default">{user?.role ?? '—'}</Badge>
+            </div>
+            <div className="muted small" style={{ marginTop: 12 }}>
+              Cần thêm thành viên hoặc đổi quyền? Liên hệ admin workspace.
+            </div>
+          </div>
+
+          <div className="card card-pad">
+            <h2 className="section-title">Dữ liệu & đo lường</h2>
+            <ul className="settings-list">
+              <li><span>Nguồn</span><strong>TikTok công khai</strong></li>
+              <li><span>Cập nhật</span><strong>Hằng ngày</strong></li>
+              <li><span>Lịch sử</span><strong>6 tháng / KOC</strong></li>
+              <li><span>Ngân sách gợi ý</span><strong>{formatMoney(form.monthlyBudget)}</strong></li>
+            </ul>
+            <div className="muted small" style={{ marginTop: 10 }}>
+              Cần nhập danh sách KOC riêng hoặc chạy đồng bộ? Admin có thể mở trang{' '}
+              <Link to="/admin" className="link-inline">Vận hành dữ liệu</Link>.
+            </div>
+          </div>
         </div>
       </div>
     </div>

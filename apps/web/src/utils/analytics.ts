@@ -3,10 +3,11 @@ export const DEFAULT_CPM = 200_000; // VND per 1,000 views
 export function estimateCastPrice(
   medianViews: number | null,
   rateQuote?: number | null,
+  cpm: number = DEFAULT_CPM,
 ): number | null {
   if (rateQuote !== undefined && rateQuote !== null && rateQuote > 0) return rateQuote;
   if (!medianViews || medianViews <= 0) return null;
-  return Math.round((medianViews / 1000) * DEFAULT_CPM);
+  return Math.round((medianViews / 1000) * cpm);
 }
 
 export function viewsPerMillion(

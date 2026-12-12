@@ -79,8 +79,12 @@ export function BookingsPage() {
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">Booking pipeline</h1>
-          <p className="page-sub">Kéo thả để đổi trạng thái. Completed bắt buộc nhập kết quả.</p>
+          <div className="eyebrow">Pipeline</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Booking & đối soát</h1>
+          <p className="page-sub">
+            Kéo thả để chuyển trạng thái. Khi hoàn thành, nhập views và engagement thực tế để lưu
+            báo cáo chiến dịch.
+          </p>
         </div>
         <div className="topbar-actions">
           <button className="btn btn-primary" onClick={() => setShowCreate(true)}>

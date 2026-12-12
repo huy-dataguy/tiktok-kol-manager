@@ -31,6 +31,7 @@ import type {
 } from '../types';
 import { Avatar, Badge, ErrorBox, Loading } from '../components/ui';
 import { budgetScenario, estimateCastPrice, percentile } from '../utils/analytics';
+import { useBrand } from '../brand/BrandProvider';
 import {
   dataMaturity,
   formatDate,
@@ -46,6 +47,7 @@ function metricValue(value: number | null | undefined, formatter = formatNumber)
 }
 
 export function KolDetailPage() {
+  const { brand } = useBrand();
   const { id = '' } = useParams();
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<'overview' | 'analytics' | 'insights' | 'videos' | 'booking'>(
@@ -123,6 +125,7 @@ export function KolDetailPage() {
   const estimatedPrice = estimateCastPrice(
     latest?.medianViews30 ?? null,
     kol.rateQuote,
+    brand.cpm,
   );
   const pricePerPost =
     Number(budgetPerPost) || estimatedPrice || 0;
@@ -189,7 +192,7 @@ export function KolDetailPage() {
           </h1>
           <p className="page-sub">
             @{kol.handle ?? '—'} · {kol.niche ?? 'chưa gắn niche'} · {kol.tier ?? 'chưa xếp tier'} ·
-            theo dõi từ {formatDate(kol.firstSeenAt)}
+            trong danh mục từ {formatDate(kol.firstSeenAt)}
           </p>
         </div>
         <div className="topbar-actions">
@@ -228,7 +231,7 @@ export function KolDetailPage() {
               {kol.tags.map((tag) => (
                 <Badge key={tag}>{tag}</Badge>
               ))}
-              {kol.openAlerts > 0 ? <Badge tone="red">{kol.openAlerts} alert</Badge> : null}
+              {kol.openAlerts > 0 ? <Badge tone="red">{kol.openAlerts} tín hiệu</Badge> : null}
             </div>
             <div className="muted small" style={{ marginTop: 6 }}>
               {kol.bio ?? 'Chưa có bio'} · Cập nhật {timeAgo(kol.lastSeenAt)}
@@ -239,7 +242,7 @@ export function KolDetailPage() {
               So sánh
             </Link>
             <Link className="btn btn-primary btn-sm" to="/bookings">
-              Book KOL
+              Tạo booking
             </Link>
           </div>
         </div>
@@ -283,7 +286,7 @@ export function KolDetailPage() {
           <span>Giá cast ước tính</span>
           <strong>{formatMoney(estimatedPrice)}</strong>
           <small>
-            {kol.rateQuote ? 'Theo rate quote đã nhập' : 'Median views × CPM 200k/1.000 views'}
+            {kol.rateQuote ? 'Theo rate đã đàm phán' : `Median views × CPM ${new Intl.NumberFormat('vi-VN').format(brand.cpm)}đ/1.000 views`}
           </small>
         </div>
         <div>

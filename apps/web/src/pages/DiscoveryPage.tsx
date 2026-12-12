@@ -1,71 +1,73 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiGet, apiPost } from '../api/client';
-import type { DiscoveryExternalItem, DiscoveryResponse } from '../types';
-import { Avatar, Badge, EmptyState, ErrorBox, Loading } from '../components/ui';
-import { formatNumber, formatPercent } from '../utils/format';
+import { useQuery } from '@tanstack/react-query';
+import { apiGet } from '../api/client';
+import type { DiscoveryResponse, KolSummary } from '../types';
+import { Badge, EmptyState, Loading } from '../components/ui';
+import { ShortlistButton } from '../components/ShortlistButton';
+import { useBrand } from '../brand/BrandProvider';
+import { estimateCastPrice } from '../utils/analytics';
+import { formatMoney, formatNumber, formatPercent } from '../utils/format';
 
 const SUGGESTIONS = ['son kem', 'skincare', 'review mỹ phẩm', 'makeup', 'livestream beauty'];
+const TIER_LABELS: Record<string, string> = {
+  nano: 'Nano',
+  micro: 'Micro',
+  mid: 'Mid',
+  macro: 'Macro',
+  mega: 'Mega',
+};
 
-function AddExternalButton({ item }: { item: DiscoveryExternalItem }) {
-  const queryClient = useQueryClient();
-  const [error, setError] = useState<string | null>(null);
-  const mutation = useMutation({
-    mutationFn: () =>
-      apiPost<{ kol: { id: string; nickname: string }; warnings: string[] }>('/kols', {
-        input: item.handle ? `@${item.handle}` : item.webUrl || item.secUid,
-        autoWatch: true,
-        backfillPages: 0,
-      }),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['discovery'] });
-      void queryClient.invalidateQueries({ queryKey: ['kols'] });
-      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
-    },
-    onError: (err) => setError(err instanceof Error ? err.message : 'Không thêm được KOL'),
-  });
-
-  if (item.tracked) {
-    return item.kolId ? (
-      <Link className="btn btn-sm btn-ghost" to={`/kols/${item.kolId}`}>
-        Đã theo dõi · Xem hồ sơ
-      </Link>
-    ) : (
-      <Badge tone="green">Đã theo dõi</Badge>
-    );
-  }
-
+function KolCard({ kol, price, compareLink }: { kol: KolSummary; price: number | null; compareLink: string }) {
   return (
-    <div>
-      <button
-        className="btn btn-sm btn-primary"
-        disabled={mutation.isPending}
-        onClick={() => {
-          setError(null);
-          mutation.mutate();
-        }}
-      >
-        {mutation.isPending ? 'Đang thêm...' : 'Thêm & theo dõi'}
-      </button>
-      {error ? (
-        <div className="muted small" style={{ color: 'var(--red)', marginTop: 6 }}>
-          {error}
+    <div className="candidate-card card card-pad">
+      <div className="candidate-head">
+        <div className="rec-avatar">
+          {kol.avatarUrl ? (
+            <img src={kol.avatarUrl} alt={kol.nickname} />
+          ) : (
+            <span>{kol.nickname.slice(0, 1).toUpperCase()}</span>
+          )}
         </div>
-      ) : null}
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <Link to={`/kols/${kol.id}`} className="rec-name">{kol.nickname}</Link>
+          <div className="muted small">@{kol.handle ?? '—'} · {TIER_LABELS[kol.tier ?? ''] ?? 'KOC'}</div>
+        </div>
+        <Badge tone="brand">{kol.score === null ? '—' : kol.score.toFixed(0)}</Badge>
+      </div>
+      <div className="candidate-stats">
+        <div><span>Followers</span><strong>{formatNumber(kol.followers)}</strong></div>
+        <div><span>Median views</span><strong>{formatNumber(kol.medianViews30)}</strong></div>
+        <div><span>ER 30d</span><strong>{formatPercent(kol.erMedian30)}</strong></div>
+        <div><span>Giá ước tính</span><strong>{formatMoney(price)}</strong></div>
+      </div>
+      <div className="rec-actions">
+        <ShortlistButton kol={kol} label />
+        <Link className="btn btn-sm btn-ghost" to={compareLink}>So sánh</Link>
+        <Link className="btn btn-sm btn-ghost" to={`/kols/${kol.id}`}>Hồ sơ</Link>
+      </div>
     </div>
   );
 }
 
 export function DiscoveryPage() {
+  const { brand } = useBrand();
   const [params, setParams] = useSearchParams();
   const q = (params.get('q') ?? '').trim();
   const [input, setInput] = useState(params.get('q') ?? '');
+  const [tier, setTier] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [minEr, setMinEr] = useState('');
+
+  const browse = useQuery({
+    queryKey: ['discovery', 'browse'],
+    queryFn: () => apiGet<KolSummary[]>('/kols?limit=100&sort=score&order=desc'),
+    enabled: q.length < 2,
+  });
 
   const discovery = useQuery({
     queryKey: ['discovery', q],
-    queryFn: () =>
-      apiGet<DiscoveryResponse>(`/discovery/search?q=${encodeURIComponent(q)}&limit=20`),
+    queryFn: () => apiGet<DiscoveryResponse>(`/discovery/search?q=${encodeURIComponent(q)}&limit=20`),
     enabled: q.length >= 2,
     retry: false,
   });
@@ -81,42 +83,68 @@ export function DiscoveryPage() {
     search(input);
   }
 
-  const local = discovery.data?.local ?? [];
-  const external = discovery.data?.tiktok ?? [];
-  const warnings = discovery.data?.warnings ?? [];
+  const local = (q.length >= 2 ? (discovery.data?.local ?? []) : (browse.data ?? [])) as KolSummary[];
+
+  const filtered = useMemo(() => {
+    const priceCap = Number(maxPrice);
+    const erFloor = Number(minEr);
+    return local.filter((kol) => {
+      if (tier && kol.tier !== tier) return false;
+      const price = estimateCastPrice(kol.medianViews30, null, brand.cpm);
+      if (Number.isFinite(priceCap) && priceCap > 0 && price !== null && price > priceCap) return false;
+      if (Number.isFinite(erFloor) && erFloor > 0 && (kol.erMedian30 ?? 0) < erFloor) return false;
+      return true;
+    });
+  }, [local, tier, maxPrice, minEr, brand.cpm]);
+
+  const loading = q.length >= 2 ? discovery.isLoading : browse.isLoading;
 
   return (
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">Tìm KOC</h1>
+          <div className="eyebrow">Discovery</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Khám phá KOC beauty</h1>
           <p className="page-sub">
-            Tìm người bán hàng theo sản phẩm, ngành hàng, tên hoặc handle — rồi đưa vào danh sách
-            theo dõi.
+            Tìm theo tên, handle hoặc nhóm nội dung. Lọc theo tier, ER và ngân sách — thêm vào
+            shortlist ngay trên thẻ.
           </p>
+        </div>
+        <div className="topbar-actions">
+          <Link className="btn btn-ghost" to="/shortlist">Shortlist của bạn</Link>
         </div>
       </div>
 
-      <div className="card card-pad" style={{ marginBottom: 18 }}>
-        <form onSubmit={submit} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+      <div className="card card-pad discover-search">
+        <form onSubmit={submit} className="discover-form">
           <input
             className="input"
-            style={{ flex: '1 1 420px' }}
-            placeholder="Ví dụ: son kem, skincare, review mỹ phẩm, @bethibang..."
+            placeholder="Ví dụ: son kem, skincare, @linhbeauty..."
             value={input}
             onChange={(event) => setInput(event.target.value)}
           />
-          <button className="btn btn-primary" disabled={input.trim().length < 2}>
+          <button className="btn btn-primary" disabled={input.trim().length > 0 && input.trim().length < 2}>
             Tìm KOC
           </button>
+          {q ? (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => {
+                setInput('');
+                search('');
+              }}
+            >
+              Xoá tìm kiếm
+            </button>
+          ) : null}
         </form>
-        <div className="muted small" style={{ marginTop: 10 }}>
-          Gợi ý:{' '}
+        <div className="discover-suggest">
+          <span className="muted small">Gợi ý:</span>
           {SUGGESTIONS.map((item) => (
             <button
               key={item}
-              className="btn btn-sm btn-ghost"
-              style={{ marginRight: 6, marginTop: 4 }}
+              className="chip-btn"
               onClick={() => {
                 setInput(item);
                 search(item);
@@ -128,126 +156,78 @@ export function DiscoveryPage() {
         </div>
       </div>
 
-      {q.length < 2 ? (
-        <div className="card card-pad">
+      <div className="card card-pad discover-filters">
+        <div className="field">
+          <label>Tier</label>
+          <select className="select" value={tier} onChange={(event) => setTier(event.target.value)}>
+            <option value="">Tất cả tier</option>
+            {Object.keys(TIER_LABELS).map((item) => (
+              <option key={item} value={item}>{TIER_LABELS[item]}</option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label>Ngân sách tối đa / bài</label>
+          <input
+            className="input"
+            type="number"
+            placeholder="15000000"
+            value={maxPrice}
+            onChange={(event) => setMaxPrice(event.target.value)}
+          />
+        </div>
+        <div className="field">
+          <label>ER tối thiểu</label>
+          <input
+            className="input"
+            type="number"
+            step="0.005"
+            placeholder="0.02"
+            value={minEr}
+            onChange={(event) => setMinEr(event.target.value)}
+          />
+        </div>
+        <div className="discover-count">
+          <span className="muted small">Kết quả</span>
+          <strong>{filtered.length}</strong>
+        </div>
+      </div>
+
+      <div className="section-head" style={{ marginTop: 20 }}>
+        <div>
+          <h2 className="section-title">
+            {q.length >= 2 ? `Kết quả cho “${q}”` : 'KOC nổi bật theo điểm phù hợp'}
+          </h2>
+          <div className="muted small">
+            {q.length >= 2
+              ? 'Kết quả trong danh mục đang theo dõi. KOC ngoài hệ thống có thể thêm bằng handle.'
+              : 'Danh sách gợi ý dựa trên hiệu suất 6 tháng gần nhất.'}
+          </div>
+        </div>
+        <Link className="small muted" to="/kols">Bộ lọc nâng cao →</Link>
+      </div>
+
+      {loading ? <Loading rows={6} /> : null}
+
+      {!loading && filtered.length === 0 ? (
+        <div className="card">
           <EmptyState
-            title="Nhập từ khoá để bắt đầu"
-            hint="Hệ thống tìm trong KOL bạn đã theo dõi trước, sau đó tìm thêm trên TikTok qua dtk."
+            title="Không có KOC phù hợp"
+            hint="Thử nới ngân sách, giảm ER tối thiểu hoặc tìm bằng handle khác."
           />
         </div>
       ) : null}
 
-      {warnings.length > 0 ? (
-        <div className="banner" style={{ marginBottom: 14 }}>
-          {warnings.map((warning) => (
-            <div key={warning}>{warning}</div>
-          ))}
-        </div>
-      ) : null}
-
-      {discovery.isLoading ? <Loading rows={4} /> : null}
-      {discovery.isError ? (
-        <ErrorBox
-          message={(discovery.error as Error).message}
-          onRetry={() => void discovery.refetch()}
-        />
-      ) : null}
-
-      {discovery.data ? (
-        <>
-          <div className="section-head">
-            <h2 className="section-title">Trong dữ liệu của bạn</h2>
-            <span className="muted small">{local.length} kết quả</span>
-          </div>
-          {local.length === 0 ? (
-            <div className="card card-pad muted" style={{ marginBottom: 18 }}>
-              Chưa có KOL nào trong dữ liệu khớp từ khoá này.
-            </div>
-          ) : (
-            <div className="candidate-grid" style={{ marginBottom: 22 }}>
-              {local.map((item) => (
-                <div key={item.id} className="card card-pad candidate-card">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <Avatar src={item.avatarUrl} name={item.nickname} />
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <Link to={`/kols/${item.id}`} style={{ fontWeight: 700 }}>
-                        {item.nickname}
-                      </Link>
-                      <div className="muted small">@{item.handle ?? '—'}</div>
-                    </div>
-                    {item.niche ? <Badge tone="brand">{item.niche}</Badge> : null}
-                  </div>
-                  <div className="candidate-stats">
-                    <div>
-                      <div className="muted small">Followers</div>
-                      <strong>{formatNumber(item.followers)}</strong>
-                    </div>
-                    <div>
-                      <div className="muted small">Median views</div>
-                      <strong>{formatNumber(item.medianViews30)}</strong>
-                    </div>
-                    <div>
-                      <div className="muted small">ER 30d</div>
-                      <strong>{formatPercent(item.erMedian30)}</strong>
-                    </div>
-                    <div>
-                      <div className="muted small">Score</div>
-                      <strong>{item.score === null ? '—' : item.score.toFixed(1)}</strong>
-                    </div>
-                  </div>
-                  <Link className="btn btn-sm btn-ghost" to={`/kols/${item.id}`}>
-                    Xem hồ sơ
-                  </Link>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <div className="section-head">
-            <h2 className="section-title">Trên TikTok</h2>
-            <span className="muted small">
-              {external.length} kết quả · tối đa 10 tài khoản mỗi từ khoá
-            </span>
-          </div>
-          {external.length === 0 ? (
-            <div className="card card-pad muted">
-              Không tìm thấy tài khoản mới. Thử từ khoá khác hoặc thêm handle trực tiếp ở trang
-              KOL/KOC.
-            </div>
-          ) : (
-            <div className="candidate-grid">
-              {external.map((item) => (
-                <div key={item.secUid} className="card card-pad candidate-card">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <Avatar src={item.avatarUrl} name={item.nickname} />
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ fontWeight: 700 }}>
-                        {item.nickname} {item.verified ? '✓' : ''}
-                      </div>
-                      <div className="muted small">@{item.handle ?? '—'}</div>
-                    </div>
-                    {item.tracked ? <Badge tone="green">Đã theo dõi</Badge> : null}
-                  </div>
-                  <div className="muted small" style={{ minHeight: 34, overflow: 'hidden' }}>
-                    {item.bio || 'Chưa có bio.'}
-                  </div>
-                  <div className="candidate-stats">
-                    <div>
-                      <div className="muted small">Followers</div>
-                      <strong>{formatNumber(item.followers)}</strong>
-                    </div>
-                    <div>
-                      <div className="muted small">Tổng tim</div>
-                      <strong>{formatNumber(item.totalLikes)}</strong>
-                    </div>
-                  </div>
-                  <AddExternalButton item={item} />
-                </div>
-              ))}
-            </div>
-          )}
-        </>
-      ) : null}
+      <div className="candidate-grid">
+        {filtered.map((kol) => (
+          <KolCard
+            key={kol.id}
+            kol={kol}
+            price={estimateCastPrice(kol.medianViews30, null, brand.cpm)}
+            compareLink={`/compare?ids=${kol.id}`}
+          />
+        ))}
+      </div>
     </div>
   );
 }

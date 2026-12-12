@@ -24,6 +24,17 @@ const scoringSchema = z.object({
 type TagBody = z.infer<typeof tagSchema>;
 type ScoringBody = z.infer<typeof scoringSchema>;
 
+const brandSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  category: z.string().trim().min(1).max(60).default('Beauty'),
+  website: z.string().trim().url().nullable().optional(),
+  cpm: z.coerce.number().int().min(10_000).max(5_000_000).default(200_000),
+  monthlyBudget: z.coerce.number().int().min(0).nullable().optional(),
+  currency: z.string().trim().length(3).default('VND'),
+});
+
+type BrandBody = z.infer<typeof brandSchema>;
+
 @Controller('tags')
 export class TagsController {
   constructor(private readonly catalog: CatalogService) {}
@@ -63,5 +74,29 @@ export class SettingsController {
     @CurrentUser() user: { id: string },
   ) {
     return this.catalog.updateScoring(body.weights, body.minViewsForScore, user.id);
+  }
+
+  @Get('brand')
+  getBrand() {
+    return this.catalog.getBrand();
+  }
+
+  @Roles('admin', 'analyst')
+  @Put('brand')
+  updateBrand(
+    @Body(new ZodValidationPipe(brandSchema)) body: BrandBody,
+    @CurrentUser() user: { id: string },
+  ) {
+    return this.catalog.updateBrand(
+      {
+        name: body.name,
+        category: body.category,
+        website: body.website ?? null,
+        cpm: body.cpm,
+        monthlyBudget: body.monthlyBudget ?? null,
+        currency: body.currency,
+      },
+      user.id,
+    );
   }
 }

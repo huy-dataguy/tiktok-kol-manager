@@ -17,6 +17,8 @@ export function ShortlistButton({
       void queryClient.invalidateQueries({ queryKey: ['kols'] });
       void queryClient.invalidateQueries({ queryKey: ['kol', kol.id] });
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['shortlist'] });
+      void queryClient.invalidateQueries({ queryKey: ['shortlist-count'] });
     },
   });
 

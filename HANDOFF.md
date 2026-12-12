@@ -77,8 +77,10 @@ Tất cả bind loopback. Đổi mật khẩu/secret trước khi dùng thật.
 
 ### Production (Vercel + Neon, từ 2026-12-12)
 
-- Web + API: https://tiktok-kol-intel.vercel.app (1 project, SPA + `/api` function).
-- Postgres: Neon `tiktok-kol-intel` (ap-southeast-1, DB `kolapp`), dữ liệu demo.
+- Web + API: https://tiktok-kol-intel.vercel.app — **Glowbase**, workspace cho brand team (SPA + `/api` function).
+- Postgres: Neon `tiktok-kol-intel` (ap-southeast-1, DB `kolapp`): 144 KOC beauty, 6 tháng metrics, 3 campaign, 30 booking.
+- Seed lại: `DATABASE_URL=... npm run seed:beauty`.
+- Trang admin (sync/import/scoring) tách riêng ở `/admin`, brand team không thấy trong nav chính.
 - Repo: https://github.com/huy-dataguy/tiktok-kol-intel (private).
 - dtk/Redis/browser **không** có trên production → `health.dtkApi = down`, sync/crawl phải chạy local.
 - Chi tiết: [`docs/17-vercel-deploy.md`](docs/17-vercel-deploy.md).

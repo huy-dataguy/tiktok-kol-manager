@@ -25,6 +25,16 @@ export function formatMoney(value: number | string | null | undefined, currency 
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency }).format(number);
 }
 
+/** Compact money for KPI cards: 450 tr, 1,2 tỷ. */
+export function formatMoneyShort(value: number | null | undefined): string {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '—';
+  const abs = Math.abs(value);
+  if (abs >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(abs >= 10_000_000_000 ? 0 : 1)} tỷ`;
+  if (abs >= 1_000_000) return `${(value / 1_000_000).toFixed(abs >= 10_000_000 ? 0 : 1)} tr`;
+  if (abs >= 1_000) return `${(value / 1_000).toFixed(0)}K`;
+  return String(Math.round(value));
+}
+
 export function formatDate(value: string | Date | null | undefined): string {
   if (!value) return '—';
   const date = value instanceof Date ? value : new Date(value);

@@ -3,11 +3,10 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { apiGetPage, downloadCsv } from '../api/client';
 import type { KolSummary } from '../types';
-import { AddKolModal } from '../components/AddKolModal';
-import { ImportKolModal } from '../components/ImportKolModal';
 import { ShortlistButton } from '../components/ShortlistButton';
 import { Avatar, Badge, EmptyState, ErrorBox, Growth, Loading } from '../components/ui';
 import { estimateCastPrice, viewsPerMillion } from '../utils/analytics';
+import { useBrand } from '../brand/BrandProvider';
 import {
   dataMaturity,
   formatMoney,
@@ -49,11 +48,10 @@ function statusTone(status: string): 'green' | 'amber' | 'red' | 'default' {
 
 export function KolsPage() {
   const [params, setParams] = useSearchParams();
-  const [showAdd, setShowAdd] = useState(false);
-  const [showImport, setShowImport] = useState(false);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const { brand } = useBrand();
 
   const q = params.get('q') ?? '';
   const niche = params.get('niche') ?? '';
@@ -139,27 +137,24 @@ export function KolsPage() {
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">Danh sách KOC</h1>
+          <div className="eyebrow">Danh mục</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Danh sách KOC beauty</h1>
           <p className="page-sub">
-            Xếp hạng theo hiệu suất 30 ngày, kèm giá cast ước tính và bộ lọc theo ngân sách.
+            Bảng điều khiển đầy đủ: lọc theo follower, ER, median views và ngân sách; tick 2–5 KOC
+            để so sánh hoặc thêm vào shortlist.
           </p>
         </div>
         <div className="topbar-actions">
-          <button className="btn btn-ghost" disabled={exporting} onClick={() => void exportCsv()}>
+          <Link className="btn btn-ghost" to="/discovery">Khám phá thêm</Link>
+          <button className="btn btn-primary" disabled={exporting} onClick={() => void exportCsv()}>
             {exporting ? 'Đang export...' : 'Export CSV'}
-          </button>
-          <button className="btn btn-ghost" onClick={() => setShowImport(true)}>
-            Import CSV
-          </button>
-          <button className="btn btn-primary" onClick={() => setShowAdd(true)}>
-            + Thêm KOL
           </button>
         </div>
       </div>
 
       <div className="guide-banner">
         <strong>Dữ liệu để bạn tự đánh giá:</strong> lọc theo ngành, follower, ER, median
-        views và ngân sách; tick 2–5 KOL để so sánh. Giá cast chỉ là ước tính từ median views.
+        views và ngân sách; tick 2–5 KOC để so sánh. Giá cast là ước tính từ median views.
       </div>
 
       {exportError ? <div className="banner banner-error">{exportError}</div> : null}
@@ -300,7 +295,7 @@ export function KolsPage() {
               </thead>
               <tbody>
                 {items.map((kol) => {
-                  const price = estimateCastPrice(kol.medianViews30);
+                  const price = estimateCastPrice(kol.medianViews30, null, brand.cpm);
                   const vpm = viewsPerMillion(kol.medianViews30, price);
                   const maturity = dataMaturity(kol.firstSeenAt);
                   const checked = compareIds.includes(kol.id);
@@ -395,12 +390,6 @@ export function KolsPage() {
         </div>
       ) : null}
 
-      {showAdd ? (
-        <AddKolModal onClose={() => setShowAdd(false)} />
-      ) : null}
-      {showImport ? (
-        <ImportKolModal onClose={() => setShowImport(false)} />
-      ) : null}
     </div>
   );
 }

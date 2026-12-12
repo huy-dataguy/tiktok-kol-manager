@@ -49,8 +49,12 @@ export function CampaignsPage() {
     <div>
       <div className="topbar">
         <div>
-          <h1 className="page-title">Chiến dịch</h1>
-          <p className="page-sub">Quản lý ngân sách, mục tiêu và các booking theo campaign.</p>
+          <div className="eyebrow">Kế hoạch</div>
+          <h1 className="page-title" style={{ marginTop: 4 }}>Chiến dịch & ngân sách</h1>
+          <p className="page-sub">
+            Gắn KOC, booking và kết quả về cùng một chiến dịch để biết ngân sách nào đang sinh
+            hiệu quả.
+          </p>
         </div>
         <div className="topbar-actions">
           <button className="btn btn-primary" onClick={() => setShowCreate(true)}>

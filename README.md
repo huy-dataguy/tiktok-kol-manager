@@ -1,6 +1,6 @@
 # TikTok KOL/KOC Intelligence
 
-Ứng dụng quản lý và phân tích KOL/KOC TikTok: theo dõi follower/view/like theo ngày, tính ER, xếp hạng, quản lý pipeline booking.
+Workspace cho team brand ngành làm đẹp: khám phá KOC beauty, shortlist theo ngân sách, so sánh hiệu suất, quản lý chiến dịch và booking. Giao diện được thiết kế cho marketer/nhãn hàng, phần vận hành dữ liệu (crawl/sync/import) tách riêng cho admin.
 
 - **Data engine**: [Evil0ctal/Douyin_TikTok_Download_API](https://github.com/Evil0ctal/Douyin_TikTok_Download_API) v5 (self-host).
 - **Backend**: NestJS + Fastify + Kysely + PostgreSQL.

@@ -60,7 +60,17 @@ npm run seed           # admin user + tags + settings
 npm run seed:demo      # dữ liệu demo (5 KOL, video, metrics, bookings, alerts)
 ```
 
-Muốn xoá dữ liệu demo: `npm run seed:demo -- --cleanup` với cùng `DATABASE_URL`.
+Production hiện chạy dữ liệu KOC beauty (không phải demo 5 KOL):
+
+```bash
+DATABASE_URL='postgresql://...' npm run seed:beauty
+```
+
+Script `scripts/seed-beauty.mjs` reset dữ liệu workspace rồi import 144 KOC beauty từ
+`data/beauty-200-kol-koc-vn-2026.csv`, sinh 180 ngày snapshot/metrics, 12 video/KOC,
+3 chiến dịch beauty, 30 booking và tín hiệu. Deterministic nên chạy lại cho kết quả giống nhau.
+
+Muốn xoá dữ liệu demo cũ: `npm run seed:demo -- --cleanup` với cùng `DATABASE_URL`.
 
 ## 4. Deploy
 
@@ -101,7 +111,7 @@ Development).
 |---|---|
 | dtk (TimescaleDB, Redis, browser-rpc) không deploy | Không crawl/sync thật; discovery chỉ tìm trong DB local |
 | Cron tắt | Metrics không tự tính; dữ liệu demo là tĩnh |
-| Dữ liệu local (50 KOL crawl thật) không copy lên Neon | Production đang chạy seed demo; muốn có dữ liệu thật phải export/import |
+| Data production là mock deterministic từ CSV beauty | Số liệu minh họa cho demo; muốn số thật phải chạy dtk rồi sync |
 | Serverless cold start | Request đầu tiên sau idle chậm vài trăm ms–vài giây |
 | Neon free tier | Compute auto-suspend; request đầu sau suspend chậm hơn |
 

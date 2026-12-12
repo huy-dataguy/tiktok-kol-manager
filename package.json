@@ -15,7 +15,8 @@
     "seed:demo": "npm run seed:demo -w @kol/api",
     "db:local": "node scripts/dev-postgres.mjs",
     "test": "npm run test -w @kol/api",
-    "typecheck": "npm run typecheck -w @kol/api && npm run typecheck -w @kol/web"
+    "typecheck": "npm run typecheck -w @kol/api && npm run typecheck -w @kol/web",
+    "seed:beauty": "node scripts/seed-beauty.mjs"
   },
   "engines": {
     "node": "24.x"
