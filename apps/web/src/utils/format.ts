@@ -94,11 +94,11 @@ export function dataMaturity(
   const date = firstSeenAt instanceof Date ? firstSeenAt : new Date(firstSeenAt);
   if (Number.isNaN(date.getTime())) return { label: 'unknown', tone: 'default', days: null };
   const days = Math.max(0, Math.floor((Date.now() - date.getTime()) / 86_400_000));
-  if (days < 30) return { label: 'insufficient', tone: 'amber', days };
-  if (days < 90) return { label: 'provisional', tone: 'amber', days };
-  if (days < 180) return { label: 'reliable', tone: 'green', days };
-  if (days < 365) return { label: 'strong', tone: 'green', days };
-  return { label: 'annual', tone: 'brand', days };
+  if (days < 30) return { label: 'Chưa đủ dữ liệu', tone: 'amber', days };
+  if (days < 90) return { label: 'Tạm thời', tone: 'amber', days };
+  if (days < 180) return { label: 'Ổn định', tone: 'green', days };
+  if (days < 365) return { label: 'Đáng tin cậy', tone: 'green', days };
+  return { label: 'Trên 1 năm', tone: 'brand', days };
 }
 
 export function statusLabel(status: string): string {

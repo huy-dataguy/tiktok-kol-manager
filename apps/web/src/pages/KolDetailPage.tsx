@@ -226,7 +226,7 @@ export function KolDetailPage() {
               {kol.verified ? <Badge tone="brand">Verified</Badge> : null}
               <Badge tone={maturity.tone}>{maturity.label}</Badge>
               <Badge tone={beautyFit ? 'green' : 'default'}>
-                {beautyFit ? 'Beauty fit' : 'Kiểm tra ngành'}
+                {beautyFit ? 'Phù hợp beauty' : 'Kiểm tra ngành'}
               </Badge>
               {kol.tags.map((tag) => (
                 <Badge key={tag}>{tag}</Badge>
