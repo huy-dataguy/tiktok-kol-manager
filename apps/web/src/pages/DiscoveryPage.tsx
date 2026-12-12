@@ -58,6 +58,7 @@ export function DiscoveryPage() {
   const [tier, setTier] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [minEr, setMinEr] = useState('');
+  const [visible, setVisible] = useState(18);
 
   const browse = useQuery({
     queryKey: ['discovery', 'browse'],
@@ -98,6 +99,7 @@ export function DiscoveryPage() {
   }, [local, tier, maxPrice, minEr, brand.cpm]);
 
   const loading = q.length >= 2 ? discovery.isLoading : browse.isLoading;
+  const shown = filtered.slice(0, visible);
 
   return (
     <div>
@@ -219,7 +221,7 @@ export function DiscoveryPage() {
       ) : null}
 
       <div className="candidate-grid">
-        {filtered.map((kol) => (
+        {shown.map((kol) => (
           <KolCard
             key={kol.id}
             kol={kol}
@@ -228,6 +230,14 @@ export function DiscoveryPage() {
           />
         ))}
       </div>
+
+      {filtered.length > shown.length ? (
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
+          <button className="btn btn-ghost" onClick={() => setVisible((current) => current + 18)}>
+            Xem thêm {Math.min(18, filtered.length - shown.length)} KOC
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

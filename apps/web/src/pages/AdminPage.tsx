@@ -142,7 +142,7 @@ export function AdminPage() {
               </button>
             </div>
             <div className="muted small" style={{ marginTop: 10 }}>
-              Sync tự động: archive/snapshots mỗi 15 phút; metrics lúc 04:20 hằng ngày.
+              Trên Vercel scheduler đang tắt — chạy tay tại đây hoặc gọi cron từ ngoài. Khi chạy local, archive/snapshots tự chạy mỗi 15 phút.
             </div>
           </div>
 

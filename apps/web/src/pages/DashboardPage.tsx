@@ -28,6 +28,15 @@ import {
 } from '../utils/format';
 
 const CHART_COLORS = ['#6d5efc', '#22d3ee', '#12b76a', '#f79009', '#f04438'];
+const SIGNAL_TYPE_LABELS: Record<string, string> = {
+  follower_drop: 'Follower giảm',
+  er_drop: 'Engagement giảm',
+  no_new_video: 'Không đăng bài',
+  breakout: 'Video breakout',
+  growth_up: 'Tăng trưởng',
+  data_error: 'Lỗi dữ liệu',
+};
+
 const TIER_LABELS: Record<string, string> = {
   nano: 'Nano',
   micro: 'Micro',
@@ -440,7 +449,7 @@ export function DashboardPage() {
                   <span className={`signal-dot ${alert.severity}`} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 600, fontSize: 13 }}>{alert.message}</div>
-                    <div className="muted small">{alert.type}</div>
+                    <div className="muted small">{SIGNAL_TYPE_LABELS[alert.type] ?? alert.type}</div>
                   </div>
                   {alert.kol_id ? <Link className="small" to={`/kols/${alert.kol_id}`}>Xem →</Link> : null}
                 </div>

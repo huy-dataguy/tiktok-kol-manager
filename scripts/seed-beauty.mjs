@@ -239,6 +239,7 @@ async function main() {
     ]) {
       await client.query(`DELETE FROM ${table}`);
     }
+    await client.query('DELETE FROM sync_state');
     await client.query("DELETE FROM setting WHERE key = 'mock6m.run'");
 
     const admin = await client.query("select id from app_user where role='admin' order by created_at limit 1");
@@ -401,7 +402,17 @@ async function main() {
         if (!metricsByDayNiche.has(key)) metricsByDayNiche.set(key, []);
         metricsByDayNiche.get(key).push(metric);
 
-        if (i === DAYS - 1) scores.push({ kolId, score, followers, tier: koc.tier, price: estPrice });
+        if (i === DAYS - 1) {
+          scores.push({
+            kolId,
+            score,
+            followers,
+            tier: koc.tier,
+            price: estPrice,
+            medianViews,
+            er,
+          });
+        }
       }
 
       /* videos */
@@ -638,6 +649,9 @@ async function main() {
             ? 'completed'
             : pick(statuses);
       const completed = status === 'completed';
+      const deliveredViews = completed
+        ? Math.round((kol.medianViews ?? 10_000) * rand(0.6, 2.6))
+        : null;
       bookingRows.push([
         campaignIds[campaignIndex],
         kol.kolId,
@@ -647,8 +661,8 @@ async function main() {
         pick(deliverables),
         dayString(-randInt(0, 40)),
         dayString(randInt(1, 30)),
-        completed ? Math.round(kol.price * rand(4, 12)) : null,
-        completed ? randInt(800, 22_000) : null,
+        deliveredViews,
+        deliveredViews ? Math.round(deliveredViews * (kol.er ?? 0.04) * rand(0.8, 1.2)) : null,
         completed ? 'Đã đối soát với brand team' : null,
         adminId,
       ]);
