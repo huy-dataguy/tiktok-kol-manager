@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiGet, apiPost } from '../api/client';
 import type { Booking, Campaign } from '../types';
 import { Badge, EmptyState, ErrorBox, Loading, Modal } from '../components/ui';
-import { formatDate, formatMoney, formatNumber, statusLabel } from '../utils/format';
+import { formatDate, formatMoney, formatMoneyShort, formatNumber, statusLabel } from '../utils/format';
 
 export function CampaignsPage() {
   const queryClient = useQueryClient();
@@ -82,13 +82,11 @@ export function CampaignsPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Tên</th>
-                  <th>Sản phẩm</th>
-                  <th>Mục tiêu</th>
+                  <th>Chiến dịch</th>
                   <th>Ngân sách</th>
-                  <th>Bookings</th>
-                  <th>Hoàn thành</th>
+                  <th>Booking</th>
                   <th>Views</th>
+                  <th>CPM</th>
                   <th>Thời gian</th>
                   <th>Trạng thái</th>
                 </tr>
@@ -101,17 +99,25 @@ export function CampaignsPage() {
                     views: 0,
                     value: 0,
                   };
+                  const cpm = item.views > 0 ? (item.value / item.views) * 1000 : null;
                   return (
                     <tr key={campaign.id}>
-                      <td style={{ fontWeight: 700 }}>{campaign.name}</td>
-                      <td>{campaign.product ?? '—'}</td>
-                      <td>{campaign.objective ?? '—'}</td>
-                      <td className="num">{formatMoney(campaign.budget, campaign.currency)}</td>
-                      <td className="num">{item.bookings}</td>
-                      <td className="num">{item.completed}</td>
+                      <td>
+                        <div style={{ fontWeight: 700 }}>{campaign.name}</div>
+                        <div className="muted small">
+                          {campaign.product ?? '—'} · {campaign.objective ?? '—'}
+                        </div>
+                      </td>
+                      <td className="num">{formatMoneyShort(Number(campaign.budget ?? 0))}</td>
+                      <td className="num">
+                        {item.bookings}
+                        <div className="muted small">{item.completed} hoàn thành</div>
+                      </td>
                       <td className="num">{formatNumber(item.views)}</td>
+                      <td className="num">{cpm === null ? '—' : formatMoneyShort(cpm)}</td>
                       <td className="small">
-                        {formatDate(campaign.start_date)} → {formatDate(campaign.end_date)}
+                        {formatDate(campaign.start_date).slice(0, 5)} →{' '}
+                        {formatDate(campaign.end_date).slice(0, 5)}
                       </td>
                       <td>
                         <Badge tone={campaign.status === 'active' ? 'green' : 'default'}>
