@@ -43,7 +43,9 @@ async function createApp(): Promise<NestFastifyApplication> {
   app.useGlobalFilters(new AllExceptionsFilter());
   app.useGlobalInterceptors(new EnvelopeInterceptor());
 
-  // No listen() in serverless: only make the Fastify instance ready.
+  // No listen() in serverless: init() registers the routes, ready() opens the
+  // Fastify instance so it can serve the request passed by Vercel.
+  await app.init();
   await app.getHttpAdapter().getInstance().ready();
   return app;
 }

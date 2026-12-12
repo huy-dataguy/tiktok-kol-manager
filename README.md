@@ -7,6 +7,10 @@
 - **Frontend**: React + Vite + TypeScript + TanStack Query + Recharts.
 - **Specs**: xem thư mục [`docs/`](docs/README.md) và [`specs/`](specs/README.md).
 
+**Production demo**: https://tiktok-kol-intel.vercel.app — web + API trên Vercel,
+Postgres trên Neon. Chi tiết env, migrate, giới hạn: [`docs/17-vercel-deploy.md`](docs/17-vercel-deploy.md).
+(dtk không deploy trên Vercel, nên sync/crawl thật chỉ chạy ở môi trường local.)
+
 ## 1. Kiến trúc ngắn
 
 ```text
@@ -288,6 +292,7 @@ npm run build     # API + web
 - [`docs/14-beauty-200-kol-koc-vn-2026.md`](docs/14-beauty-200-kol-koc-vn-2026.md) — shortlist 200 KOL/KOC beauty cho Colorkey (son, mặt nạ, sữa rửa mặt, live).
 - [`docs/15-local-linux-deploy.md`](docs/15-local-linux-deploy.md) — triển khai Linux: TimescaleDB Docker, start/stop/backup, verify.
 - [`docs/16-product-blueprint.md`](docs/16-product-blueprint.md) — blueprint sản phẩm: discovery search-first, feature map dtk, roadmap.
+- [`docs/17-vercel-deploy.md`](docs/17-vercel-deploy.md) — deploy web + API lên Vercel, Neon, env vars, giới hạn.
 - [`docs/01-data-source-analysis.md`](docs/01-data-source-analysis.md) — phân tích dtk + rate limit.
 - [`docs/02-prd.md`](docs/02-prd.md) — yêu cầu sản phẩm.
 - [`docs/03-architecture.md`](docs/03-architecture.md) — kiến trúc.

@@ -75,6 +75,14 @@ Cập nhật: **2026-12-11** (phiên đầu tiên trên Linux).
 
 Tất cả bind loopback. Đổi mật khẩu/secret trước khi dùng thật.
 
+### Production (Vercel + Neon, từ 2026-12-12)
+
+- Web + API: https://tiktok-kol-intel.vercel.app (1 project, SPA + `/api` function).
+- Postgres: Neon `tiktok-kol-intel` (ap-southeast-1, DB `kolapp`), dữ liệu demo.
+- Repo: https://github.com/huy-dataguy/tiktok-kol-intel (private).
+- dtk/Redis/browser **không** có trên production → `health.dtkApi = down`, sync/crawl phải chạy local.
+- Chi tiết: [`docs/17-vercel-deploy.md`](docs/17-vercel-deploy.md).
+
 ## 4. Chạy / dừng trên Linux
 
 ```bash

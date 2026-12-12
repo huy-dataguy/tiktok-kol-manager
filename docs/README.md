@@ -57,6 +57,7 @@ Trạng thái: **MVP đã chạy trên Linux** (dtk + TimescaleDB Docker + app n
 | [14-beauty-200-kol-koc-vn-2026.md](14-beauty-200-kol-koc-vn-2026.md) | Shortlist 200 KOL/KOC beauty cho Colorkey: son, mặt nạ, sữa rửa mặt, live |
 | [15-local-linux-deploy.md](15-local-linux-deploy.md) | Triển khai Linux: TimescaleDB Docker, dtk/browser native, start/stop/backup, verify |
 | [16-product-blueprint.md](16-product-blueprint.md) | Blueprint sản phẩm: discovery search-first, feature map dtk, roadmap, non-goals |
+| [17-vercel-deploy.md](17-vercel-deploy.md) | Deploy web + API lên Vercel, Neon Postgres, env vars, giới hạn serverless |
 
 Bàn giao & lịch sử:
 
