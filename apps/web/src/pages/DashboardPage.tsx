@@ -32,7 +32,7 @@ const SIGNAL_TYPE_LABELS: Record<string, string> = {
   follower_drop: 'Follower giảm',
   er_drop: 'Engagement giảm',
   no_new_video: 'Không đăng bài',
-  breakout: 'Video breakout',
+  breakout: 'Video đột phá',
   growth_up: 'Tăng trưởng',
   data_error: 'Lỗi dữ liệu',
 };

@@ -313,7 +313,7 @@ export function KolDetailPage() {
             {kol.shortlisted ? '★ Bỏ shortlist' : '☆ Shortlist'}
           </button>
           <Link className="btn btn-primary" to="/bookings">
-            Book
+            Tạo booking
           </Link>
         </div>
       </div>

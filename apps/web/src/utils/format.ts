@@ -103,7 +103,7 @@ export function dataMaturity(
 
 export function statusLabel(status: string): string {
   const map: Record<string, string> = {
-    active: 'Đang theo dõi',
+    active: 'Đang hoạt động',
     paused: 'Tạm dừng',
     archived: 'Lưu trữ',
     pending_resolve: 'Chờ resolve',

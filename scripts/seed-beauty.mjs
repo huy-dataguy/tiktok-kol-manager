@@ -266,10 +266,15 @@ async function main() {
 
     for (const [index, koc] of kocs.entries()) {
       const secUid = `beauty_${String(koc.no).padStart(3, '0')}_${koc.handle}`;
-      const bio =
-        koc.notes && koc.notes.length > 6
-          ? koc.notes.slice(0, 160)
-          : `Beauty creator · ${koc.niche} · ${groupLabel(koc.tier)} tier`;
+      const NICHE_BIO = {
+        makeup: 'Makeup & son môi',
+        skincare: 'Skincare & dưỡng da',
+        hair: 'Chăm sóc tóc',
+        perfume: 'Nước hoa & mùi hương',
+        'beauty-review': 'Review mỹ phẩm',
+        beauty: 'Làm đẹp & chăm sóc da',
+      };
+      const bio = `${NICHE_BIO[koc.niche] ?? 'Beauty'} · ${groupLabel(koc.tier)} creator · chia sẻ routine và review sản phẩm cùng cộng đồng.`;
       const inserted = await client.query(
         `INSERT INTO kol
            (platform, sec_uid, author_uid, unique_id, nickname, bio, avatar_url, web_url, verified,

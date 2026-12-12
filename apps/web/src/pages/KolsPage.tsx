@@ -185,7 +185,7 @@ export function KolsPage() {
             <label>Trạng thái</label>
             <select className="select" value={status} onChange={(event) => update('status', event.target.value)}>
               <option value="">Tất cả</option>
-              <option value="active">Đang theo dõi</option>
+              <option value="active">Đang hoạt động</option>
               <option value="paused">Tạm dừng</option>
               <option value="archived">Lưu trữ</option>
             </select>
