@@ -214,3 +214,28 @@ Theo yêu cầu chỉ hiển thị các value dtk crawl được, web CreatorPul
   nhân khẩu học khỏi output; dữ liệu mock/fixture vẫn có trong DB nhưng không hiển thị.
 - Thiết kế lấy lại các field này (khi cần) vẫn giữ ở
   [`19-external-data-providers.md`](19-external-data-providers.md).
+
+## 10. Kết hợp lại các feature web bản cũ (2026-12-17)
+
+Đã merge các tính năng của web Glowbase cũ vào CreatorPulse (giữ UI mới, chỉ dùng dữ liệu
+công khai dtk crawl được):
+
+- **Khám phá trên TikTok (dtk) + thêm KOL**: panel “Tìm trên TikTok” trong trang Khám phá gọi
+  `/api/discovery/search`, hiển thị kết quả ngoài hệ thống và nút Theo dõi (`POST /api/kols`,
+  watchlist 24h); nút “+ Thêm KOL” mở modal nhập handle/link/secUid, niche, tags, backfill.
+- **Import CSV hàng loạt**: modal Import CSV trong trang Dữ liệu gọi `/api/kols/import` theo lô
+  10, báo tiến độ imported/skipped/failed (chạy local khi dtk bật).
+- **Cấu hình scoring**: khối scoring weights trong trang Dữ liệu (`GET/PUT /api/settings/scoring`).
+- **Creator Detail nâng cao**: thêm tab “Phân tích nâng cao” (growth MA7/MA30, nhịp đăng 12
+  tuần, độ bền view proxy, breakout 3×/10×, xu hướng hiệu suất — `/api/kols/:id/analytics`)
+  và tab “Nội dung & giờ đăng” (top bài theo view/ER, hashtag, heatmap 7×24 —
+  `/api/kols/:id/insights`).
+- **Tín hiệu & cảnh báo**: trang `/signals` (`/api/alerts`, PATCH đã xem/xử lý) cho follower
+  giảm, ER giảm, không đăng bài, video breakout, tăng trưởng.
+- **Top movers**: widget trong Tổng quan (`/api/dashboard/top-movers`) theo follower/ER/median
+  views, cửa sổ 7d/30d.
+- **Pipeline booking**: trang `/bookings` kanban 6 trạng thái, tạo booking, kéo thả/đổi trạng
+  thái, nhập kết quả views/engagement khi hoàn thành (`/api/bookings/*`). Không hiển thị giá
+  quote (field không crawl được) để giữ UI dữ liệu công khai.
+- **Cài đặt**: khôi phục hồ sơ thương hiệu (`GET/PUT /api/settings/brand`) + thông tin tài khoản
+  bên cạnh bảng công thức chỉ số và tùy chọn trang.

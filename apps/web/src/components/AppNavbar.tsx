@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
   BriefcaseBusiness,
+  CalendarCheck,
+  BellRing,
   ChartNoAxesCombined,
   Compass,
   Database,
@@ -26,6 +28,8 @@ const ICON_MAP: Record<NavIconName, React.ComponentType<{ className?: string; st
   LayoutDashboard,
   Compass,
   BriefcaseBusiness,
+  CalendarCheck,
+  BellRing,
   ChartNoAxesCombined,
   Bookmark,
   Sparkles,

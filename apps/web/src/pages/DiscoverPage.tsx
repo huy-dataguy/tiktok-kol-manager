@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowUpDown, Bookmark, Download, GitCompare, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpDown, Bookmark, Download, GitCompare, Plus, Search, SlidersHorizontal, UserPlus, X } from 'lucide-react';
 import { api, type CreatorFiltersPayload } from '../lib/api';
+import { apiGet, apiPost } from '../api/client';
+import type { DiscoveryResponse } from '../types';
+import { AddKolModal } from '../components/AddKolModal';
 import { TIER_META_VI, TIER_ORDER, translateCategory, translateTier } from '../lib/i18n';
 import { formatCompactNumber, formatPercent, formatShortDate } from '../lib/metrics';
 import type { CreatorComputedSummary, CreatorTier, PaginatedResponse } from '../shared/types';
@@ -45,7 +48,8 @@ interface QuickPreset {
 
 const QUICK_PRESETS: QuickPreset[] = [
   { id: 'all', label: 'Tất cả', patch: {} },
-  { id: 'mega_macro', label: 'Mega / Macro', patch: { tier: 'macro', sortBy: 'followers', sortDir: 'desc' } },
+  { id: 'macro', label: 'Macro KOL', patch: { tier: 'macro', sortBy: 'followers', sortDir: 'desc' } },
+  { id: 'mega', label: 'Mega KOL', patch: { tier: 'mega', sortBy: 'followers', sortDir: 'desc' } },
   { id: 'mid', label: 'Mid-Tier', patch: { tier: 'mid', sortBy: 'aggregateEr', sortDir: 'desc' } },
   { id: 'seeding', label: 'KOC seeding (< 200K)', patch: { maxFollowers: '200000', sortBy: 'aggregateEr', sortDir: 'desc' } },
   { id: 'beauty', label: 'Làm đẹp & Chăm sóc da', patch: { category: 'Beauty & Skincare' } },
@@ -69,6 +73,13 @@ export function DiscoverPage({
   const [exporting, setExporting] = useState(false);
   const [shortlistTarget, setShortlistTarget] = useState<{ ids: string[]; label: string } | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [showExternal, setShowExternal] = useState(false);
+  const [externalQ, setExternalQ] = useState('');
+  const [externalLoading, setExternalLoading] = useState(false);
+  const [externalData, setExternalData] = useState<DiscoveryResponse | null>(null);
+  const [externalError, setExternalError] = useState<string | null>(null);
+  const [addingUid, setAddingUid] = useState<string | null>(null);
+  const [showAddKol, setShowAddKol] = useState(false);
 
   useEffect(() => {
     api.getFilterOptions().then((res) => setOptions({ categories: res.categories })).catch(() => {});
@@ -192,6 +203,52 @@ export function DiscoverPage({
     }
   }
 
+  async function searchExternal() {
+    const q = externalQ.trim();
+    if (q.length < 2) return;
+    setExternalLoading(true);
+    setExternalError(null);
+    try {
+      const data = await apiGet<DiscoveryResponse>(`/discovery/search?q=${encodeURIComponent(q)}&limit=20`);
+      setExternalData(data);
+    } catch (err) {
+      setExternalError(err instanceof Error ? err.message : 'Không tìm được trên TikTok (dtk có thể đang tắt).');
+    } finally {
+      setExternalLoading(false);
+    }
+  }
+
+  async function trackExternal(handle: string | null, webUrl: string | null, secUid: string, uid: string) {
+    const input = handle ? `@${handle}` : webUrl || secUid;
+    if (!input) return;
+    setAddingUid(uid);
+    setExternalError(null);
+    try {
+      const res = await apiPost<{ kol: { id: string; nickname: string }; warnings: string[] }>('/kols', {
+        input,
+        autoWatch: true,
+        backfillPages: 0,
+      });
+      setExternalData((prev) =>
+        prev
+          ? {
+              ...prev,
+              tiktok: prev.tiktok.map((item) =>
+                item.uid === uid ? { ...item, tracked: true, kolId: res.kol.id } : item
+              ),
+            }
+          : prev
+      );
+      setFeedback(`Đã thêm @${handle ?? uid} vào danh mục theo dõi.`);
+      fetchCreators();
+      window.setTimeout(() => setFeedback(null), 4000);
+    } catch (err) {
+      setExternalError(err instanceof Error ? err.message : 'Không thêm được KOL');
+    } finally {
+      setAddingUid(null);
+    }
+  }
+
   return (
     <div className="space-y-4">
       <div className="bg-white border border-slate-200 rounded-lg p-3 flex flex-wrap items-center gap-2">
@@ -211,6 +268,99 @@ export function DiscoverPage({
           </button>
         ))}
       </div>
+
+      {showExternal && (
+        <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex-1 min-w-[240px] max-w-md">
+              <label htmlFor="external-tiktok-search" className="sr-only">Tìm nhà sáng tạo trên TikTok qua dtk</label>
+              <input
+                id="external-tiktok-search"
+                type="search"
+                value={externalQ}
+                onChange={(e) => setExternalQ(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    void searchExternal();
+                  }
+                }}
+                placeholder="Tìm trên TikTok qua dtk: tên, @handle, từ khóa..."
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              disabled={externalQ.trim().length < 2 || externalLoading}
+              onClick={() => void searchExternal()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-40 whitespace-nowrap"
+            >
+              <Search className="w-3.5 h-3.5" />
+              {externalLoading ? 'Đang tìm...' : 'Tìm trên TikTok'}
+            </button>
+            <span className="text-[11px] text-slate-500">Chỉ hoạt động khi dtk local đang chạy</span>
+          </div>
+          {externalError && (
+            <div className="bg-red-50 border border-red-200 text-red-800 rounded-md px-3 py-2 text-xs">{externalError}</div>
+          )}
+          {externalData && (
+            <div className="space-y-2">
+              {externalData.warnings.length > 0 && (
+                <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-md px-3 py-2 text-xs">
+                  {externalData.warnings.join(' · ')}
+                </div>
+              )}
+              {externalData.tiktok.length === 0 ? (
+                <p className="text-xs text-slate-500">Không tìm thấy kết quả trên TikTok cho “{externalData.query}”.</p>
+              ) : (
+                <div className="divide-y divide-slate-100 border border-slate-200 rounded-md overflow-hidden">
+                  {externalData.tiktok.map((item) => (
+                    <div key={item.uid} className="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs hover:bg-slate-50">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <CreatorAvatar src={item.avatarUrl} name={item.nickname} size="sm" />
+                        <div className="min-w-0">
+                          <div className="font-semibold text-slate-900 truncate">
+                            {item.nickname} {item.verified ? '✓' : ''}
+                          </div>
+                          <div className="text-slate-500 truncate">
+                            @{item.handle ?? '—'} · {item.followers !== null ? `${formatCompactNumber(item.followers)} follower` : 'Chưa rõ follower'}
+                            {item.totalLikes !== null ? ` · ${formatCompactNumber(item.totalLikes)} thích` : ''}
+                          </div>
+                          {item.bio && <div className="text-[11px] text-slate-400 truncate max-w-xl">{item.bio}</div>}
+                        </div>
+                      </div>
+                      {item.tracked ? (
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-emerald-700 font-medium">Đã theo dõi</span>
+                          {item.kolId && (
+                            <button
+                              type="button"
+                              onClick={() => onSelectCreator(item.kolId as string)}
+                              className="px-2.5 py-1 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                            >
+                              Mở hồ sơ
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={addingUid === item.uid}
+                          onClick={() => void trackExternal(item.handle, item.webUrl, item.secUid, item.uid)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0B1628] text-white hover:bg-[#1e293b] disabled:opacity-40 shrink-0"
+                        >
+                          <UserPlus className="w-3.5 h-3.5" />
+                          {addingUid === item.uid ? 'Đang thêm...' : 'Theo dõi'}
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[240px] max-w-md">
@@ -237,6 +387,24 @@ export function DiscoverPage({
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Bộ lọc{activeFilters.length > 0 ? ` (${activeFilters.length})` : ''}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowExternal((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
+              showExternal ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            <Search className="w-3.5 h-3.5" />
+            Tìm trên TikTok
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAddKol(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Thêm KOL
           </button>
           <button
             type="button"
@@ -609,6 +777,17 @@ export function DiscoverPage({
           onClose={() => setShortlistTarget(null)}
           onSaved={() => {
             setFeedback(`Đã lưu ${shortlistTarget.label} vào danh sách.`);
+            window.setTimeout(() => setFeedback(null), 4000);
+          }}
+        />
+      )}
+
+      {showAddKol && (
+        <AddKolModal
+          onClose={() => setShowAddKol(false)}
+          onAdded={() => {
+            fetchCreators();
+            setFeedback('Đã thêm KOL vào danh mục theo dõi.');
             window.setTimeout(() => setFeedback(null), 4000);
           }}
         />

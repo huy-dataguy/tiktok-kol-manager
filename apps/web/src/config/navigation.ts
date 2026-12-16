@@ -2,6 +2,8 @@ export type RouteKey =
   | 'overview'
   | 'discover'
   | 'campaigns'
+  | 'bookings'
+  | 'signals'
   | 'analytics'
   | 'shortlists'
   | 'compare'
@@ -13,6 +15,8 @@ export type NavIconName =
   | 'LayoutDashboard'
   | 'Compass'
   | 'BriefcaseBusiness'
+  | 'CalendarCheck'
+  | 'BellRing'
   | 'ChartNoAxesCombined'
   | 'Bookmark'
   | 'Sparkles'
@@ -59,6 +63,22 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     description: 'Lập kế hoạch và theo dõi danh sách chiến dịch',
   },
   {
+    key: 'bookings',
+    label: 'Booking',
+    compactLabel: 'Booking',
+    path: '/bookings',
+    icon: 'CalendarCheck',
+    description: 'Pipeline booking và đối soát kết quả',
+  },
+  {
+    key: 'signals',
+    label: 'Tín hiệu',
+    compactLabel: 'Tín hiệu',
+    path: '/signals',
+    icon: 'BellRing',
+    description: 'Cảnh báo biến động follower, ER, nhịp đăng và video breakout',
+  },
+  {
     key: 'analytics',
     label: 'Phân tích',
     compactLabel: 'Phân tích',
@@ -96,6 +116,8 @@ export const ROUTE_LABELS: Record<RouteKey, string> = {
   overview: 'Tổng quan',
   discover: 'Khám phá nhà sáng tạo',
   campaigns: 'Quản lý chiến dịch',
+  bookings: 'Pipeline booking',
+  signals: 'Tín hiệu & cảnh báo',
   analytics: 'Phân tích chuyên sâu',
   shortlists: 'Danh sách đã lưu',
   compare: 'So sánh nhà sáng tạo',
@@ -110,6 +132,9 @@ const PATH_TO_KEY: Record<string, RouteKey> = {
   '/discover': 'discover',
   '/creators': 'discover',
   '/campaigns': 'campaigns',
+  '/bookings': 'bookings',
+  '/alerts': 'signals',
+  '/signals': 'signals',
   '/analytics': 'analytics',
   '/shortlists': 'shortlists',
   '/compare': 'compare',
@@ -162,6 +187,10 @@ export function buildRoutePath(
       return '/discover';
     case 'campaigns':
       return options?.openNewCampaign ? '/campaigns?new=1' : '/campaigns';
+    case 'bookings':
+      return '/bookings';
+    case 'signals':
+      return '/signals';
     case 'analytics':
       return '/analytics';
     case 'shortlists':

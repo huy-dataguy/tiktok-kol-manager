@@ -2,7 +2,7 @@
 
 Workspace cho team brand: **CreatorPulse** — khám phá KOL/KOC TikTok, phân tích hiệu suất video, sản phẩm/cửa hàng (dữ liệu mẫu nhập tay khi dtk không crawl được), shortlist, so sánh, quản lý chiến dịch, trợ lý phân tích và quản lý dữ liệu. Backend NestJS + PostgreSQL + tích hợp dtk local để crawl dữ liệu thật.
 
-> **Migration CreatorPulse (2026-12-16)**: web mới đã thay thế web Glowbase cũ trong `apps/web`; dữ liệu kết hợp 144 KOC beauty mock + 24 fixture CreatorPulse + 73 KOL crawl thật từ dtk. Web đã được đơn giản hoá chỉ hiển thị dữ liệu công khai TikTok mà dtk crawl được (hồ sơ, video, tương tác, ER, lịch sử follower, tăng trưởng, tier, hashtag). Phân tích field crawl được / không crawl được: [`docs/18-creatorpulse-migration-and-dtk-capability.md`](docs/18-creatorpulse-migration-and-dtk-capability.md).
+> **Migration CreatorPulse (2026-12-16)**: web mới đã thay thế web Glowbase cũ trong `apps/web`; dữ liệu kết hợp 144 KOC beauty mock + 24 fixture CreatorPulse + 73 KOL crawl thật từ dtk. Web đã được đơn giản hoá chỉ hiển thị dữ liệu công khai TikTok mà dtk crawl được (hồ sơ, video, tương tác, ER, lịch sử follower, tăng trưởng, tier, hashtag) và đã merge lại các feature hữu ích của web cũ: tìm KOL trên TikTok qua dtk/thêm KOL/import CSV, scoring, phân tích nâng cao + heatmap giờ đăng, tín hiệu cảnh báo, top movers, pipeline booking và hồ sơ thương hiệu. Phân tích field crawl được / không crawl được: [`docs/18-creatorpulse-migration-and-dtk-capability.md`](docs/18-creatorpulse-migration-and-dtk-capability.md).
 
 - **Data engine**: [Evil0ctal/Douyin_TikTok_Download_API](https://github.com/Evil0ctal/Douyin_TikTok_Download_API) v5 (self-host).
 - **Backend**: NestJS + Fastify + Kysely + PostgreSQL.

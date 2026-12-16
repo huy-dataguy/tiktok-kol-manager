@@ -12,6 +12,8 @@ import {
 } from 'recharts';
 import { ArrowRight } from 'lucide-react';
 import { api, type CreatorFiltersPayload } from '../lib/api';
+import { apiGet } from '../api/client';
+import type { TopMover } from '../types';
 import { TIER_META_VI, translateCategory, translateTier } from '../lib/i18n';
 import {
   formatCompactNumber,
@@ -43,6 +45,10 @@ export function OverviewPage({
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [moverMetric, setMoverMetric] = useState<'followers' | 'er' | 'medianViews'>('followers');
+  const [moverWindow, setMoverWindow] = useState<'7d' | '30d'>('7d');
+  const [movers, setMovers] = useState<TopMover[]>([]);
+  const [moversLoading, setMoversLoading] = useState(false);
 
   const loadOverview = () => {
     setLoading(true);
@@ -57,6 +63,14 @@ export function OverviewPage({
   useEffect(() => {
     loadOverview();
   }, []);
+
+  useEffect(() => {
+    setMoversLoading(true);
+    apiGet<TopMover[]>(`/dashboard/top-movers?metric=${moverMetric}&window=${moverWindow}&limit=8`)
+      .then(setMovers)
+      .catch(() => setMovers([]))
+      .finally(() => setMoversLoading(false));
+  }, [moverMetric, moverWindow]);
 
   if (error) {
     return <ErrorState message={error} onRetry={loadOverview} />;
@@ -434,6 +448,73 @@ export function OverviewPage({
           </div>
         </SectionCard>
       </div>
+
+      <SectionCard
+        title="Nhà sáng tạo biến động (Top movers)"
+        subtitle="Xếp hạng theo mức tăng trưởng follower, ER hoặc median views so với kỳ trước"
+        noPadding
+        action={
+          <div className="flex items-center gap-2">
+            <select
+              value={moverMetric}
+              onChange={(e) => setMoverMetric(e.target.value as 'followers' | 'er' | 'medianViews')}
+              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            >
+              <option value="followers">Follower</option>
+              <option value="er">Tỷ lệ tương tác ER</option>
+              <option value="medianViews">Median views</option>
+            </select>
+            <select
+              value={moverWindow}
+              onChange={(e) => setMoverWindow(e.target.value as '7d' | '30d')}
+              className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+            >
+              <option value="7d">7 ngày</option>
+              <option value="30d">30 ngày</option>
+            </select>
+          </div>
+        }
+      >
+        {moversLoading ? (
+          <TableSkeleton rows={4} cols={3} />
+        ) : movers.length === 0 ? (
+          <p className="text-xs text-slate-500 px-5 py-4">Chưa đủ dữ liệu lịch sử để tính biến động cho kỳ này.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50/70">
+                  <th className="py-2.5 pl-5 pr-3">Nhà sáng tạo</th>
+                  <th className="py-2.5 px-3 text-right">Giá trị hiện tại</th>
+                  <th className="py-2.5 pl-3 pr-5 text-right">Biến động {moverWindow === '7d' ? '7 ngày' : '30 ngày'}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {movers.map((mover) => (
+                  <tr key={mover.kolId} className="hover:bg-slate-50/80 transition-colors">
+                    <td className="py-2.5 pl-5 pr-3">
+                      <button type="button" onClick={() => onSelectCreator(mover.kolId)} className="text-left group">
+                        <div className="font-medium text-slate-900 group-hover:text-blue-600">{mover.nickname}</div>
+                        <div className="text-xs text-slate-500">@{mover.handle ?? '—'}</div>
+                      </button>
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-900">
+                      {mover.value === null
+                        ? '—'
+                        : moverMetric === 'er'
+                          ? formatPercent(mover.value * 100)
+                          : formatCompactNumber(mover.value)}
+                    </td>
+                    <td className="py-2.5 pl-3 pr-5 text-right font-mono tabular-nums font-medium text-emerald-700">
+                      {mover.delta !== null ? formatPercent(mover.delta * 100, true) : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </SectionCard>
     </div>
   );
 }

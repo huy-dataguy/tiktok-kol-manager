@@ -19,6 +19,8 @@ import { CampaignsPage } from './pages/CampaignsPage';
 import { AssistantPage } from './pages/AssistantPage';
 import { DataManagementPage } from './pages/DataManagementPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { SignalsPage } from './pages/SignalsPage';
+import { BookingsPage } from './pages/BookingsPage';
 import type { CreatorFiltersPayload } from './lib/api';
 
 function getCurrentLocationState() {
@@ -206,6 +208,10 @@ export default function App() {
             <AnalyticsPage onSelectCreator={openCreatorProfile} initialTab="creators" />
           ) : route.key === 'compare' ? (
             <ComparePage initialIds={compareIds} onSelectCreator={openCreatorProfile} />
+          ) : route.key === 'bookings' ? (
+            <BookingsPage onSelectCreator={openCreatorProfile} />
+          ) : route.key === 'signals' ? (
+            <SignalsPage onSelectCreator={openCreatorProfile} />
           ) : route.key === 'shortlists' ? (
             <ShortlistsPage
               onSelectCreator={openCreatorProfile}

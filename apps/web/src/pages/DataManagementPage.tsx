@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../lib/api';
+import { apiGet, apiPut } from '../api/client';
+import { AddKolModal } from '../components/AddKolModal';
+import { ImportKolModal } from '../components/ImportKolModal';
 import { formatShortDate } from '../lib/metrics';
 import type { CapabilityAuditItem, CreatorComputedSummary, OverviewResponse } from '../shared/types';
 import { DataStatusText, ErrorState, SectionCard, TableSkeleton } from '../components/ui';
@@ -13,6 +16,13 @@ export function DataManagementPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [syncStatus, setSyncStatus] = useState<import('../lib/api').SyncStatusSummary | null>(null);
   const [syncBusy, setSyncBusy] = useState<string | null>(null);
+  const [showImport, setShowImport] = useState(false);
+  const [showAddKol, setShowAddKol] = useState(false);
+  const [scoring, setScoring] = useState<{
+    weights: { er: number; medianViews: number; growth: number; consistency: number; cadence: number };
+    minViewsForScore: number;
+  } | null>(null);
+  const [scoringSaving, setScoringSaving] = useState(false);
 
   // Snapshot form state
   const [snapCreatorId, setSnapCreatorId] = useState('');
@@ -69,7 +79,29 @@ export function DataManagementPage() {
 
   useEffect(() => {
     loadData();
+    apiGet<{
+      weights: { er: number; medianViews: number; growth: number; consistency: number; cadence: number };
+      minViewsForScore: number;
+    }>('/settings/scoring')
+      .then(setScoring)
+      .catch(() => {});
   }, []);
+
+  async function saveScoring() {
+    if (!scoring) return;
+    setScoringSaving(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await apiPut('/settings/scoring', scoring);
+      setNotice('Đã lưu cấu hình scoring.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không lưu được scoring.');
+    } finally {
+      setScoringSaving(false);
+    }
+  }
+
 
   async function handleRecordSnapshot(e: React.FormEvent) {
     e.preventDefault();
@@ -127,6 +159,30 @@ export function DataManagementPage() {
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">Quản lý dữ liệu & vận hành dtk</h2>
+          <p className="text-xs text-slate-500">
+            Đồng bộ dữ liệu công khai từ dtk, thêm KOL, import CSV và cấu hình cách tính điểm.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowImport(true)}
+            className="px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50"
+          >
+            Import CSV
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAddKol(true)}
+            className="px-3.5 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
+          >
+            + Thêm KOL
+          </button>
+        </div>
+      </div>
       {notice && (
         <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-4 py-3 text-xs font-medium">
           {notice}
@@ -406,6 +462,96 @@ export function DataManagementPage() {
           </form>
         </SectionCard>
       </div>
+
+      <SectionCard
+        title="Cấu hình chấm điểm KOL/KOC (scoring)"
+        subtitle="Trọng số dùng khi tính điểm tổng hợp từ dữ liệu công khai: ER, median views, tăng trưởng, độ đều và nhịp đăng"
+      >
+        {!scoring ? (
+          <p className="text-xs text-slate-500">Chưa tải được cấu hình scoring.</p>
+        ) : (
+          <div className="space-y-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {(
+                [
+                  ['er', 'Engagement rate'],
+                  ['medianViews', 'Median views'],
+                  ['growth', 'Growth'],
+                  ['consistency', 'Consistency'],
+                  ['cadence', 'Posting cadence'],
+                ] as const
+              ).map(([key, label]) => (
+                <div key={key}>
+                  <label className="flex items-center justify-between font-medium text-slate-700 mb-1">
+                    <span>{label}</span>
+                    <span className="font-mono tabular-nums text-slate-500">
+                      {Math.round(scoring.weights[key] * 100)}%
+                    </span>
+                  </label>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={scoring.weights[key]}
+                    onChange={(e) =>
+                      setScoring({
+                        ...scoring,
+                        weights: { ...scoring.weights, [key]: Number(e.target.value) },
+                      })
+                    }
+                    className="w-full"
+                  />
+                </div>
+              ))}
+              <div>
+                <label htmlFor="scoring-min-views" className="block font-medium text-slate-700 mb-1">
+                  Min views để tính score
+                </label>
+                <input
+                  id="scoring-min-views"
+                  type="number"
+                  value={scoring.minViewsForScore}
+                  onChange={(e) => setScoring({ ...scoring, minViewsForScore: Number(e.target.value) })}
+                  className="w-full rounded-md border border-slate-300 px-3 py-2 font-mono tabular-nums text-xs text-slate-900"
+                />
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <span className="text-slate-500">
+                Tổng trọng số:{' '}
+                <strong className={Math.abs(Object.values(scoring.weights).reduce((a, b) => a + b, 0) - 1) < 0.01 ? 'text-emerald-700' : 'text-amber-700'}>
+                  {Object.values(scoring.weights).reduce((a, b) => a + b, 0).toFixed(2)}
+                </strong>
+              </span>
+              <button
+                type="button"
+                disabled={scoringSaving}
+                onClick={() => void saveScoring()}
+                className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-40"
+              >
+                {scoringSaving ? 'Đang lưu...' : 'Lưu scoring'}
+              </button>
+            </div>
+          </div>
+        )}
+      </SectionCard>
+
+      {showImport && (
+        <ImportKolModal
+          onClose={() => setShowImport(false)}
+          onImported={() => loadData()}
+        />
+      )}
+      {showAddKol && (
+        <AddKolModal
+          onClose={() => setShowAddKol(false)}
+          onAdded={() => {
+            setNotice('Đã thêm KOL vào watchlist theo dõi.');
+            loadData();
+          }}
+        />
+      )}
     </div>
   );
 }

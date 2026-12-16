@@ -2,7 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Area,
   AreaChart,
+  Bar,
+  BarChart,
   CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -10,6 +15,8 @@ import {
 } from 'recharts';
 import { ArrowLeft, Bookmark, ExternalLink, GitCompare, Play, X } from 'lucide-react';
 import { api } from '../lib/api';
+import { apiGet } from '../api/client';
+import type { KolAnalytics, KolInsights } from '../types';
 import { translateCategory, translateTier } from '../lib/i18n';
 import {
   formatCompactNumber,
@@ -34,7 +41,7 @@ import {
 } from '../components/ui';
 import { SaveToShortlistModal } from '../components/SaveToShortlistModal';
 
-type ProfileTab = 'videos' | 'performance' | 'history' | 'similar';
+type ProfileTab = 'videos' | 'performance' | 'analytics' | 'insights' | 'history' | 'similar';
 
 interface CreatorDetailPageProps {
   creatorId: string;
@@ -58,6 +65,8 @@ export function CreatorDetailPage({
   const sectionRefs = useRef<Record<ProfileTab, HTMLElement | null>>({
     videos: null,
     performance: null,
+    analytics: null,
+    insights: null,
     history: null,
     similar: null,
   });
@@ -72,6 +81,14 @@ export function CreatorDetailPage({
     snapshots: CreatorProfileSnapshot[];
   } | null>(null);
   const [perfLoading, setPerfLoading] = useState(false);
+
+  const [analyticsData, setAnalyticsData] = useState<KolAnalytics | null>(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(true);
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null);
+
+  const [insightsData, setInsightsData] = useState<KolInsights | null>(null);
+  const [insightsLoading, setInsightsLoading] = useState(true);
+  const [insightsError, setInsightsError] = useState<string | null>(null);
 
   const [historyData, setHistoryData] = useState<{
     snapshots: CreatorProfileSnapshot[];
@@ -106,6 +123,12 @@ export function CreatorDetailPage({
     setPerfLoading(true);
     setHistoryLoading(true);
     setSimilarLoading(true);
+    setAnalyticsData(null);
+    setAnalyticsError(null);
+    setAnalyticsLoading(true);
+    setInsightsData(null);
+    setInsightsError(null);
+    setInsightsLoading(true);
 
     api
       .getCreatorById(creatorId)
@@ -127,6 +150,28 @@ export function CreatorDetailPage({
       .catch(() => {})
       .finally(() => {
         if (!cancelled) setPerfLoading(false);
+      });
+
+    apiGet<KolAnalytics>(`/kols/${creatorId}/analytics`)
+      .then((res) => {
+        if (!cancelled) setAnalyticsData(res);
+      })
+      .catch((err) => {
+        if (!cancelled) setAnalyticsError(err instanceof Error ? err.message : 'Không tải được phân tích nâng cao.');
+      })
+      .finally(() => {
+        if (!cancelled) setAnalyticsLoading(false);
+      });
+
+    apiGet<KolInsights>(`/kols/${creatorId}/insights`)
+      .then((res) => {
+        if (!cancelled) setInsightsData(res);
+      })
+      .catch((err) => {
+        if (!cancelled) setInsightsError(err instanceof Error ? err.message : 'Không tải được dữ liệu nội dung.');
+      })
+      .finally(() => {
+        if (!cancelled) setInsightsLoading(false);
       });
 
     api
@@ -224,9 +269,23 @@ export function CreatorDetailPage({
   const tabs: Array<{ id: ProfileTab; label: string }> = [
     { id: 'videos', label: `Video (${creator.computed.collectedVideoCount})` },
     { id: 'performance', label: 'Hiệu suất' },
+    { id: 'analytics', label: 'Phân tích nâng cao' },
+    { id: 'insights', label: 'Nội dung & giờ đăng' },
     { id: 'history', label: 'Lịch sử & tương tác' },
     { id: 'similar', label: 'Kênh tương tự' },
   ];
+
+  const ratioPct = (value: number | null | undefined): string =>
+    value === null || value === undefined ? '—' : formatPercent(value * 100);
+  const trendLabel: Record<'up' | 'flat' | 'down', string> = { up: 'Tăng', flat: 'Đi ngang', down: 'Giảm' };
+  const trendClass: Record<'up' | 'flat' | 'down', string> = {
+    up: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+    flat: 'text-slate-600 bg-slate-50 border-slate-200',
+    down: 'text-red-700 bg-red-50 border-red-200',
+  };
+  const weekdayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  const heatmapByKey = new Map((insightsData?.heatmap ?? []).map((cell) => [`${cell.weekday}-${cell.hour}`, cell.count]));
+  const maxHeat = Math.max(1, ...(insightsData?.heatmap ?? []).map((cell) => cell.count));
 
   return (
     <div className="space-y-5">
@@ -497,6 +556,272 @@ export function CreatorDetailPage({
                     unavailable={perfData.computed.followerGrowthRate30d === null}
                     tooltip={METRIC_DEFINITIONS.follower_growth_rate.formula}
                   />
+                </div>
+              </>
+            )}
+          </section>
+
+          <section id="creator-section-analytics" ref={(el) => { sectionRefs.current.analytics = el; }} className="scroll-mt-[156px] space-y-5">
+            {analyticsLoading ? (
+              <SectionCard title="Đang tải phân tích nâng cao">
+                <TableSkeleton rows={5} cols={4} />
+              </SectionCard>
+            ) : analyticsError || !analyticsData ? (
+              <SectionCard title="Phân tích nâng cao">
+                <p className="text-xs text-slate-500">{analyticsError ?? 'Chưa đủ dữ liệu phân tích nâng cao.'}</p>
+              </SectionCard>
+            ) : (
+              <>
+                <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
+                  {[
+                    ['Tăng trưởng 7 ngày', ratioPct(analyticsData.growth.growth7d)],
+                    ['Tăng trưởng 30 ngày', ratioPct(analyticsData.growth.growth30d)],
+                    ['Tăng trưởng 90 ngày', ratioPct(analyticsData.growth.growth90d)],
+                    ['TB mỗi ngày (30d)', ratioPct(analyticsData.growth.avgDailyGrowth30)],
+                    ['Ngày tăng / 30', `${analyticsData.growth.positiveDays30}/30`],
+                    ['Biến động 30d', ratioPct(analyticsData.growth.volatility30)],
+                  ].map(([label, value]) => (
+                    <div key={label} className="bg-white border border-slate-200 rounded-lg p-3">
+                      <div className="text-[11px] text-slate-500">{label}</div>
+                      <div className="font-mono tabular-nums text-base font-semibold text-slate-900 mt-1">{value}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <SectionCard
+                  title="Tăng trưởng Follower & đường trung bình động"
+                  subtitle="Follower theo ngày kèm MA7 và MA30 từ lịch sử đã thu thập"
+                  action={
+                    <span className={`px-2 py-1 rounded-md border text-[11px] font-medium ${trendClass[analyticsData.growth.trend]}`}>
+                      Xu hướng: {trendLabel[analyticsData.growth.trend]}
+                    </span>
+                  }
+                >
+                  <div className="h-[260px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={analyticsData.growth.series.map((point) => ({
+                          date: point.day.slice(5),
+                          followers: point.followers,
+                          ma7: point.ma7,
+                          ma30: point.ma30,
+                        }))}
+                        margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                        <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#64748B' }} />
+                        <YAxis tickFormatter={(v) => formatCompactNumber(Number(v))} tick={{ fontSize: 10, fill: '#64748B' }} width={56} />
+                        <Tooltip formatter={(value: unknown, name: unknown) => [formatCompactNumber(Number(value)), String(name)]} />
+                        <Legend wrapperStyle={{ fontSize: '11px' }} />
+                        <Line type="monotone" dataKey="followers" name="Follower" stroke="#2563EB" strokeWidth={2} dot={false} />
+                        <Line type="monotone" dataKey="ma7" name="MA 7 ngày" stroke="#0EA5E9" strokeWidth={1.5} dot={false} />
+                        <Line type="monotone" dataKey="ma30" name="MA 30 ngày" stroke="#F59E0B" strokeWidth={1.5} dot={false} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                </SectionCard>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <SectionCard title="Nhịp đăng bài 12 tuần" subtitle="Số bài đăng theo tuần từ video đã thu thập">
+                    <div className="h-[190px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={analyticsData.cadence.weekly.map((item) => ({ name: item.week.slice(5), posts: item.posts }))}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                          <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#64748B' }} interval={0} />
+                          <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: '#64748B' }} width={32} />
+                          <Tooltip formatter={(value: unknown) => [`${value} bài`, 'Số bài']} />
+                          <Bar dataKey="posts" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 mt-3 text-[11px]">
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Bài / 7 ngày</div><div className="font-mono font-semibold text-slate-900">{analyticsData.cadence.posts7d}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Bài / 30 ngày</div><div className="font-mono font-semibold text-slate-900">{analyticsData.cadence.posts30d}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Bài / 90 ngày</div><div className="font-mono font-semibold text-slate-900">{analyticsData.cadence.posts90d}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Bài / tuần</div><div className="font-mono font-semibold text-slate-900">{analyticsData.cadence.postsPerWeek30}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Gap TB 30d</div><div className="font-mono font-semibold text-slate-900">{analyticsData.cadence.avgGapDays30 ?? '—'} ngày</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Gap lớn nhất</div><div className="font-mono font-semibold text-slate-900">{analyticsData.cadence.maxGapDays30 ?? '—'} ngày</div></div>
+                    </div>
+                  </SectionCard>
+
+                  <SectionCard title="Độ bền view (proxy từ snapshot)" subtitle="Tỷ lệ view tích lũy theo ngày kể từ ngày đăng">
+                    <div className="h-[190px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={analyticsData.durability.curve.map((item) => ({ day: item.day, share: Number((item.share * 100).toFixed(1)) }))}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                          <XAxis dataKey="day" unit="d" tick={{ fontSize: 10, fill: '#64748B' }} />
+                          <YAxis unit="%" tick={{ fontSize: 10, fill: '#64748B' }} width={40} />
+                          <Tooltip formatter={(value: unknown) => [`${value}%`, 'Tỷ lệ view']} />
+                          <Line type="monotone" dataKey="share" stroke="#16A34A" strokeWidth={2} dot={false} />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 mt-3 text-[11px]">
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Half-life view</div><div className="font-mono font-semibold text-slate-900">{analyticsData.durability.halfLifeDays ?? '—'} ngày</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">View ngày 1</div><div className="font-mono font-semibold text-slate-900">{ratioPct(analyticsData.durability.day1Share)}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">View ngày 3</div><div className="font-mono font-semibold text-slate-900">{ratioPct(analyticsData.durability.day3Share)}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">View ngày 7</div><div className="font-mono font-semibold text-slate-900">{ratioPct(analyticsData.durability.day7Share)}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Mẫu video</div><div className="font-mono font-semibold text-slate-900">{analyticsData.durability.sampleVideos}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">View CV 30</div><div className="font-mono font-semibold text-slate-900">{analyticsData.consistency.viewCv30 === null ? '—' : `${(analyticsData.consistency.viewCv30 * 100).toFixed(0)}%`}</div></div>
+                    </div>
+                  </SectionCard>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <SectionCard title="Breakout — bài vượt trội" subtitle="Tỷ lệ bài vượt 3× / 10× median views">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Mẫu video</div><div className="font-mono font-semibold text-slate-900">{analyticsData.breakout.sampleVideos}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Median views</div><div className="font-mono font-semibold text-slate-900">{formatCompactNumber(analyticsData.breakout.medianViews)}</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Bài &gt; 3× median</div><div className="font-mono font-semibold text-slate-900">{ratioPct(analyticsData.breakout.breakout3xRatio)} ({analyticsData.breakout.breakout3x})</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Bài &gt; 10× median</div><div className="font-mono font-semibold text-slate-900">{ratioPct(analyticsData.breakout.breakout10xRatio)} ({analyticsData.breakout.breakout10x})</div></div>
+                      <div className="bg-slate-50 rounded-md p-2"><div className="text-slate-500">Top view</div><div className="font-mono font-semibold text-slate-900">{formatCompactNumber(analyticsData.breakout.topVideoViews)}</div></div>
+                    </div>
+                  </SectionCard>
+                  <SectionCard title="Xu hướng hiệu suất" subtitle="So sánh 30 ngày gần nhất với giai đoạn trước">
+                    <div className="grid grid-cols-3 gap-2 text-[11px]">
+                      <div className="bg-slate-50 rounded-md p-3">
+                        <div className="text-slate-500">Median views 30</div>
+                        <div className="mt-1"><span className={`px-2 py-0.5 rounded-md border font-medium ${trendClass[analyticsData.performance.medianViewsTrend]}`}>{trendLabel[analyticsData.performance.medianViewsTrend]}</span></div>
+                      </div>
+                      <div className="bg-slate-50 rounded-md p-3">
+                        <div className="text-slate-500">ER 30 ngày</div>
+                        <div className="mt-1"><span className={`px-2 py-0.5 rounded-md border font-medium ${trendClass[analyticsData.performance.erTrend]}`}>{trendLabel[analyticsData.performance.erTrend]}</span></div>
+                      </div>
+                      <div className="bg-slate-50 rounded-md p-3">
+                        <div className="text-slate-500">Độ ổn định</div>
+                        <div className="font-mono font-semibold text-slate-900 mt-1">{analyticsData.consistency.score === null ? '—' : `${(analyticsData.consistency.score * 100).toFixed(0)}%`}</div>
+                      </div>
+                    </div>
+                  </SectionCard>
+                </div>
+              </>
+            )}
+          </section>
+
+          <section id="creator-section-insights" ref={(el) => { sectionRefs.current.insights = el; }} className="scroll-mt-[156px] space-y-5">
+            {insightsLoading ? (
+              <SectionCard title="Đang tải nội dung & giờ đăng">
+                <TableSkeleton rows={5} cols={4} />
+              </SectionCard>
+            ) : insightsError || !insightsData ? (
+              <SectionCard title="Nội dung & giờ đăng">
+                <p className="text-xs text-slate-500">{insightsError ?? 'Chưa có dữ liệu nội dung.'}</p>
+              </SectionCard>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <SectionCard title="Top bài theo lượt xem" subtitle={`${insightsData.totalVideos} video đã thu thập`} noPadding>
+                    {insightsData.topByViews.length === 0 ? (
+                      <EmptyState title="Chưa có video" description="Chưa có dữ liệu bài đăng." />
+                    ) : (
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className="border-b border-slate-200 text-slate-500 bg-slate-50/70">
+                              <th className="py-2 pl-4 pr-2">Video</th>
+                              <th className="py-2 px-2 text-right">View</th>
+                              <th className="py-2 px-2 text-right">ER</th>
+                              <th className="py-2 pl-2 pr-4 text-right">Ngày</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {insightsData.topByViews.map((video) => (
+                              <tr key={video.id} className="hover:bg-slate-50/70">
+                                <td className="py-2 pl-4 pr-2 max-w-[260px]">
+                                  <a href={video.webUrl} target="_blank" rel="noreferrer" className="text-slate-900 hover:text-blue-600 line-clamp-1">
+                                    {video.description || video.videoId}
+                                  </a>
+                                </td>
+                                <td className="py-2 px-2 text-right font-mono tabular-nums text-slate-900">{formatCompactNumber(video.views)}</td>
+                                <td className="py-2 px-2 text-right font-mono tabular-nums text-slate-700">{ratioPct(video.er)}</td>
+                                <td className="py-2 pl-2 pr-4 text-right font-mono tabular-nums text-slate-500 whitespace-nowrap">{formatShortDate(video.createdAt)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </SectionCard>
+
+                  <SectionCard title="Top bài theo tỷ lệ tương tác" subtitle="ER từng video cao nhất" noPadding>
+                    {insightsData.topByEr.length === 0 ? (
+                      <EmptyState title="Chưa có video" description="Chưa có dữ liệu tương tác." />
+                    ) : (
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className="border-b border-slate-200 text-slate-500 bg-slate-50/70">
+                              <th className="py-2 pl-4 pr-2">Video</th>
+                              <th className="py-2 px-2 text-right">ER</th>
+                              <th className="py-2 px-2 text-right">View</th>
+                              <th className="py-2 pl-2 pr-4 text-right">Ngày</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {insightsData.topByEr.map((video) => (
+                              <tr key={video.id} className="hover:bg-slate-50/70">
+                                <td className="py-2 pl-4 pr-2 max-w-[260px]">
+                                  <a href={video.webUrl} target="_blank" rel="noreferrer" className="text-slate-900 hover:text-blue-600 line-clamp-1">
+                                    {video.description || video.videoId}
+                                  </a>
+                                </td>
+                                <td className="py-2 px-2 text-right font-mono tabular-nums font-medium text-slate-900">{ratioPct(video.er)}</td>
+                                <td className="py-2 px-2 text-right font-mono tabular-nums text-slate-700">{formatCompactNumber(video.views)}</td>
+                                <td className="py-2 pl-2 pr-4 text-right font-mono tabular-nums text-slate-500 whitespace-nowrap">{formatShortDate(video.createdAt)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </SectionCard>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  <SectionCard title="Hashtag chủ đạo" className="lg:col-span-4">
+                    {insightsData.hashtags.length === 0 ? (
+                      <p className="text-xs text-slate-500">Chưa có hashtag.</p>
+                    ) : (
+                      <div className="flex flex-wrap gap-1.5">
+                        {insightsData.hashtags.map((tag) => (
+                          <span key={tag.tag} className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-100 text-[11px] font-medium">
+                            #{tag.tag} <span className="text-blue-400">· {tag.count}</span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </SectionCard>
+
+                  <SectionCard title="Giờ đăng bài (7×24)" subtitle="Màu càng đậm càng nhiều bài đăng · giờ Việt Nam" className="lg:col-span-8">
+                    <div className="overflow-x-auto">
+                      <div className="min-w-[680px]">
+                        <div className="grid grid-cols-[32px_repeat(24,minmax(0,1fr))] gap-1 items-center mb-1">
+                          <span />
+                          {Array.from({ length: 24 }).map((_, hour) => (
+                            <span key={hour} className="text-[9px] text-center text-slate-400 font-mono">{hour % 3 === 0 ? hour : ''}</span>
+                          ))}
+                        </div>
+                        {weekdayLabels.map((label, weekday) => (
+                          <div key={label} className="grid grid-cols-[32px_repeat(24,minmax(0,1fr))] gap-1 items-center mb-1">
+                            <span className="text-[10px] text-slate-500 font-medium">{label}</span>
+                            {Array.from({ length: 24 }).map((_, hour) => {
+                              const count = heatmapByKey.get(`${weekday}-${hour}`) ?? 0;
+                              return (
+                                <span
+                                  key={hour}
+                                  title={`${label} ${hour}:00 · ${count} bài`}
+                                  className="h-4 rounded-sm border border-white"
+                                  style={{
+                                    background: count === 0 ? '#F1F5F9' : `rgba(37, 99, 235, ${0.15 + (count / maxHeat) * 0.85})`,
+                                  }}
+                                />
+                              );
+                            })}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </SectionCard>
                 </div>
               </>
             )}
