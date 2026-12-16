@@ -1,185 +1,102 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useAuth } from '../auth/AuthProvider';
-import { useBrand, type BrandProfile } from '../brand/BrandProvider';
-import { Avatar, Badge } from '../components/ui';
-import { formatMoney } from '../utils/format';
-
-const CATEGORIES = ['Beauty', 'Skincare', 'Makeup', 'Haircare', 'Fragrance', 'Wellness', 'Lifestyle'];
+import React, { useState } from 'react';
+import { METRIC_DEFINITIONS } from '../lib/metrics';
+import { SectionCard } from '../components/ui';
 
 export function SettingsPage() {
-  const { brand, save, saving } = useBrand();
-  const { user } = useAuth();
-  const [form, setForm] = useState<BrandProfile>(brand);
-  const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => setForm(brand), [brand]);
-
-  function update<K extends keyof BrandProfile>(key: K, value: BrandProfile[K]) {
-    setForm((current) => ({ ...current, [key]: value }));
-  }
-
-  async function onSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    setMessage(null);
-    setError(null);
+  const [defaultPageSize, setDefaultPageSize] = useState<string>(() => {
     try {
-      await save({
-        ...form,
-        website: form.website?.trim() ? form.website.trim() : null,
-        monthlyBudget:
-          form.monthlyBudget === null || Number.isNaN(form.monthlyBudget)
-            ? null
-            : Number(form.monthlyBudget),
-        cpm: Number(form.cpm),
-      });
-      setMessage('Đã lưu hồ sơ thương hiệu.');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không lưu được hồ sơ');
+      return localStorage.getItem('cp_page_size') ?? '10';
+    } catch {
+      return '10';
     }
+  });
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  function savePreferences(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      localStorage.setItem('cp_page_size', defaultPageSize);
+    } catch {
+      // ignore storage errors
+    }
+    setSavedNotice(true);
+    window.setTimeout(() => setSavedNotice(false), 3000);
   }
 
   return (
-    <div>
-      <div className="topbar">
-        <div>
-          <div className="eyebrow">Workspace</div>
-          <h1 className="page-title" style={{ marginTop: 4 }}>Cài đặt thương hiệu</h1>
-          <p className="page-sub">
-            Thông tin này dùng để tính giá cast, gợi ý ngân sách và hiển thị trong báo cáo gửi
-            team.
-          </p>
+    <div className="space-y-6">
+      <SectionCard
+        title="Quy chuẩn công thức chỉ số"
+        subtitle="Công thức chuẩn, phân loại nguồn dữ liệu và quy tắc xử lý dữ liệu thiếu áp dụng toàn hệ thống"
+        noPadding
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 text-xs font-medium text-slate-500 bg-slate-50/70">
+                <th className="py-2.5 pl-5 pr-3">Chỉ số</th>
+                <th className="py-2.5 px-3">Nguồn gốc</th>
+                <th className="py-2.5 px-3">Công thức / Nguồn cung cấp</th>
+                <th className="py-2.5 px-3">Đơn vị</th>
+                <th className="py-2.5 pl-3 pr-5">Xử lý khi thiếu dữ liệu</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-xs">
+              {Object.values(METRIC_DEFINITIONS).map((def) => (
+                <tr key={def.id} className="hover:bg-slate-50/70">
+                  <td className="py-3 pl-5 pr-3 font-semibold text-slate-900 whitespace-nowrap">
+                    {def.name}
+                  </td>
+                  <td className="py-3 px-3 whitespace-nowrap">
+                    <span
+                      className={
+                        def.sourceType === 'source_provided'
+                          ? 'text-blue-700 font-medium'
+                          : 'text-slate-700 font-medium'
+                      }
+                    >
+                      {def.sourceType === 'source_provided' ? 'Từ nguồn thu thập' : 'Tính toán'}
+                    </span>
+                  </td>
+                  <td className="py-3 px-3 font-mono text-[11px] text-slate-700">{def.formula}</td>
+                  <td className="py-3 px-3 font-mono text-slate-600">{def.unit}</td>
+                  <td className="py-3 pl-3 pr-5 text-slate-500 max-w-md">{def.missingBehavior}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </div>
+      </SectionCard>
 
-      {message ? <div className="banner banner-success">{message}</div> : null}
-      {error ? <div className="banner banner-error">{error}</div> : null}
-
-      <div className="settings-grid">
-        <form className="card card-pad" onSubmit={onSubmit}>
-          <div className="section-head">
-            <div>
-              <h2 className="section-title">Hồ sơ thương hiệu</h2>
-              <div className="muted small">Hiển thị ở sidebar và các báo cáo.</div>
-            </div>
-            <Badge tone="brand">{form.category}</Badge>
+      <SectionCard
+        title="Tùy chọn không gian làm việc"
+        subtitle="Lưu trực tiếp trên trình duyệt của bạn"
+      >
+        <form onSubmit={savePreferences} className="flex flex-wrap items-end gap-4 text-xs">
+          <div>
+            <label htmlFor="pref-page-size" className="block font-medium text-slate-700 mb-1">
+              Số dòng mặc định mỗi trang
+            </label>
+            <select
+              id="pref-page-size"
+              value={defaultPageSize}
+              onChange={(e) => setDefaultPageSize(e.target.value)}
+              className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 min-w-[160px]"
+            >
+              <option value="10">10 dòng</option>
+              <option value="20">20 dòng</option>
+              <option value="50">50 dòng</option>
+            </select>
           </div>
-
-          <div className="grid grid-2">
-            <div className="field">
-              <label>Tên thương hiệu</label>
-              <input
-                className="input"
-                value={form.name}
-                onChange={(event) => update('name', event.target.value)}
-                required
-              />
-            </div>
-            <div className="field">
-              <label>Ngành hàng</label>
-              <select
-                className="select"
-                value={form.category}
-                onChange={(event) => update('category', event.target.value)}
-              >
-                {CATEGORIES.map((item) => (
-                  <option key={item} value={item}>{item}</option>
-                ))}
-              </select>
-            </div>
-            <div className="field">
-              <label>Website</label>
-              <input
-                className="input"
-                type="url"
-                placeholder="https://thuonghieu.vn"
-                value={form.website ?? ''}
-                onChange={(event) => update('website', event.target.value)}
-              />
-            </div>
-            <div className="field">
-              <label>CPM dùng để ước tính giá (VND / 1.000 views)</label>
-              <input
-                className="input"
-                type="number"
-                min={10000}
-                step={10000}
-                value={form.cpm}
-                onChange={(event) => update('cpm', Number(event.target.value))}
-              />
-            </div>
-            <div className="field">
-              <label>Ngân sách gợi ý mỗi tháng (VND)</label>
-              <input
-                className="input"
-                type="number"
-                min={0}
-                step={1000000}
-                placeholder="800000000"
-                value={form.monthlyBudget ?? ''}
-                onChange={(event) =>
-                  update('monthlyBudget', event.target.value === '' ? null : Number(event.target.value))
-                }
-              />
-            </div>
-            <div className="field">
-              <label>Tiền tệ</label>
-              <select
-                className="select"
-                value={form.currency}
-                onChange={(event) => update('currency', event.target.value)}
-              >
-                <option value="VND">VND</option>
-                <option value="USD">USD</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="settings-note">
-            <strong>CPM hiện tại:</strong> {new Intl.NumberFormat('vi-VN').format(form.cpm)}đ / 1.000
-            views. Giá cast hiển thị là ước tính từ median views × CPM; rate đã đàm phán (nếu có)
-            sẽ được ưu tiên.
-          </div>
-
-          <div className="modal-actions">
-            <button className="btn btn-primary" disabled={saving}>
-              {saving ? 'Đang lưu...' : 'Lưu thay đổi'}
-            </button>
-          </div>
+          <button
+            type="submit"
+            className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
+          >
+            Lưu tùy chọn
+          </button>
+          {savedNotice && <span className="text-emerald-700 font-medium">Đã lưu tùy chọn.</span>}
         </form>
-
-        <div className="settings-side">
-          <div className="card card-pad">
-            <h2 className="section-title">Tài khoản</h2>
-            <div className="account-row">
-              <Avatar name={user?.displayName ?? 'Brand'} />
-              <div>
-                <div style={{ fontWeight: 700 }}>{user?.displayName ?? '—'}</div>
-                <div className="muted small">{user?.email ?? '—'}</div>
-              </div>
-              <Badge tone="default">{user?.role ?? '—'}</Badge>
-            </div>
-            <div className="muted small" style={{ marginTop: 12 }}>
-              Cần thêm thành viên hoặc đổi quyền? Liên hệ admin workspace.
-            </div>
-          </div>
-
-          <div className="card card-pad">
-            <h2 className="section-title">Dữ liệu & đo lường</h2>
-            <ul className="settings-list">
-              <li><span>Nguồn</span><strong>TikTok công khai</strong></li>
-              <li><span>Cập nhật</span><strong>Hằng ngày</strong></li>
-              <li><span>Lịch sử</span><strong>6 tháng / KOC</strong></li>
-              <li><span>Ngân sách gợi ý</span><strong>{formatMoney(form.monthlyBudget)}</strong></li>
-            </ul>
-            <div className="muted small" style={{ marginTop: 10 }}>
-              Cần nhập danh sách KOC riêng hoặc chạy đồng bộ? Admin có thể mở trang{' '}
-              <Link to="/admin" className="link-inline">Vận hành dữ liệu</Link>.
-            </div>
-          </div>
-        </div>
-      </div>
+      </SectionCard>
     </div>
   );
 }

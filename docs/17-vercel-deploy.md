@@ -60,15 +60,18 @@ npm run seed           # admin user + tags + settings
 npm run seed:demo      # dữ liệu demo (5 KOL, video, metrics, bookings, alerts)
 ```
 
-Production hiện chạy dữ liệu KOC beauty (không phải demo 5 KOL):
+Production chạy dữ liệu CreatorPulse (144 KOC beauty mock + 24 fixture CreatorPulse + 73 KOL crawl thật dtk):
 
 ```bash
+DATABASE_URL='postgresql://...' npm run migrate
 DATABASE_URL='postgresql://...' npm run seed:beauty
 ```
 
-Script `scripts/seed-beauty.mjs` reset dữ liệu workspace rồi import 144 KOC beauty từ
-`data/beauty-200-kol-koc-vn-2026.csv`, sinh 180 ngày snapshot/metrics, 12 video/KOC,
-3 chiến dịch beauty, 30 booking và tín hiệu. Deterministic nên chạy lại cho kết quả giống nhau.
+`seed:beauty` chạy `scripts/seed-beauty.mjs` (reset workspace + 144 KOC beauty: 180 ngày
+snapshot/metrics, 12 video/KOC, 3 campaign, 30 booking, 18 tín hiệu) rồi
+`scripts/seed-creatorpulse.mjs` (import `data/creatorpulse-fixture.json` + real dtk export
+`data/dtk-real-export.json`, mapping shortlist/campaign, products/stores/commerce/audience).
+Xem chi tiết tại [`18-creatorpulse-migration-and-dtk-capability.md`](18-creatorpulse-migration-and-dtk-capability.md).
 
 Muốn xoá dữ liệu demo cũ: `npm run seed:demo -- --cleanup` với cùng `DATABASE_URL`.
 

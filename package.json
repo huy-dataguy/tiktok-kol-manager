@@ -16,7 +16,9 @@
     "db:local": "node scripts/dev-postgres.mjs",
     "test": "npm run test -w @kol/api",
     "typecheck": "npm run typecheck -w @kol/api && npm run typecheck -w @kol/web",
-    "seed:beauty": "node scripts/seed-beauty.mjs"
+    "seed:beauty": "node --env-file-if-exists=.env scripts/seed-beauty.mjs && node --env-file-if-exists=.env scripts/seed-creatorpulse.mjs",
+    "seed:creatorpulse": "node --env-file-if-exists=.env scripts/seed-creatorpulse.mjs",
+    "export:dtk-real": "node scripts/export-dtk-real.mjs"
   },
   "engines": {
     "node": "24.x"

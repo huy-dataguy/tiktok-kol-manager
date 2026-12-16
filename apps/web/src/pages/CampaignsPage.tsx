@@ -1,241 +1,526 @@
-import { useMemo, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiGet, apiPost } from '../api/client';
-import type { Booking, Campaign } from '../types';
-import { Badge, EmptyState, ErrorBox, Loading, Modal } from '../components/ui';
-import { formatDate, formatMoney, formatMoneyShort, formatNumber, statusLabel } from '../utils/format';
+import React, { useEffect, useState } from 'react';
+import { Download, Plus, Trash2 } from 'lucide-react';
+import { api, type EnrichedCampaign } from '../lib/api';
+import {
+  DELIVERABLE_LABELS_VI,
+  TIER_META_VI,
+  TIER_ORDER,
+  translateCampaignStatus,
+  translateCategory,
+  translateTier,
+} from '../lib/i18n';
+import { formatCompactNumber, formatPercent, formatVnd } from '../lib/metrics';
+import type {
+  CampaignCreatorStatus,
+  CampaignDeliverableType,
+  CreatorComputedSummary,
+} from '../shared/types';
+import {
+  CreatorAvatar,
+  downloadCsvBlob,
+  EmptyState,
+  ErrorState,
+  SectionCard,
+  TableSkeleton,
+} from '../components/ui';
 
-export function CampaignsPage() {
-  const queryClient = useQueryClient();
-  const [showCreate, setShowCreate] = useState(false);
-
-  const campaigns = useQuery({
-    queryKey: ['campaigns'],
-    queryFn: () => apiGet<Campaign[]>('/campaigns'),
-  });
-
-  const pipeline = useQuery({
-    queryKey: ['campaigns', 'pipeline'],
-    queryFn: () => apiGet<Record<string, Booking[]>>('/bookings/pipeline'),
-  });
-
-  const stats = useMemo(() => {
-    const map = new Map<string, { bookings: number; completed: number; views: number; value: number }>();
-    for (const booking of Object.values(pipeline.data ?? {}).flat()) {
-      if (!booking.campaign_id) continue;
-      const current = map.get(booking.campaign_id) ?? { bookings: 0, completed: 0, views: 0, value: 0 };
-      current.bookings += 1;
-      if (booking.status === 'completed') {
-        current.completed += 1;
-        current.views += Number(booking.result_views ?? 0);
-      }
-      current.value += Number(booking.quoted_price ?? 0);
-      map.set(booking.campaign_id, current);
-    }
-    return map;
-  }, [pipeline.data]);
-
-  const totals = useMemo(() => {
-    const all = [...stats.values()];
-    return {
-      bookings: all.reduce((sum, item) => sum + item.bookings, 0),
-      completed: all.reduce((sum, item) => sum + item.completed, 0),
-      views: all.reduce((sum, item) => sum + item.views, 0),
-      value: all.reduce((sum, item) => sum + item.value, 0),
-    };
-  }, [stats]);
-
-  return (
-    <div>
-      <div className="topbar">
-        <div>
-          <div className="eyebrow">Kế hoạch</div>
-          <h1 className="page-title" style={{ marginTop: 4 }}>Chiến dịch & ngân sách</h1>
-          <p className="page-sub">
-            Gắn KOC, booking và kết quả về cùng một chiến dịch để biết ngân sách nào đang sinh
-            hiệu quả.
-          </p>
-        </div>
-        <div className="topbar-actions">
-          <button className="btn btn-primary" onClick={() => setShowCreate(true)}>
-            + Tạo campaign
-          </button>
-        </div>
-      </div>
-
-      <div className="guide-banner" style={{ marginBottom: 16 }}>
-        <strong>{campaigns.data?.length ?? 0} campaign</strong> · {totals.bookings} booking ·{' '}
-        {totals.completed} hoàn thành · {formatNumber(totals.views)} views ghi nhận · giá trị
-        booking {formatMoney(totals.value)}
-      </div>
-
-      {campaigns.isLoading ? <Loading rows={5} /> : null}
-      {campaigns.isError ? <ErrorBox message={(campaigns.error as Error).message} /> : null}
-
-      {campaigns.data ? (
-        campaigns.data.length === 0 ? (
-          <div className="card">
-            <EmptyState title="Chưa có campaign" hint="Tạo campaign đầu tiên để gắn booking." />
-          </div>
-        ) : (
-          <div className="card table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Chiến dịch</th>
-                  <th>Ngân sách</th>
-                  <th>Booking</th>
-                  <th>Views</th>
-                  <th>CPM</th>
-                  <th>Thời gian</th>
-                  <th>Trạng thái</th>
-                </tr>
-              </thead>
-              <tbody>
-                {campaigns.data.map((campaign) => {
-                  const item = stats.get(campaign.id) ?? {
-                    bookings: 0,
-                    completed: 0,
-                    views: 0,
-                    value: 0,
-                  };
-                  const cpm = item.views > 0 ? (item.value / item.views) * 1000 : null;
-                  return (
-                    <tr key={campaign.id}>
-                      <td>
-                        <div style={{ fontWeight: 700 }}>{campaign.name}</div>
-                        <div className="muted small">
-                          {campaign.product ?? '—'} · {campaign.objective ?? '—'}
-                        </div>
-                      </td>
-                      <td className="num">{formatMoneyShort(Number(campaign.budget ?? 0))}</td>
-                      <td className="num">
-                        {item.bookings}
-                        <div className="muted small">{item.completed} hoàn thành</div>
-                      </td>
-                      <td className="num">{formatNumber(item.views)}</td>
-                      <td className="num">{cpm === null ? '—' : formatMoneyShort(cpm)}</td>
-                      <td className="small">
-                        {formatDate(campaign.start_date).slice(0, 5)} →{' '}
-                        {formatDate(campaign.end_date).slice(0, 5)}
-                      </td>
-                      <td>
-                        <Badge tone={campaign.status === 'active' ? 'green' : 'default'}>
-                          {statusLabel(campaign.status)}
-                        </Badge>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )
-      ) : null}
-
-      {showCreate ? (
-        <CreateCampaignModal
-          onClose={() => setShowCreate(false)}
-          onCreated={() => {
-            void queryClient.invalidateQueries({ queryKey: ['campaigns'] });
-            setShowCreate(false);
-          }}
-        />
-      ) : null}
-    </div>
-  );
+interface CampaignsPageProps {
+  onSelectCreator: (id: string) => void;
+  initialCreateOpen?: boolean;
 }
 
-function CreateCampaignModal({
-  onClose,
-  onCreated,
-}: {
-  onClose: () => void;
-  onCreated: () => void;
-}) {
-  const [name, setName] = useState('');
-  const [product, setProduct] = useState('');
-  const [objective, setObjective] = useState('');
-  const [budget, setBudget] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+const STATUS_OPTIONS: Array<{ value: CampaignCreatorStatus; label: string }> = [
+  { value: 'identified', label: 'Đã xác định' },
+  { value: 'shortlisted', label: 'Đã vào danh sách' },
+  { value: 'contacted', label: 'Đã liên hệ' },
+  { value: 'negotiating', label: 'Đang thương lượng' },
+  { value: 'confirmed', label: 'Đã chốt' },
+  { value: 'declined', label: 'Từ chối' },
+];
+
+const DELIVERABLE_OPTIONS: Array<{ value: CampaignDeliverableType; label: string }> = [
+  { value: 'live_commerce', label: DELIVERABLE_LABELS_VI.live_commerce },
+  { value: 'video_ads', label: DELIVERABLE_LABELS_VI.video_ads },
+  { value: 'shop_review', label: DELIVERABLE_LABELS_VI.shop_review },
+  { value: 'seeding_koc', label: DELIVERABLE_LABELS_VI.seeding_koc },
+  { value: 'brand_awareness', label: DELIVERABLE_LABELS_VI.brand_awareness },
+];
+
+export function CampaignsPage({ onSelectCreator, initialCreateOpen = false }: CampaignsPageProps) {
+  const [campaigns, setCampaigns] = useState<EnrichedCampaign[]>([]);
+  const [allCreators, setAllCreators] = useState<CreatorComputedSummary[]>([]);
+  const [activeId, setActiveId] = useState<string>('');
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const mutation = useMutation({
-    mutationFn: () =>
-      apiPost<Campaign>('/campaigns', {
-        name,
-        product: product || null,
-        objective: objective || null,
-        budget: budget ? Number(budget) : null,
-        startDate: startDate || null,
-        endDate: endDate || null,
-      }),
-    onSuccess: onCreated,
-    onError: (err) => setError(err instanceof Error ? err.message : 'Không tạo được campaign'),
-  });
+  const [showCreate, setShowCreate] = useState(initialCreateOpen);
+  const [name, setName] = useState('');
+  const [objective, setObjective] = useState('');
+  const [targetCategory, setTargetCategory] = useState('Beauty & Skincare');
+  const [creating, setCreating] = useState(false);
+
+  useEffect(() => {
+    if (initialCreateOpen) {
+      setShowCreate(true);
+    }
+  }, [initialCreateOpen]);
+
+  const [addCreatorId, setAddCreatorId] = useState('');
+
+  const loadData = () => {
+    setLoading(true);
+    setError(null);
+    Promise.all([api.getCampaigns(), api.getCreators({ page: 1, pageSize: 50 })])
+      .then(([cmpRes, crRes]) => {
+        setCampaigns(cmpRes.items);
+        setAllCreators(crRes.items);
+        if (cmpRes.items.length > 0 && !cmpRes.items.some((c) => c.id === activeId)) {
+          setActiveId(cmpRes.items[0].id);
+        }
+      })
+      .catch((err) => setError(err instanceof Error ? err.message : 'Không thể tải danh sách chiến dịch.'))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const activeCampaign = campaigns.find((c) => c.id === activeId) ?? campaigns[0] ?? null;
+
+  async function handleCreate(e: React.FormEvent) {
+    e.preventDefault();
+    if (!name.trim() || !objective.trim()) return;
+    setCreating(true);
+    try {
+      const created = await api.createCampaign({ name, objective, targetCategory });
+      setName('');
+      setObjective('');
+      setShowCreate(false);
+      await loadData();
+      setActiveId(created.id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không thể tạo chiến dịch.');
+    } finally {
+      setCreating(false);
+    }
+  }
+
+  async function handleAddCreator() {
+    if (!activeCampaign || !addCreatorId) return;
+    await api.upsertCampaignCreator(activeCampaign.id, {
+      creatorId: addCreatorId,
+      status: 'shortlisted',
+    });
+    setAddCreatorId('');
+    loadData();
+  }
+
+  async function handleStatusChange(creatorId: string, status: CampaignCreatorStatus) {
+    if (!activeCampaign) return;
+    await api.upsertCampaignCreator(activeCampaign.id, { creatorId, status });
+    loadData();
+  }
+
+  async function handleDeliverableChange(creatorId: string, deliverableType: CampaignDeliverableType) {
+    if (!activeCampaign) return;
+    await api.upsertCampaignCreator(activeCampaign.id, { creatorId, deliverableType });
+    loadData();
+  }
+
+  async function handleRemoveCreator(creatorId: string) {
+    if (!activeCampaign) return;
+    await api.removeCampaignCreator(activeCampaign.id, creatorId);
+    loadData();
+  }
+
+  async function handleExportRoster() {
+    if (!activeCampaign || activeCampaign.creators.length === 0) return;
+    const blob = await api.exportCreatorsCsv({
+      creatorIds: activeCampaign.creators.map((c) => c.creatorId),
+    });
+    downloadCsvBlob(
+      blob,
+      `${activeCampaign.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'chien-dich'}.csv`
+    );
+  }
+
+  if (error) return <ErrorState message={error} onRetry={loadData} />;
+
+  const availableCreators = allCreators.filter(
+    (c) => !activeCampaign?.creators.some((item) => item.creatorId === c.id)
+  );
+
+  // Sum strictly across known/verified values (never impute missing rates or GMV as 0)
+  const rosterEntries = activeCampaign?.creators ?? [];
+  const verifiedCostItems = rosterEntries.filter((c) => c.estimatedFeeUsd !== null);
+  const totalKnownFeesUsd = verifiedCostItems.reduce((sum, c) => sum + (c.estimatedFeeUsd ?? 0), 0);
+  const totalReachFollowers = rosterEntries.reduce((sum, c) => sum + (c.creator?.followers ?? 0), 0);
+  const commerceRoster = rosterEntries.filter((c) => c.creator?.commerce.gmv30dUsd !== null);
+  const totalHistoricalGmvUsd = commerceRoster.reduce(
+    (sum, c) => sum + (c.creator?.commerce.gmv30dUsd ?? 0),
+    0
+  );
+
+  const tierMixParts = TIER_ORDER.map((tier) => {
+    const count = rosterEntries.filter((item) => item.creator?.computed.tier === tier).length;
+    return count > 0 ? `${count} ${TIER_META_VI[tier].shortLabel}` : null;
+  }).filter((v): v is string => Boolean(v));
 
   return (
-    <Modal title="Tạo campaign" onClose={onClose}>
-      {error ? <div className="banner banner-error">{error}</div> : null}
-      <div className="grid grid-2">
-        <div className="field">
-          <label>Tên campaign</label>
-          <input className="input" value={name} onChange={(event) => setName(event.target.value)} />
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-900">
+            Lập kế hoạch Chiến dịch & Booking Đa tầng KOL/KOC
+          </h2>
+          <p className="text-xs text-slate-500">
+            Xây dựng đội hình kết hợp từ Mega KOL đến Nano KOC theo từng vai trò (LIVE bán hàng, Video quảng cáo, Seeding) và dự trù ngân sách đã xác thực.
+          </p>
         </div>
-        <div className="field">
-          <label>Sản phẩm</label>
-          <input className="input" value={product} onChange={(event) => setProduct(event.target.value)} />
-        </div>
-        <div className="field">
-          <label>Mục tiêu</label>
-          <input
-            className="input"
-            placeholder="awareness, conversion..."
-            value={objective}
-            onChange={(event) => setObjective(event.target.value)}
-          />
-        </div>
-        <div className="field">
-          <label>Ngân sách (VND)</label>
-          <input
-            className="input"
-            type="number"
-            value={budget}
-            onChange={(event) => setBudget(event.target.value)}
-          />
-        </div>
-        <div className="field">
-          <label>Bắt đầu</label>
-          <input
-            className="input"
-            type="date"
-            value={startDate}
-            onChange={(event) => setStartDate(event.target.value)}
-          />
-        </div>
-        <div className="field">
-          <label>Kết thúc</label>
-          <input
-            className="input"
-            type="date"
-            value={endDate}
-            onChange={(event) => setEndDate(event.target.value)}
-          />
-        </div>
-      </div>
-      <div className="modal-actions">
-        <button className="btn btn-ghost" onClick={onClose}>
-          Huỷ
-        </button>
         <button
-          className="btn btn-primary"
-          disabled={!name || mutation.isPending}
-          onClick={() => mutation.mutate()}
+          type="button"
+          onClick={() => setShowCreate((v) => !v)}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 whitespace-nowrap"
         >
-          {mutation.isPending ? 'Đang tạo...' : 'Tạo campaign'}
+          <Plus className="w-3.5 h-3.5" />
+          Chiến dịch mới
         </button>
       </div>
-    </Modal>
+
+      {showCreate && (
+        <SectionCard title="Tạo chiến dịch nghiên cứu & booking">
+          <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>
+              <label htmlFor="cmp-name" className="block text-xs font-medium text-slate-700 mb-1">
+                Tên chiến dịch
+              </label>
+              <input
+                id="cmp-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="VD: Mega LIVE Kem chống nắng & Seeding KOC"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-xs text-slate-900"
+              />
+            </div>
+            <div>
+              <label htmlFor="cmp-cat" className="block text-xs font-medium text-slate-700 mb-1">
+                Ngành hàng mục tiêu
+              </label>
+              <select
+                id="cmp-cat"
+                value={targetCategory}
+                onChange={(e) => setTargetCategory(e.target.value)}
+                className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
+              >
+                <option value="Beauty & Skincare">Làm đẹp & Chăm sóc da</option>
+                <option value="Food & Kitchen">Ẩm thực & Bếp núc</option>
+                <option value="Fashion & Style">Thời trang & Phong cách</option>
+                <option value="Home & Living">Nhà cửa & Đời sống</option>
+                <option value="Tech & Gadgets">Công nghệ & Thiết bị</option>
+                <option value="Fitness & Wellness">Thể hình & Sức khỏe</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="cmp-obj" className="block text-xs font-medium text-slate-700 mb-1">
+                Mục tiêu chiến dịch
+              </label>
+              <input
+                id="cmp-obj"
+                type="text"
+                required
+                value={objective}
+                onChange={(e) => setObjective(e.target.value)}
+                placeholder="VD: Kết hợp Mega LIVE đẩy đơn và KOC seeding phủ nhận diện"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 text-xs text-slate-900"
+              />
+            </div>
+            <div className="md:col-span-3 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowCreate(false)}
+                className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={creating}
+                className="px-4 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
+              >
+                {creating ? 'Đang tạo...' : 'Tạo chiến dịch'}
+              </button>
+            </div>
+          </form>
+        </SectionCard>
+      )}
+
+      {loading ? (
+        <SectionCard title="Đang tải chiến dịch">
+          <TableSkeleton rows={4} cols={4} />
+        </SectionCard>
+      ) : campaigns.length === 0 ? (
+        <SectionCard>
+          <EmptyState
+            title="Chưa có chiến dịch nào"
+            description="Tạo chiến dịch mới để quản lý danh sách KOL/KOC đa tầng và dự trù ngân sách đã xác thực."
+          />
+        </SectionCard>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Campaign List */}
+          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+            {campaigns.map((cmp) => (
+              <button
+                key={cmp.id}
+                type="button"
+                onClick={() => setActiveId(cmp.id)}
+                className={`w-full text-left p-4 transition-colors ${
+                  activeCampaign?.id === cmp.id ? 'bg-blue-50/60' : 'hover:bg-slate-50'
+                }`}
+              >
+                <div className="text-sm font-semibold text-slate-900">{cmp.name}</div>
+                <div className="text-xs text-slate-500 mt-1 line-clamp-2">{cmp.objective}</div>
+                <div className="text-[11px] text-slate-500 mt-1.5">
+                  {translateCampaignStatus(cmp.status)} · {translateCategory(cmp.targetCategory)} ·{' '}
+                  {cmp.creators.length} KOL/KOC
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Active Campaign Roster */}
+          <div className="lg:col-span-8 space-y-4">
+            {activeCampaign && (
+              <SectionCard
+                title={activeCampaign.name}
+                subtitle={activeCampaign.objective}
+                noPadding
+                action={
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select
+                      aria-label="Trạng thái chiến dịch"
+                      value={activeCampaign.status}
+                      onChange={async (e) => {
+                        await api.updateCampaignStatus(
+                          activeCampaign.id,
+                          e.target.value as 'planning' | 'active' | 'completed'
+                        );
+                        loadData();
+                      }}
+                      className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900"
+                    >
+                      <option value="planning">Trạng thái: Đang lập kế hoạch</option>
+                      <option value="active">Trạng thái: Đang triển khai</option>
+                      <option value="completed">Trạng thái: Đã hoàn thành</option>
+                    </select>
+                    <button
+                      type="button"
+                      disabled={activeCampaign.creators.length === 0}
+                      onClick={handleExportRoster}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Xuất danh sách
+                    </button>
+                  </div>
+                }
+              >
+                {/* Enterprise Tier-Mix & Budget Summary Strip */}
+                <div className="px-5 py-3.5 bg-slate-50/70 border-b border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                  <div>
+                    <div className="text-slate-500">Tổng độ phủ Follower</div>
+                    <div className="font-mono tabular-nums font-semibold text-slate-900 text-sm mt-0.5">
+                      {formatCompactNumber(totalReachFollowers)}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-slate-500">Cơ cấu cấp độ</div>
+                    <div className="font-medium text-slate-900 mt-0.5 leading-snug">
+                      {tierMixParts.length > 0 ? tierMixParts.join(' · ') : 'Chưa có kênh'}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-slate-500">Chi phí xác thực</div>
+                    <div className="font-mono tabular-nums font-semibold text-slate-900 text-sm mt-0.5">
+                      {verifiedCostItems.length > 0 ? formatVnd(totalKnownFeesUsd) : 'Chưa có'}
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      {verifiedCostItems.length}/{rosterEntries.length} kênh có báo giá
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-slate-500">GMV 30 ngày lịch sử</div>
+                    <div className="font-mono tabular-nums font-semibold text-slate-900 text-sm mt-0.5">
+                      {commerceRoster.length > 0 ? formatVnd(totalHistoricalGmvUsd) : 'Chưa thu thập'}
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      {commerceRoster.length}/{rosterEntries.length} kênh có Shop
+                    </div>
+                  </div>
+                </div>
+
+                {/* Add Creator Bar */}
+                <div className="px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <span className="text-slate-600 font-medium">
+                    Đội hình booking ({activeCampaign.creators.length} KOL/KOC)
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <select
+                      aria-label="Thêm nhà sáng tạo vào chiến dịch"
+                      value={addCreatorId}
+                      onChange={(e) => setAddCreatorId(e.target.value)}
+                      className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 max-w-[280px]"
+                    >
+                      <option value="">Thêm KOL/KOC vào chiến dịch...</option>
+                      {availableCreators.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          [{translateTier(c.computed.tier)}] {c.displayName} ·{' '}
+                          {translateCategory(c.mainCategory)}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      disabled={!addCreatorId}
+                      onClick={handleAddCreator}
+                      className="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-40 whitespace-nowrap"
+                    >
+                      Thêm
+                    </button>
+                  </div>
+                </div>
+
+                {activeCampaign.creators.length === 0 ? (
+                  <EmptyState
+                    title="Chưa có KOL/KOC nào trong chiến dịch"
+                    description="Thêm nhà sáng tạo ở thanh phía trên để phân vai trò LIVE / Video / Seeding và theo dõi tiến độ booking."
+                  />
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="border-b border-slate-200 text-xs font-medium text-slate-500">
+                          <th className="py-2.5 pl-5 pr-3">Nhà sáng tạo / Cấp độ</th>
+                          <th className="py-2.5 px-3">Hình thức booking</th>
+                          <th className="py-2.5 px-3 text-right">Báo giá (VNĐ)</th>
+                          <th className="py-2.5 px-3">Tiến độ</th>
+                          <th className="py-2.5 pl-3 pr-5 text-right">Gỡ</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-xs">
+                        {activeCampaign.creators.map((item) => {
+                          const creator = item.creator;
+                          if (!creator) return null;
+                          return (
+                            <tr key={item.creatorId} className="hover:bg-slate-50/70">
+                              <td className="py-3 pl-5 pr-3 w-[270px] max-w-[270px] align-top">
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectCreator(creator.id)}
+                                  className="flex items-start gap-2.5 text-left group w-full max-w-[248px] overflow-hidden"
+                                >
+                                  <div className="shrink-0 mt-0.5">
+                                    <CreatorAvatar
+                                      src={creator.avatarUrl}
+                                      name={creator.displayName}
+                                      size="sm"
+                                    />
+                                  </div>
+                                  <div className="min-w-0 flex-1 overflow-hidden">
+                                    <div className="font-medium text-slate-900 group-hover:text-blue-600 truncate">
+                                      {creator.displayName}
+                                    </div>
+                                    <div className="text-[11px] text-slate-500 truncate">
+                                      <span className="font-medium text-slate-700">
+                                        {translateTier(creator.computed.tier)}
+                                      </span>
+                                      {' · '}
+                                      {formatCompactNumber(creator.followers)} ·{' '}
+                                      {formatPercent(creator.computed.aggregateEr)} ER
+                                    </div>
+                                    {item.notes && (
+                                      <div
+                                        title={item.notes}
+                                        className="text-[11px] text-slate-400 truncate mt-0.5"
+                                      >
+                                        {item.notes}
+                                      </div>
+                                    )}
+                                  </div>
+                                </button>
+                              </td>
+                              <td className="py-3 px-3 whitespace-nowrap align-top">
+                                <select
+                                  aria-label={`Hình thức booking của ${creator.displayName}`}
+                                  value={item.deliverableType ?? 'video_ads'}
+                                  onChange={(e) =>
+                                    handleDeliverableChange(
+                                      item.creatorId,
+                                      e.target.value as CampaignDeliverableType
+                                    )
+                                  }
+                                  className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900"
+                                >
+                                  {DELIVERABLE_OPTIONS.map((opt) => (
+                                    <option key={opt.value} value={opt.value}>
+                                      {opt.label}
+                                    </option>
+                                  ))}
+                                </select>
+                              </td>
+                              <td className="py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                                {item.estimatedFeeUsd !== null ? (
+                                  <span className="text-slate-900 font-medium">
+                                    {formatVnd(item.estimatedFeeUsd)}
+                                  </span>
+                                ) : (
+                                  <span className="text-slate-400 font-sans">Chưa có</span>
+                                )}
+                              </td>
+                              <td className="py-3 px-3">
+                                <select
+                                  aria-label={`Trạng thái liên hệ của ${creator.displayName}`}
+                                  value={item.status}
+                                  onChange={(e) =>
+                                    handleStatusChange(
+                                      item.creatorId,
+                                      e.target.value as CampaignCreatorStatus
+                                    )
+                                  }
+                                  className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900"
+                                >
+                                  {STATUS_OPTIONS.map((opt) => (
+                                    <option key={opt.value} value={opt.value}>
+                                      {opt.label}
+                                    </option>
+                                  ))}
+                                </select>
+                              </td>
+                              <td className="py-3 pl-3 pr-5 text-right">
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveCreator(item.creatorId)}
+                                  aria-label={`Gỡ ${creator.displayName} khỏi chiến dịch`}
+                                  className="p-1 text-slate-400 hover:text-red-600 rounded"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </SectionCard>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

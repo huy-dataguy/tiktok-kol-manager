@@ -1,6 +1,4 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { useQueries, useQuery } from '@tanstack/react-query';
+import React, { useEffect, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -11,314 +9,340 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { apiGet } from '../api/client';
-import { estimateCastPrice, percentile, viewsPerMillion } from '../utils/analytics';
-import type { KolDetail, KolSummary, Video } from '../types';
-import { Avatar, Badge, EmptyState, ErrorBox, Loading } from '../components/ui';
-import { ShortlistButton } from '../components/ShortlistButton';
-import { formatMoney, formatNumber, formatPercent } from '../utils/format';
-import { useBrand } from '../brand/BrandProvider';
+import { Plus, X } from 'lucide-react';
+import { api } from '../lib/api';
+import {
+  translateCategory,
+  translateCollaborationFormat,
+  translateTier,
+} from '../lib/i18n';
+import { formatCompactNumber, formatPercent, formatVnd } from '../lib/metrics';
+import type { CreatorComputedSummary, CreatorProfileSnapshot } from '../shared/types';
+import { CreatorAvatar, EmptyState, ErrorState, SectionCard, TableSkeleton } from '../components/ui';
 
-function MetricBars({
-  title,
-  items,
-  values,
-  format,
-}: {
-  title: string;
-  items: Array<{ id: string; nickname: string }>;
-  values: Array<number | null>;
-  format: (value: number | null) => string;
-}) {
-  const max = Math.max(1, ...values.map((value) => Math.abs(value ?? 0)));
-  return (
-    <div className="metric-bars">
-      <div className="metric-bars-title">{title}</div>
-      {items.map((item, index) => (
-        <div className="bar-row" key={item.id}>
-          <span className="bar-label">{item.nickname}</span>
-          <div className="bar-track">
-            <div
-              className="bar-fill"
-              style={{ width: `${Math.max(2, (Math.abs(values[index] ?? 0) / max) * 100)}%` }}
-            />
-          </div>
-          <strong className="bar-value">{format(values[index])}</strong>
-        </div>
-      ))}
-    </div>
-  );
+interface ComparePageProps {
+  initialIds: string[];
+  onSelectCreator: (id: string) => void;
 }
 
-export function ComparePage() {
-  const { brand } = useBrand();
-  const [params, setParams] = useSearchParams();
-  const [selected, setSelected] = useState<string[]>(
-    (params.get('ids') ?? '').split(',').filter(Boolean).slice(0, 5),
+export function ComparePage({ initialIds, onSelectCreator }: ComparePageProps) {
+  const [allCreators, setAllCreators] = useState<CreatorComputedSummary[]>([]);
+  const [selectedIds, setSelectedIds] = useState<string[]>(
+    initialIds.length > 0 ? initialIds.slice(0, 4) : ['cr-17', 'cr-01', 'cr-19', 'cr-21']
   );
+  const [compared, setCompared] = useState<
+    Array<CreatorComputedSummary & { snapshots: CreatorProfileSnapshot[] }>
+  >([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [pickerId, setPickerId] = useState('');
 
-  const kols = useQuery({
-    queryKey: ['kols', 'compare-list'],
-    queryFn: () => apiGet<KolSummary[]>('/kols?limit=100&sort=score'),
-  });
+  useEffect(() => {
+    if (initialIds.length > 0) {
+      setSelectedIds(initialIds.slice(0, 4));
+    }
+  }, [initialIds]);
 
-  const ids = selected.join(',');
-  const compare = useQuery({
-    queryKey: ['compare', ids],
-    queryFn: () => apiGet<KolDetail[]>(`/kols/compare?ids=${ids}`),
-    enabled: ids.length > 0,
-  });
+  useEffect(() => {
+    api
+      .getCreators({ page: 1, pageSize: 50 })
+      .then((res) => setAllCreators(res.items))
+      .catch(() => {});
+  }, []);
 
-  const selectedSet = useMemo(() => new Set(selected), [selected]);
-  const rows = compare.data ?? [];
-  const prices = rows.map((kol) => estimateCastPrice(kol.metrics?.medianViews30 ?? null, kol.rateQuote, brand.cpm));
+  useEffect(() => {
+    if (selectedIds.length === 0) {
+      setCompared([]);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    api
+      .compareCreators(selectedIds)
+      .then((res) => setCompared(res.creators))
+      .catch((err) => setError(err instanceof Error ? err.message : 'Không thể so sánh các nhà sáng tạo.'))
+      .finally(() => setLoading(false));
+  }, [selectedIds]);
 
-  const videoQueries = useQueries({
-    queries: rows.map((kol) => ({
-      queryKey: ['kol', kol.id, 'compare-videos'],
-      queryFn: () => apiGet<Video[]>(`/kols/${kol.id}/videos?limit=50`),
-      enabled: rows.length > 0,
-    })),
-  });
-
-  const distribution = rows.map((kol, index) => {
-    const views = (videoQueries[index]?.data ?? [])
-      .map((video) => video.views)
-      .filter((value): value is number => value !== null && value > 0);
-    return {
-      name: kol.nickname,
-      p25: percentile(views, 25) ?? 0,
-      median: percentile(views, 50) ?? 0,
-      p75: percentile(views, 75) ?? 0,
-      max: views.length > 0 ? Math.max(...views) : 0,
-    };
-  });
-
-  function toggle(id: string) {
-    setSelected((current) => {
-      const next = current.includes(id)
-        ? current.filter((item) => item !== id)
-        : current.length >= 5
-          ? current
-          : [...current, id];
-      const nextParams = new URLSearchParams(params);
-      if (next.length > 0) nextParams.set('ids', next.join(','));
-      else nextParams.delete('ids');
-      setParams(nextParams);
-      return next;
-    });
+  function addCreator() {
+    if (!pickerId || selectedIds.includes(pickerId) || selectedIds.length >= 4) return;
+    setSelectedIds((prev) => [...prev, pickerId]);
+    setPickerId('');
   }
 
-  return (
-    <div>
-      <div className="topbar">
-        <div>
-          <div className="eyebrow">Đối chiếu</div>
-          <h1 className="page-title" style={{ marginTop: 4 }}>So sánh KOC</h1>
-          <p className="page-sub">
-            Chọn 2–5 KOC, đối chiếu phân bố view, ER và giá ước tính theo CPM của thương hiệu.
-          </p>
-        </div>
-        <div className="topbar-actions">
-          <button className="btn btn-ghost" onClick={() => window.print()}>
-            In / PDF
-          </button>
-        </div>
-      </div>
+  function removeCreator(id: string) {
+    setSelectedIds((prev) => prev.filter((x) => x !== id));
+  }
 
-      {kols.isLoading ? <Loading rows={5} /> : null}
-      {kols.isError ? <ErrorBox message={(kols.error as Error).message} /> : null}
+  const availableToAdd = allCreators.filter((c) => !selectedIds.includes(c.id));
 
-      {kols.data ? (
-        <div className="card card-pad" style={{ marginBottom: 16 }}>
-          <div className="field">
-            <label>Chọn KOL ({selected.length}/5)</label>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
-              {kols.data.map((kol) => (
-                <button
-                  key={kol.id}
-                  className={`btn btn-sm ${selectedSet.has(kol.id) ? 'btn-primary' : 'btn-ghost'}`}
-                  onClick={() => toggle(kol.id)}
-                >
-                  {kol.nickname}
-                </button>
-              ))}
-              {kols.data.length === 0 ? <span className="muted">Chưa có KOL.</span> : null}
-            </div>
-          </div>
-        </div>
-      ) : null}
+  const chartData = compared.map((c) => ({
+    name: `@${c.username}`,
+    avgViewsK: c.computed.averageViews ? Math.round(c.computed.averageViews / 1000) : 0,
+    medianViewsK: c.computed.medianViews ? Math.round(c.computed.medianViews / 1000) : 0,
+    aggregateEr: c.computed.aggregateEr ?? 0,
+  }));
 
-      {compare.isLoading ? <Loading rows={6} /> : null}
-      {compare.isError ? <ErrorBox message={(compare.error as Error).message} /> : null}
-
-      {compare.data ? (
-        rows.length === 0 ? (
-          <div className="card">
-            <EmptyState title="Chưa chọn KOL" hint="Chọn ít nhất 1 KOL ở trên để so sánh." />
-          </div>
+  const metricRows: Array<{
+    label: string;
+    render: (c: CreatorComputedSummary) => React.ReactNode;
+  }> = [
+    {
+      label: 'Cấp độ KOL/KOC',
+      render: (c) => <span className="font-semibold text-slate-900">{translateTier(c.computed.tier)}</span>,
+    },
+    { label: 'Ngành hàng', render: (c) => translateCategory(c.mainCategory) },
+    {
+      label: 'Hình thức hợp tác phù hợp',
+      render: (c) => translateCollaborationFormat(c.computed.collaborationFormat),
+    },
+    {
+      label: 'Follower',
+      render: (c) => <span className="font-mono tabular-nums">{formatCompactNumber(c.followers)}</span>,
+    },
+    {
+      label: 'Lượt xem trung bình',
+      render: (c) => (
+        <span className="font-mono tabular-nums">{formatCompactNumber(c.computed.averageViews)}</span>
+      ),
+    },
+    {
+      label: 'Lượt xem trung vị',
+      render: (c) => (
+        <span className="font-mono tabular-nums">{formatCompactNumber(c.computed.medianViews)}</span>
+      ),
+    },
+    {
+      label: 'ER tổng hợp',
+      render: (c) => (
+        <span className="font-mono tabular-nums font-medium">{formatPercent(c.computed.aggregateEr)}</span>
+      ),
+    },
+    {
+      label: 'ER trung vị video',
+      render: (c) => (
+        <span className="font-mono tabular-nums">{formatPercent(c.computed.medianVideoEr)}</span>
+      ),
+    },
+    {
+      label: 'Tăng trưởng Follower 30 ngày',
+      render: (c) =>
+        c.computed.followerGrowthRate30d !== null ? (
+          <span className="font-mono tabular-nums text-emerald-700">
+            {formatPercent(c.computed.followerGrowthRate30d, true)} (
+            +{formatCompactNumber(c.computed.followerGrowth30d)})
+          </span>
         ) : (
-          <>
-            <div className="compare-grid">
-              {rows.map((kol, index) => (
-                <div className="card card-pad compare-card" key={kol.id}>
-                  <div className="compare-card-head">
-                    <Avatar src={kol.avatarUrl} name={kol.nickname} />
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <Link to={`/kols/${kol.id}`} style={{ fontWeight: 700 }}>
-                        {kol.nickname}
-                      </Link>
-                      <div className="muted small">@{kol.handle ?? '—'} · {kol.niche ?? '—'}</div>
-                    </div>
-                    <ShortlistButton kol={kol} />
-                  </div>
-                  <div className="compare-stat-grid">
-                    <div><span>Followers</span><strong>{formatNumber(kol.metrics?.followers ?? null)}</strong></div>
-                    <div><span>Median views</span><strong>{formatNumber(kol.metrics?.medianViews30 ?? null)}</strong></div>
-                    <div><span>ER 30d</span><strong>{formatPercent(kol.metrics?.erMedian30 ?? null)}</strong></div>
-                    <div><span>Growth 7d</span><strong>{formatPercent(kol.metrics?.growth7d ?? null)}</strong></div>
-                    <div><span>Giá ước tính</span><strong>{formatMoney(prices[index])}</strong></div>
-                    <div><span>Views/1Mđ</span><strong>{formatNumber(viewsPerMillion(kol.metrics?.medianViews30 ?? null, prices[index]))}</strong></div>
-                  </div>
-                  <Link className="btn btn-sm btn-primary" to="/bookings">
-                    Book KOL
-                  </Link>
-                </div>
-              ))}
-            </div>
+          <span className="text-xs text-slate-400">Chưa đủ lịch sử</span>
+        ),
+    },
+    {
+      label: 'GMV 30 ngày (TikTok Shop)',
+      render: (c) =>
+        c.commerce.gmv30dUsd !== null ? (
+          <span className="font-mono tabular-nums font-medium">{formatVnd(c.commerce.gmv30dUsd)}</span>
+        ) : (
+          <span className="text-xs text-slate-400">Chưa thu thập</span>
+        ),
+    },
+    {
+      label: 'GPM tổng / GPM LIVE',
+      render: (c) =>
+        c.commerce.overallGpmUsd !== null ? (
+          <span className="font-mono tabular-nums">
+            {formatVnd(c.commerce.overallGpmUsd, false)}
+            {c.commerce.liveGpmUsd !== null ? ` · LIVE ${formatVnd(c.commerce.liveGpmUsd, false)}` : ''}
+          </span>
+        ) : (
+          <span className="text-xs text-slate-400">Chưa thu thập</span>
+        ),
+    },
+    {
+      label: 'Giá booking tham khảo',
+      render: (c) =>
+        c.commerce.referenceBookingRateUsd ? (
+          <span className="font-mono tabular-nums font-medium">
+            {formatVnd(c.commerce.referenceBookingRateUsd.amount)}
+          </span>
+        ) : (
+          <span className="text-xs text-slate-400">Chưa có</span>
+        ),
+    },
+    {
+      label: 'CPM tham khảo / 1K view',
+      render: (c) =>
+        c.computed.estimatedCpmUsd !== null ? (
+          <span className="font-mono tabular-nums">
+            {formatVnd(c.computed.estimatedCpmUsd, false)}
+          </span>
+        ) : (
+          <span className="text-xs text-slate-400">Chưa đủ dữ liệu</span>
+        ),
+    },
+  ];
 
-            <div className="grid grid-2 section">
-              <div className="card card-pad">
-                <MetricBars
-                  title="ER 30d"
-                  items={rows.map((kol) => ({ id: kol.id, nickname: kol.nickname }))}
-                  values={rows.map((kol) => kol.metrics?.erMedian30 ?? null)}
-                  format={formatPercent}
-                />
-                <MetricBars
-                  title="Median views"
-                  items={rows.map((kol) => ({ id: kol.id, nickname: kol.nickname }))}
-                  values={rows.map((kol) => kol.metrics?.medianViews30 ?? null)}
-                  format={formatNumber}
-                />
+  return (
+    <div className="space-y-6">
+      {/* Selector Bar */}
+      <SectionCard
+        title="So sánh trực tiếp các nhà sáng tạo"
+        subtitle="Chọn tối đa 4 nhà sáng tạo để đối chiếu quy mô follower, lượt xem, tương tác và chỉ số thương mại hiện có"
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 flex-1">
+            {compared.map((c) => (
+              <div
+                key={c.id}
+                className="inline-flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-md border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800"
+              >
+                <CreatorAvatar src={c.avatarUrl} name={c.displayName} size="sm" />
+                <span>{c.displayName}</span>
+                <button
+                  type="button"
+                  onClick={() => removeCreator(c.id)}
+                  aria-label={`Bỏ ${c.displayName} khỏi bảng so sánh`}
+                  className="text-slate-400 hover:text-slate-700 p-0.5"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
               </div>
-              <div className="card card-pad">
-                <MetricBars
-                  title="Followers"
-                  items={rows.map((kol) => ({ id: kol.id, nickname: kol.nickname }))}
-                  values={rows.map((kol) => kol.metrics?.followers ?? null)}
-                  format={formatNumber}
-                />
-                <MetricBars
-                  title="Giá cast ước tính"
-                  items={rows.map((kol) => ({ id: kol.id, nickname: kol.nickname }))}
-                  values={prices}
-                  format={(value) => formatMoney(value)}
-                />
-              </div>
-            </div>
+            ))}
+          </div>
 
-            <div className="card chart-card section">
-              <h3 className="chart-title">Phân bố view 50 bài gần nhất</h3>
-              <div className="chart" style={{ height: 300 }}>
+          {selectedIds.length < 4 && (
+            <div className="flex items-center gap-2 shrink-0">
+              <label htmlFor="compare-creator-picker" className="sr-only">
+                Thêm nhà sáng tạo để so sánh
+              </label>
+              <select
+                id="compare-creator-picker"
+                value={pickerId}
+                onChange={(e) => setPickerId(e.target.value)}
+                className="rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900 min-w-[210px]"
+              >
+                <option value="">Thêm nhà sáng tạo để so sánh...</option>
+                {availableToAdd.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    [{translateTier(c.computed.tier)}] {c.displayName} (@{c.username})
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={addCreator}
+                disabled={!pickerId}
+                className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-40 whitespace-nowrap"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Thêm
+              </button>
+            </div>
+          )}
+        </div>
+      </SectionCard>
+
+      {error && <ErrorState message={error} />}
+
+      {loading ? (
+        <SectionCard title="Đang tải bảng so sánh">
+          <TableSkeleton rows={6} cols={4} />
+        </SectionCard>
+      ) : compared.length === 0 ? (
+        <SectionCard>
+          <EmptyState
+            title="Chọn nhà sáng tạo để bắt đầu so sánh"
+            description="Chọn từ 2 đến 4 nhà sáng tạo bằng danh sách phía trên hoặc chọn trực tiếp từ trang Khám phá."
+          />
+        </SectionCard>
+      ) : (
+        <>
+          {/* Comparative Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <SectionCard
+              title="Lượt xem trung bình và trung vị (Nghìn lượt)"
+              subtitle="Giúp nhận biết mức độ ổn định lượt xem so với các video viral đột biến"
+            >
+              <div className="h-[240px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={distribution} margin={{ top: 8, right: 12, bottom: 8, left: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#eef1f6" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fontSize: 10 }} />
-                    <YAxis
-                      tickFormatter={(value) => formatNumber(Number(value))}
-                      tick={{ fontSize: 10 }}
-                      width={54}
-                    />
-                    <Tooltip formatter={(value) => formatNumber(Number(value))} />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Bar dataKey="p25" name="P25" fill="#c7d2fe" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="median" name="Median" fill="#4f46e5" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="p75" name="P75" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
+                  <BarChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#334155' }} />
+                    <YAxis unit="K" tick={{ fontSize: 11, fill: '#64748B' }} width={48} />
+                    <Tooltip formatter={(v: unknown) => [`${v}K lượt xem`]} />
+                    <Legend wrapperStyle={{ fontSize: '12px' }} />
+                    <Bar dataKey="avgViewsK" name="Lượt xem TB" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="medianViewsK" name="Lượt xem trung vị" fill="#0F172A" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-            </div>
+            </SectionCard>
 
-            <div className="card table-wrap section">
-              <table>
+            <SectionCard
+              title="So sánh tỷ lệ tương tác tổng hợp (%)"
+              subtitle="Tính chính xác bằng tổng tương tác chia cho tổng lượt xem đã thu thập"
+            >
+              <div className="h-[240px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={chartData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#334155' }} />
+                    <YAxis unit="%" tick={{ fontSize: 11, fill: '#64748B' }} width={44} />
+                    <Tooltip formatter={(v: unknown) => [`${v}%`, 'ER tổng hợp']} />
+                    <Bar dataKey="aggregateEr" name="ER tổng hợp %" fill="#16A34A" radius={[4, 4, 0, 0]} barSize={36} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </SectionCard>
+          </div>
+
+          {/* Structured Side-by-Side Table */}
+          <SectionCard
+            title="Bảng đối chiếu chỉ số chi tiết"
+            subtitle="Các chỉ số chưa thu thập hoặc không khả dụng đều hiển thị minh bạch, không ước lượng"
+            noPadding
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr>
-                    <th>Metric</th>
-                    {rows.map((kol) => (
-                      <th key={kol.id}>
-                        <Link to={`/kols/${kol.id}`}>{kol.nickname}</Link>
+                  <tr className="border-b border-slate-200 bg-slate-50/70">
+                    <th className="py-3 pl-5 pr-3 text-xs font-medium text-slate-500 w-52">Chỉ số</th>
+                    {compared.map((c) => (
+                      <th key={c.id} className="py-3 px-4 text-left">
+                        <button
+                          type="button"
+                          onClick={() => onSelectCreator(c.id)}
+                          className="flex items-center gap-2.5 group text-left"
+                        >
+                          <CreatorAvatar src={c.avatarUrl} name={c.displayName} size="sm" />
+                          <div>
+                            <div className="text-xs font-semibold text-slate-900 group-hover:text-blue-600">
+                              {c.displayName}
+                            </div>
+                            <div className="text-[11px] font-normal text-slate-500">@{c.username}</div>
+                          </div>
+                        </button>
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Followers</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id} className="num">{formatNumber(kol.metrics?.followers ?? null)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>Growth 7d</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id} className="num">{formatPercent(kol.metrics?.growth7d ?? null)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>Growth 30d</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id} className="num">{formatPercent(kol.metrics?.growth30d ?? null)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>Median views 30</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id} className="num">{formatNumber(kol.metrics?.medianViews30 ?? null)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>ER 30d</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id} className="num">{formatPercent(kol.metrics?.erMedian30 ?? null)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>Consistency</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id} className="num">{formatPercent(kol.metrics?.consistency30 ?? null)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>Score</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id} className="num">
-                        {kol.metrics?.score === null || kol.metrics?.score === undefined
-                          ? '—'
-                          : kol.metrics.score.toFixed(1)}
-                      </td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>Giá ước tính</td>
-                    {prices.map((price, index) => (
-                      <td key={rows[index].id} className="num">{formatMoney(price)}</td>
-                    ))}
-                  </tr>
-                  <tr>
-                    <td>Niche</td>
-                    {rows.map((kol) => (
-                      <td key={kol.id}>
-                        {kol.niche ? <Badge tone="brand">{kol.niche}</Badge> : '—'}
-                      </td>
-                    ))}
-                  </tr>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {metricRows.map((row) => (
+                    <tr key={row.label} className="hover:bg-slate-50/70">
+                      <td className="py-3 pl-5 pr-3 font-medium text-slate-600">{row.label}</td>
+                      {compared.map((c) => (
+                        <td key={c.id} className="py-3 px-4 text-slate-900">
+                          {row.render(c)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-          </>
-        )
-      ) : null}
+          </SectionCard>
+        </>
+      )}
     </div>
   );
 }

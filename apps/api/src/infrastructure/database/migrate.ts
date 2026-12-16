@@ -5,11 +5,13 @@ import { env } from '../../config/env';
 import { up as initUp } from './migrations/001-init';
 import { up as bookingUp } from './migrations/002-booking';
 import { up as shortlistUp } from './migrations/003-shortlist';
+import { up as creatorpulseUp } from './migrations/004-creatorpulse';
 
 const migrations: Record<string, Migration> = {
   '001-init': { up: initUp },
   '002-booking': { up: bookingUp },
   '003-shortlist': { up: shortlistUp },
+  '004-creatorpulse': { up: creatorpulseUp },
 };
 
 const provider: MigrationProvider = {

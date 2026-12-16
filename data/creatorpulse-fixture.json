@@ -1,0 +1,5232 @@
+{
+  "seedVersion": 2,
+  "creators": [
+    {
+      "id": "cr-17",
+      "tiktokCreatorId": "7310948271601",
+      "username": "hamy.beautylab",
+      "displayName": "Hà My Beauty Official",
+      "avatarUrl": "/src/assets/images/creator_beauty_portrait_1797409453820.jpg",
+      "bio": "Chuyên gia Mega LIVE mỹ phẩm chính hãng & review dưỡng da khoa học. Đối tác chiến lược các thương hiệu FMCG tại TP.HCM.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Beauty & Skincare",
+      "secondaryCategories": [
+        "Lifestyle",
+        "Wellness"
+      ],
+      "followers": 1850000,
+      "following": 192,
+      "totalLikes": 64200000,
+      "videoCount": 618,
+      "profileUrl": "https://www.tiktok.com/@hamy.beautylab",
+      "mcnAgency": "Metub Creator Network VN",
+      "contactEmail": "booking@hamybeautylab.vn",
+      "hashtags": [
+        "skincare",
+        "megalive",
+        "myphamchinhhang",
+        "kemchongnang",
+        "serum"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 468000,
+        "itemsSold30d": 18420,
+        "overallGpmUsd": 46.2,
+        "videoGpmUsd": 38.4,
+        "liveGpmUsd": 54.8,
+        "primaryRevenueSource": "live",
+        "salesChannelSplit": {
+          "videoPct": 28,
+          "livePct": 66,
+          "showcasePct": 6
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Serums & Treatments",
+            "gmvUsd": 243360,
+            "sharePct": 52
+          },
+          {
+            "category": "Sunscreens",
+            "gmvUsd": 149760,
+            "sharePct": 32
+          },
+          {
+            "category": "Cleansers",
+            "gmvUsd": 74880,
+            "sharePct": 16
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 5800,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T18:00:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 38
+          },
+          {
+            "bracket": "25–34",
+            "pct": 43
+          },
+          {
+            "bracket": "35–44",
+            "pct": 14
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 86
+          },
+          {
+            "label": "Male",
+            "pct": 12
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 96
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 4
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7310948271601",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T18:30:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-01",
+      "tiktokCreatorId": "7192041182034",
+      "username": "linh.skincare",
+      "displayName": "Linh Trần Skincare",
+      "avatarUrl": "/src/assets/images/creator_beauty_portrait_1797409453820.jpg",
+      "bio": "Phân tích bảng thành phần mỹ phẩm, quy trình phục hồi da dầu mụn & test kem chống nắng thực tế. TP.HCM.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Beauty & Skincare",
+      "secondaryCategories": [
+        "Lifestyle",
+        "Wellness"
+      ],
+      "followers": 842000,
+      "following": 314,
+      "totalLikes": 28400000,
+      "videoCount": 412,
+      "profileUrl": "https://www.tiktok.com/@linh.skincare",
+      "mcnAgency": "Verve Talent Việt Nam",
+      "contactEmail": "booking@linhskincare.vn",
+      "hashtags": [
+        "skincare",
+        "chamsocda",
+        "vitaminc",
+        "kemchongnang",
+        "reviewmypham"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 248600,
+        "itemsSold30d": 9840,
+        "overallGpmUsd": 38.4,
+        "videoGpmUsd": 42.1,
+        "liveGpmUsd": 29.8,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 68,
+          "livePct": 24,
+          "showcasePct": 8
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Serums & Treatments",
+            "gmvUsd": 149160,
+            "sharePct": 60
+          },
+          {
+            "category": "Sunscreens",
+            "gmvUsd": 62150,
+            "sharePct": 25
+          },
+          {
+            "category": "Cleansers",
+            "gmvUsd": 37290,
+            "sharePct": 15
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 3400,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T18:00:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 38
+          },
+          {
+            "bracket": "25–34",
+            "pct": 43
+          },
+          {
+            "bracket": "35–44",
+            "pct": 14
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 86
+          },
+          {
+            "label": "Male",
+            "pct": 12
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 96
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 4
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7192041182034",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T18:10:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-11",
+      "tiktokCreatorId": "7209412894511",
+      "username": "annhien.glowlab",
+      "displayName": "An Nhiên GlowLab",
+      "avatarUrl": "/src/assets/images/creator_beauty_portrait_1797409453820.jpg",
+      "bio": "Chia sẻ kiến thức chăm sóc da chuẩn y khoa, review mỹ phẩm trung lập không nhận seeding đại trà. Hà Nội.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Beauty & Skincare",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 695000,
+      "following": 215,
+      "totalLikes": 24100000,
+      "videoCount": 318,
+      "profileUrl": "https://www.tiktok.com/@annhien.glowlab",
+      "mcnAgency": null,
+      "contactEmail": "contact@annhienglowlab.vn",
+      "hashtags": [
+        "skincare",
+        "kemchongnang",
+        "routine",
+        "reviewcongnghe"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7209412894511",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T09:45:00.000Z",
+        "freshness": "fresh",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "cr-06",
+      "tiktokCreatorId": "7241928371002",
+      "username": "minhthu.dermnotes",
+      "displayName": "Minh Thư DermNotes",
+      "avatarUrl": "/src/assets/images/creator_beauty_portrait_1797409453820.jpg",
+      "bio": "Dược sĩ review bảng thành phần mỹ phẩm, livestream tư vấn da nhạy cảm & chọn sản phẩm theo tình trạng da.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Beauty & Skincare",
+      "secondaryCategories": [
+        "Wellness"
+      ],
+      "followers": 428000,
+      "following": 188,
+      "totalLikes": 14700000,
+      "videoCount": 215,
+      "profileUrl": "https://www.tiktok.com/@minhthu.dermnotes",
+      "mcnAgency": "Verve Talent Việt Nam",
+      "contactEmail": "minhthu@dermnotes.vn",
+      "hashtags": [
+        "skincare",
+        "duocsireview",
+        "phuchoida",
+        "serum"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 164200,
+        "itemsSold30d": 6120,
+        "overallGpmUsd": 36.8,
+        "videoGpmUsd": 39.2,
+        "liveGpmUsd": 33.5,
+        "primaryRevenueSource": "mixed",
+        "salesChannelSplit": {
+          "videoPct": 48,
+          "livePct": 44,
+          "showcasePct": 8
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Serums & Treatments",
+            "gmvUsd": 98520,
+            "sharePct": 60
+          },
+          {
+            "category": "Sunscreens",
+            "gmvUsd": 41050,
+            "sharePct": 25
+          },
+          {
+            "category": "Cleansers",
+            "gmvUsd": 24630,
+            "sharePct": 15
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 1600,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T18:00:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 38
+          },
+          {
+            "bracket": "25–34",
+            "pct": 43
+          },
+          {
+            "bracket": "35–44",
+            "pct": 14
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 86
+          },
+          {
+            "label": "Male",
+            "pct": 12
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 96
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 4
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7241928371002",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T15:10:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-19",
+      "tiktokCreatorId": "7310948271603",
+      "username": "ngocanh.reviewda",
+      "displayName": "Ngọc Ánh Review Da",
+      "avatarUrl": "/src/assets/images/creator_beauty_portrait_1797409453820.jpg",
+      "bio": "KOC da dầu mụn review chân thực các dòng sữa rửa mặt, tẩy trang & serum bình dân học sinh sinh viên.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Beauty & Skincare",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 128000,
+      "following": 265,
+      "totalLikes": 4850000,
+      "videoCount": 164,
+      "profileUrl": "https://www.tiktok.com/@ngocanh.reviewda",
+      "mcnAgency": "KOC Hub Việt Nam",
+      "contactEmail": "ngocanh@kochub.vn",
+      "hashtags": [
+        "skincare",
+        "reviewmypham",
+        "kocvietnam",
+        "dadaumun"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 42800,
+        "itemsSold30d": 2680,
+        "overallGpmUsd": 34.5,
+        "videoGpmUsd": 37.2,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 82,
+          "livePct": 6,
+          "showcasePct": 12
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Cleansers",
+            "gmvUsd": 21400,
+            "sharePct": 50
+          },
+          {
+            "category": "Sunscreens",
+            "gmvUsd": 12840,
+            "sharePct": 30
+          },
+          {
+            "category": "Serums & Treatments",
+            "gmvUsd": 8560,
+            "sharePct": 20
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 420,
+          "source": "Báo giá KOC Hub VN",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T18:00:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 38
+          },
+          {
+            "bracket": "25–34",
+            "pct": 43
+          },
+          {
+            "bracket": "35–44",
+            "pct": 14
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 86
+          },
+          {
+            "label": "Male",
+            "pct": 12
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 96
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 4
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7310948271603",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T16:40:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-21",
+      "tiktokCreatorId": "7310948271605",
+      "username": "quynhnhu.skin",
+      "displayName": "Quỳnh Như Skincare",
+      "avatarUrl": "/src/assets/images/creator_beauty_portrait_1797409453820.jpg",
+      "bio": "Nano KOC trải nghiệm mỹ phẩm thuần chay & review trước-sau 14 ngày. Nhận seeding sản phẩm mới.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Beauty & Skincare",
+      "secondaryCategories": [],
+      "followers": 38500,
+      "following": 412,
+      "totalLikes": 1420000,
+      "videoCount": 98,
+      "profileUrl": "https://www.tiktok.com/@quynhnhu.skin",
+      "mcnAgency": "KOC Hub Việt Nam",
+      "contactEmail": "quynhnhu.skin@gmail.com",
+      "hashtags": [
+        "skincare",
+        "nanokoc",
+        "myphamthuanchay",
+        "reviewthat"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 12400,
+        "itemsSold30d": 890,
+        "overallGpmUsd": 28.4,
+        "videoGpmUsd": 30.1,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 86,
+          "livePct": 0,
+          "showcasePct": 14
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Cleansers",
+            "gmvUsd": 7440,
+            "sharePct": 60
+          },
+          {
+            "category": "Sunscreens",
+            "gmvUsd": 4960,
+            "sharePct": 40
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 110,
+          "source": "Báo giá gói Seeding KOC Hub",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7310948271605",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T14:15:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-23",
+      "tiktokCreatorId": "7310948271607",
+      "username": "phuongthao.daily",
+      "displayName": "Phương Thảo Daily",
+      "avatarUrl": "/src/assets/images/creator_beauty_portrait_1797409453820.jpg",
+      "bio": "Góc skincare tối giản của cô gái văn phòng Sài Gòn. Chuyên vlog trải nghiệm thực tế & seeding tự nhiên.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Beauty & Skincare",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 26800,
+      "following": 340,
+      "totalLikes": 980000,
+      "videoCount": 74,
+      "profileUrl": "https://www.tiktok.com/@phuongthao.daily",
+      "mcnAgency": null,
+      "contactEmail": "phuongthao.daily@gmail.com",
+      "hashtags": [
+        "skincare",
+        "dailyvlog",
+        "nanokoc",
+        "grwm"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7310948271607",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-13T18:00:00.000Z",
+        "freshness": "fresh",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "cr-18",
+      "tiktokCreatorId": "7310948271602",
+      "username": "bepquanganh.vn",
+      "displayName": "Bếp Trưởng Quang Anh",
+      "avatarUrl": "/src/assets/images/creator_culinary_portrait_1797409455001.jpg",
+      "bio": "Đầu bếp chia sẻ công thức món Việt chuẩn vị nhà hàng & Mega LIVE đặc sản, gia vị, thực phẩm đóng gói.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Food & Kitchen",
+      "secondaryCategories": [
+        "Home & Living"
+      ],
+      "followers": 1420000,
+      "following": 164,
+      "totalLikes": 49800000,
+      "videoCount": 512,
+      "profileUrl": "https://www.tiktok.com/@bepquanganh.vn",
+      "mcnAgency": "FoodieMedia Việt Nam",
+      "contactEmail": "booking@bepquanganh.vn",
+      "hashtags": [
+        "amthucviet",
+        "nauanngon",
+        "megalive",
+        "giaviviet",
+        "dacsan"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 386000,
+        "itemsSold30d": 26400,
+        "overallGpmUsd": 41.8,
+        "videoGpmUsd": 34.5,
+        "liveGpmUsd": 49.6,
+        "primaryRevenueSource": "live",
+        "salesChannelSplit": {
+          "videoPct": 32,
+          "livePct": 62,
+          "showcasePct": 6
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Pantry & Oils",
+            "gmvUsd": 212300,
+            "sharePct": 55
+          },
+          {
+            "category": "Snacks & Beverages",
+            "gmvUsd": 115800,
+            "sharePct": 30
+          },
+          {
+            "category": "Cookware",
+            "gmvUsd": 57900,
+            "sharePct": 15
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 4800,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T16:30:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 26
+          },
+          {
+            "bracket": "25–34",
+            "pct": 46
+          },
+          {
+            "bracket": "35–44",
+            "pct": 20
+          },
+          {
+            "bracket": "45+",
+            "pct": 8
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 68
+          },
+          {
+            "label": "Male",
+            "pct": 30
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 97
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 3
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7310948271602",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T18:20:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-04",
+      "tiktokCreatorId": "7110928341566",
+      "username": "bepnha.huonggiang",
+      "displayName": "Bếp Nhà Hương Giang",
+      "avatarUrl": "/src/assets/images/creator_culinary_portrait_1797409455001.jpg",
+      "bio": "Phiên LIVE ẩm thực mỗi tối 20h: combo gia vị, đồ ăn vặt sạch & đồ gia dụng bếp thông minh cho mẹ bỉm.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Food & Kitchen",
+      "secondaryCategories": [
+        "Home & Living",
+        "Lifestyle"
+      ],
+      "followers": 965000,
+      "following": 198,
+      "totalLikes": 35600000,
+      "videoCount": 476,
+      "profileUrl": "https://www.tiktok.com/@bepnha.huonggiang",
+      "mcnAgency": "FoodieMedia Việt Nam",
+      "contactEmail": "huonggiang@foodiemedia.vn",
+      "hashtags": [
+        "bepnha",
+        "livebanhang",
+        "comnha",
+        "giavi",
+        "doanvat"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 294500,
+        "itemsSold30d": 19840,
+        "overallGpmUsd": 35.4,
+        "videoGpmUsd": 28.6,
+        "liveGpmUsd": 44.2,
+        "primaryRevenueSource": "live",
+        "salesChannelSplit": {
+          "videoPct": 26,
+          "livePct": 68,
+          "showcasePct": 6
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Snacks & Beverages",
+            "gmvUsd": 147250,
+            "sharePct": 50
+          },
+          {
+            "category": "Pantry & Oils",
+            "gmvUsd": 103075,
+            "sharePct": 35
+          },
+          {
+            "category": "Cookware",
+            "gmvUsd": 44175,
+            "sharePct": 15
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 3200,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T16:30:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 26
+          },
+          {
+            "bracket": "25–34",
+            "pct": 46
+          },
+          {
+            "bracket": "35–44",
+            "pct": 20
+          },
+          {
+            "bracket": "45+",
+            "pct": 8
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 68
+          },
+          {
+            "label": "Male",
+            "pct": 30
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 97
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 3
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7110928341566",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T17:45:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-09",
+      "tiktokCreatorId": "7218940123341",
+      "username": "tuankiet.monngon",
+      "displayName": "Tuấn Kiệt Món Ngon",
+      "avatarUrl": "/src/assets/images/creator_culinary_portrait_1797409455001.jpg",
+      "bio": "Cơm nhà 15 phút & review sốt chấm, mì ăn liền, đồ hộp tiện lợi cho dân văn phòng bận rộn.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Food & Kitchen",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 274000,
+      "following": 240,
+      "totalLikes": 7850000,
+      "videoCount": 162,
+      "profileUrl": "https://www.tiktok.com/@tuankiet.monngon",
+      "mcnAgency": "FoodieMedia Việt Nam",
+      "contactEmail": "tuankiet@monngon.vn",
+      "hashtags": [
+        "monngonmoingay",
+        "comvanphong",
+        "sotcham",
+        "reviewdoan"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 88400,
+        "itemsSold30d": 6420,
+        "overallGpmUsd": 29.8,
+        "videoGpmUsd": 33.4,
+        "liveGpmUsd": 22.1,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 62,
+          "livePct": 26,
+          "showcasePct": 12
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Pantry & Oils",
+            "gmvUsd": 53040,
+            "sharePct": 60
+          },
+          {
+            "category": "Snacks & Beverages",
+            "gmvUsd": 35360,
+            "sharePct": 40
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 1100,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T16:30:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 26
+          },
+          {
+            "bracket": "25–34",
+            "pct": 46
+          },
+          {
+            "bracket": "35–44",
+            "pct": 20
+          },
+          {
+            "bracket": "45+",
+            "pct": 8
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 68
+          },
+          {
+            "label": "Male",
+            "pct": 30
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 97
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 3
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7218940123341",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-13T09:00:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-14",
+      "tiktokCreatorId": "7264512349811",
+      "username": "lananh.bepchay",
+      "displayName": "Lan Anh Bếp Chay",
+      "avatarUrl": "/src/assets/images/creator_culinary_portrait_1797409455001.jpg",
+      "bio": "Thực đơn chay lành mạnh, nấu ăn eat-clean từ nông sản Việt. Đà Lạt.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Food & Kitchen",
+      "secondaryCategories": [
+        "Fitness & Wellness"
+      ],
+      "followers": 184000,
+      "following": 270,
+      "totalLikes": 5400000,
+      "videoCount": 128,
+      "profileUrl": "https://www.tiktok.com/@lananh.bepchay",
+      "mcnAgency": null,
+      "contactEmail": "lananh.bepchay@gmail.com",
+      "hashtags": [
+        "anchay",
+        "eatclean",
+        "nauanngon",
+        "nongsanviet"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7264512349811",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-06T12:00:00.000Z",
+        "freshness": "stale",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "cr-20",
+      "tiktokCreatorId": "7310948271604",
+      "username": "haiyen.anvat",
+      "displayName": "Hải Yến Ăn Vặt",
+      "avatarUrl": "/src/assets/images/creator_culinary_portrait_1797409455001.jpg",
+      "bio": "Chuyên mukbang & livestream săn deal đồ ăn vặt, khô gà, bánh tráng, trà sữa đóng chai chính hãng.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Food & Kitchen",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 86000,
+      "following": 318,
+      "totalLikes": 3420000,
+      "videoCount": 142,
+      "profileUrl": "https://www.tiktok.com/@haiyen.anvat",
+      "mcnAgency": "KOC Hub Việt Nam",
+      "contactEmail": "haiyen@kochub.vn",
+      "hashtags": [
+        "doanvat",
+        "mukbangvn",
+        "livebanhang",
+        "kocfood"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 38400,
+        "itemsSold30d": 4820,
+        "overallGpmUsd": 32.6,
+        "videoGpmUsd": 26.8,
+        "liveGpmUsd": 38.9,
+        "primaryRevenueSource": "live",
+        "salesChannelSplit": {
+          "videoPct": 30,
+          "livePct": 64,
+          "showcasePct": 6
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Snacks & Beverages",
+            "gmvUsd": 32640,
+            "sharePct": 85
+          },
+          {
+            "category": "Pantry & Oils",
+            "gmvUsd": 5760,
+            "sharePct": 15
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 340,
+          "source": "Báo giá KOC Hub VN",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T15:00:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 52
+          },
+          {
+            "bracket": "25–34",
+            "pct": 34
+          },
+          {
+            "bracket": "35–44",
+            "pct": 10
+          },
+          {
+            "bracket": "45+",
+            "pct": 4
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 62
+          },
+          {
+            "label": "Male",
+            "pct": 36
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 98
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 2
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7310948271604",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T16:15:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-22",
+      "tiktokCreatorId": "7310948271606",
+      "username": "thanhdat.foodvn",
+      "displayName": "Thành Đạt Food Review",
+      "avatarUrl": "/src/assets/images/creator_culinary_portrait_1797409455001.jpg",
+      "bio": "Nano KOC review đồ ăn đóng gói, nước giải khát mới ra mắt & đặc sản vùng miền. Góc quay chân thực.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Food & Kitchen",
+      "secondaryCategories": [],
+      "followers": 44200,
+      "following": 295,
+      "totalLikes": 1680000,
+      "videoCount": 108,
+      "profileUrl": "https://www.tiktok.com/@thanhdat.foodvn",
+      "mcnAgency": "KOC Hub Việt Nam",
+      "contactEmail": "thanhdat.foodvn@gmail.com",
+      "hashtags": [
+        "reviewdoan",
+        "nanokoc",
+        "doanvat",
+        "nuocgiaikhat"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 14800,
+        "itemsSold30d": 1850,
+        "overallGpmUsd": 26.5,
+        "videoGpmUsd": 28.4,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 84,
+          "livePct": 0,
+          "showcasePct": 16
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Snacks & Beverages",
+            "gmvUsd": 10360,
+            "sharePct": 70
+          },
+          {
+            "category": "Pantry & Oils",
+            "gmvUsd": 4440,
+            "sharePct": 30
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 100,
+          "source": "Báo giá gói Seeding KOC Hub",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T15:00:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 52
+          },
+          {
+            "bracket": "25–34",
+            "pct": 34
+          },
+          {
+            "bracket": "35–44",
+            "pct": 10
+          },
+          {
+            "bracket": "45+",
+            "pct": 4
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 62
+          },
+          {
+            "label": "Male",
+            "pct": 36
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 98
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 2
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7310948271606",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T15:00:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-24",
+      "tiktokCreatorId": "7310948271608",
+      "username": "giahuy.gocbep",
+      "displayName": "Gia Huy Góc Bếp",
+      "avatarUrl": "/src/assets/images/creator_culinary_portrait_1797409455001.jpg",
+      "bio": "Sinh viên tự nấu ăn tiết kiệm tại ký túc xá, chuyên công thức mì trộn & đồ uống pha chế tại nhà.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Food & Kitchen",
+      "secondaryCategories": [],
+      "followers": 31500,
+      "following": 190,
+      "totalLikes": 840000,
+      "videoCount": 52,
+      "profileUrl": "https://www.tiktok.com/@giahuy.gocbep",
+      "mcnAgency": null,
+      "contactEmail": null,
+      "hashtags": [
+        "gocbep",
+        "nauansinhvien",
+        "nanokoc",
+        "doanngon"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7310948271608",
+        "collectedAt": "2026-12-14T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T11:30:00.000Z",
+        "freshness": "fresh",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "cr-02",
+      "tiktokCreatorId": "7029418821105",
+      "username": "minhkhoa.techlab",
+      "displayName": "Minh Khoa TechLab",
+      "avatarUrl": "/src/assets/images/creator_tech_portrait_1797409453606.jpg",
+      "bio": "Đánh giá bàn phím cơ, tai nghe studio, góc làm việc thông minh & phụ kiện công nghệ trong 60 giây.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Tech & Gadgets",
+      "secondaryCategories": [
+        "Home & Living",
+        "Audio"
+      ],
+      "followers": 1260000,
+      "following": 208,
+      "totalLikes": 41900000,
+      "videoCount": 538,
+      "profileUrl": "https://www.tiktok.com/@minhkhoa.techlab",
+      "mcnAgency": "Metub Creator Network VN",
+      "contactEmail": "booking@minhkhoatech.vn",
+      "hashtags": [
+        "goclamviec",
+        "reviewcongnghe",
+        "banphimco",
+        "tainghe"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 312400,
+        "itemsSold30d": 3490,
+        "overallGpmUsd": 31.2,
+        "videoGpmUsd": 35.6,
+        "liveGpmUsd": 18.4,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 79,
+          "livePct": 11,
+          "showcasePct": 10
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Keyboards & Input",
+            "gmvUsd": 171820,
+            "sharePct": 55
+          },
+          {
+            "category": "Headphones & DACs",
+            "gmvUsd": 103092,
+            "sharePct": 33
+          },
+          {
+            "category": "Desk Accessories",
+            "gmvUsd": 37488,
+            "sharePct": 12
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 4600,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T14:20:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 32
+          },
+          {
+            "bracket": "25–34",
+            "pct": 48
+          },
+          {
+            "bracket": "35–44",
+            "pct": 15
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 22
+          },
+          {
+            "label": "Male",
+            "pct": 76
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 95
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 5
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7029418821105",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T14:20:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-05",
+      "tiktokCreatorId": "7138820194821",
+      "username": "hoangnam.fitvn",
+      "displayName": "Hoàng Nam Fitness",
+      "avatarUrl": "/src/assets/images/creator_fitness_portrait_1797409457457.jpg",
+      "bio": "Huấn luyện viên thể hình chia sẻ giáo án tập tại nhà, whey protein & thực phẩm bổ sung cho người đi làm.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Fitness & Wellness",
+      "secondaryCategories": [
+        "Food & Kitchen"
+      ],
+      "followers": 612000,
+      "following": 234,
+      "totalLikes": 19800000,
+      "videoCount": 344,
+      "profileUrl": "https://www.tiktok.com/@hoangnam.fitvn",
+      "mcnAgency": "Verve Talent Việt Nam",
+      "contactEmail": "hoangnam@fitzone.vn",
+      "hashtags": [
+        "gymvietnam",
+        "dinhduong",
+        "tapluyen",
+        "eatclean"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 158400,
+        "itemsSold30d": 4210,
+        "overallGpmUsd": 33.2,
+        "videoGpmUsd": 34.8,
+        "liveGpmUsd": 29.4,
+        "primaryRevenueSource": "mixed",
+        "salesChannelSplit": {
+          "videoPct": 54,
+          "livePct": 36,
+          "showcasePct": 10
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Supplements",
+            "gmvUsd": 95040,
+            "sharePct": 60
+          },
+          {
+            "category": "Training Gear",
+            "gmvUsd": 63360,
+            "sharePct": 40
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 2200,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T14:20:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 32
+          },
+          {
+            "bracket": "25–34",
+            "pct": 48
+          },
+          {
+            "bracket": "35–44",
+            "pct": 15
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 22
+          },
+          {
+            "label": "Male",
+            "pct": 76
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 95
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 5
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7138820194821",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T11:30:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-03",
+      "tiktokCreatorId": "7098841120944",
+      "username": "thaovy.stylevn",
+      "displayName": "Thảo Vy Style",
+      "avatarUrl": "/src/assets/images/creator_fashion_portrait_1797409454127.jpg",
+      "bio": "Phối đồ công sở tối giản, review chất liệu vải local brand Việt & phiên LIVE săn deal thời trang cuối tuần.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Fashion & Style",
+      "secondaryCategories": [
+        "Beauty & Skincare"
+      ],
+      "followers": 518000,
+      "following": 290,
+      "totalLikes": 16200000,
+      "videoCount": 289,
+      "profileUrl": "https://www.tiktok.com/@thaovy.stylevn",
+      "mcnAgency": "Verve Talent Việt Nam",
+      "contactEmail": "booking@thaovystyle.vn",
+      "hashtags": [
+        "thoitrangcongso",
+        "localbrandvn",
+        "phoido",
+        "livebanhang"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 182400,
+        "itemsSold30d": 7120,
+        "overallGpmUsd": 34.1,
+        "videoGpmUsd": 31.2,
+        "liveGpmUsd": 38.6,
+        "primaryRevenueSource": "live",
+        "salesChannelSplit": {
+          "videoPct": 36,
+          "livePct": 56,
+          "showcasePct": 8
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Outerwear",
+            "gmvUsd": 109440,
+            "sharePct": 60
+          },
+          {
+            "category": "Basics & Knitwear",
+            "gmvUsd": 72960,
+            "sharePct": 40
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 2100,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T18:00:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 38
+          },
+          {
+            "bracket": "25–34",
+            "pct": 43
+          },
+          {
+            "bracket": "35–44",
+            "pct": 14
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 86
+          },
+          {
+            "label": "Male",
+            "pct": 12
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 96
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 4
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7098841120944",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T13:15:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-08",
+      "tiktokCreatorId": "7198812304198",
+      "username": "baongoc.nhadep",
+      "displayName": "Bảo Ngọc Nhà Đẹp",
+      "avatarUrl": "/src/assets/images/creator_fashion_portrait_1797409454127.jpg",
+      "bio": "Cải tạo căn hộ chung cư, ánh sáng ấm & review đồ gia dụng bếp gọn gàng tiện ích cho gia đình trẻ.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Home & Living",
+      "secondaryCategories": [
+        "Food & Kitchen"
+      ],
+      "followers": 486000,
+      "following": 214,
+      "totalLikes": 13400000,
+      "videoCount": 248,
+      "profileUrl": "https://www.tiktok.com/@baongoc.nhadep",
+      "mcnAgency": "Metub Creator Network VN",
+      "contactEmail": "baongoc@nhadepvn.com",
+      "hashtags": [
+        "nhadep",
+        "decornha",
+        "giadungthongminh",
+        "canho"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 134600,
+        "itemsSold30d": 4680,
+        "overallGpmUsd": 30.8,
+        "videoGpmUsd": 34.2,
+        "liveGpmUsd": 21.5,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 74,
+          "livePct": 16,
+          "showcasePct": 10
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Lighting & Decor",
+            "gmvUsd": 80760,
+            "sharePct": 60
+          },
+          {
+            "category": "Storage & Kitchen",
+            "gmvUsd": 53840,
+            "sharePct": 40
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 1800,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T16:30:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 26
+          },
+          {
+            "bracket": "25–34",
+            "pct": 46
+          },
+          {
+            "bracket": "35–44",
+            "pct": 20
+          },
+          {
+            "bracket": "45+",
+            "pct": 8
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 68
+          },
+          {
+            "label": "Male",
+            "pct": 30
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 97
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 3
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7198812304198",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-12T16:30:00.000Z",
+        "freshness": "recent",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-13",
+      "tiktokCreatorId": "7250912834401",
+      "username": "ducanh.chaybo",
+      "displayName": "Đức Anh Chạy Bộ",
+      "avatarUrl": "/src/assets/images/creator_fitness_portrait_1797409457457.jpg",
+      "bio": "Kinh nghiệm chạy marathon, đánh giá giày chạy & nước điện giải cho cộng đồng runner Việt Nam.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Fitness & Wellness",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 446000,
+      "following": 178,
+      "totalLikes": 15100000,
+      "videoCount": 274,
+      "profileUrl": "https://www.tiktok.com/@ducanh.chaybo",
+      "mcnAgency": null,
+      "contactEmail": "ducanh.runvn@gmail.com",
+      "hashtags": [
+        "chaybo",
+        "marathonvn",
+        "tapluyen",
+        "suckhoe"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T14:20:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 32
+          },
+          {
+            "bracket": "25–34",
+            "pct": 48
+          },
+          {
+            "bracket": "35–44",
+            "pct": 15
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 22
+          },
+          {
+            "label": "Male",
+            "pct": 76
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 95
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 5
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7250912834401",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-12T08:45:00.000Z",
+        "freshness": "recent",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "cr-10",
+      "tiktokCreatorId": "7224510928312",
+      "username": "quocbao.menswear",
+      "displayName": "Quốc Bảo Menswear",
+      "avatarUrl": "/src/assets/images/creator_fashion_portrait_1797409454127.jpg",
+      "bio": "Tư vấn thời trang nam tối giản, phối đồ đi làm & đi chơi từ các thương hiệu Việt Nam.",
+      "verified": true,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Fashion & Style",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 389000,
+      "following": 212,
+      "totalLikes": 11200000,
+      "videoCount": 204,
+      "profileUrl": "https://www.tiktok.com/@quocbao.menswear",
+      "mcnAgency": "Verve Talent Việt Nam",
+      "contactEmail": "quocbao@menswear.vn",
+      "hashtags": [
+        "thoitrangnam",
+        "localbrandvn",
+        "phoido",
+        "menswear"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 112800,
+        "itemsSold30d": 4520,
+        "overallGpmUsd": 31.4,
+        "videoGpmUsd": 34,
+        "liveGpmUsd": 24.8,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 68,
+          "livePct": 22,
+          "showcasePct": 10
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Outerwear",
+            "gmvUsd": 67680,
+            "sharePct": 60
+          },
+          {
+            "category": "Basics & Knitwear",
+            "gmvUsd": 45120,
+            "sharePct": 40
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 1400,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T14:20:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 32
+          },
+          {
+            "bracket": "25–34",
+            "pct": 48
+          },
+          {
+            "bracket": "35–44",
+            "pct": 15
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 22
+          },
+          {
+            "label": "Male",
+            "pct": 76
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 95
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 5
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7224510928312",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-12T10:15:00.000Z",
+        "freshness": "recent",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-07",
+      "tiktokCreatorId": "7166723091844",
+      "username": "tuananh.audio",
+      "displayName": "Tuấn Anh Audio",
+      "avatarUrl": "/src/assets/images/creator_tech_portrait_1797409453606.jpg",
+      "bio": "Test âm thanh tai nghe không dây, micro thu âm livestream & thiết bị làm nội dung cho nhà sáng tạo.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Tech & Gadgets",
+      "secondaryCategories": [
+        "Audio"
+      ],
+      "followers": 312000,
+      "following": 165,
+      "totalLikes": 8900000,
+      "videoCount": 194,
+      "profileUrl": "https://www.tiktok.com/@tuananh.audio",
+      "mcnAgency": "Metub Creator Network VN",
+      "contactEmail": "tuananh@audiovn.io",
+      "hashtags": [
+        "tainghe",
+        "microlivestream",
+        "reviewcongnghe",
+        "goclamviec"
+      ],
+      "commerce": {
+        "availability": "available",
+        "gmv30dUsd": 92400,
+        "itemsSold30d": 1840,
+        "overallGpmUsd": 29.4,
+        "videoGpmUsd": 32.1,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": "video",
+        "salesChannelSplit": {
+          "videoPct": 80,
+          "livePct": 8,
+          "showcasePct": 12
+        },
+        "categoryGmvBreakdown": [
+          {
+            "category": "Headphones & DACs",
+            "gmvUsd": 64680,
+            "sharePct": 70
+          },
+          {
+            "category": "Desk Accessories",
+            "gmvUsd": 27720,
+            "sharePct": 30
+          }
+        ],
+        "referenceBookingRateUsd": {
+          "amount": 1200,
+          "source": "Bảng giá MCN xác thực (Q4 2026)",
+          "verified": true
+        }
+      },
+      "audience": {
+        "availability": "available",
+        "collectedAt": "2026-12-14T14:20:00.000Z",
+        "ageDistribution": [
+          {
+            "bracket": "18–24",
+            "pct": 32
+          },
+          {
+            "bracket": "25–34",
+            "pct": 48
+          },
+          {
+            "bracket": "35–44",
+            "pct": 15
+          },
+          {
+            "bracket": "45+",
+            "pct": 5
+          }
+        ],
+        "genderDistribution": [
+          {
+            "label": "Female",
+            "pct": 22
+          },
+          {
+            "label": "Male",
+            "pct": 76
+          },
+          {
+            "label": "Unspecified",
+            "pct": 2
+          }
+        ],
+        "geoDistribution": [
+          {
+            "country": "Việt Nam",
+            "code": "VN",
+            "pct": 95
+          },
+          {
+            "country": "Khác",
+            "code": "INTL",
+            "pct": 5
+          }
+        ]
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok_shop_connector",
+        "sourceId": "7166723091844",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-13T11:45:00.000Z",
+        "freshness": "fresh",
+        "status": "available"
+      }
+    },
+    {
+      "id": "cr-12",
+      "tiktokCreatorId": "7239812304561",
+      "username": "khanhduy.smarthome",
+      "displayName": "Khánh Duy SmartHome",
+      "avatarUrl": "/src/assets/images/creator_tech_portrait_1797409453606.jpg",
+      "bio": "Tự động hóa nhà thông minh, đo công suất sạc nhanh & trải nghiệm đồ công nghệ gia đình.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Tech & Gadgets",
+      "secondaryCategories": [
+        "Home & Living"
+      ],
+      "followers": 215000,
+      "following": 152,
+      "totalLikes": 6150000,
+      "videoCount": 142,
+      "profileUrl": "https://www.tiktok.com/@khanhduy.smarthome",
+      "mcnAgency": null,
+      "contactEmail": "khanhduy@smarthomevn.io",
+      "hashtags": [
+        "nhathongminh",
+        "reviewcongnghe",
+        "goclamviec"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7239812304561",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-11T14:20:00.000Z",
+        "freshness": "recent",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "cr-15",
+      "tiktokCreatorId": "7280192837412",
+      "username": "trungkien.diy",
+      "displayName": "Trung Kiên DIY",
+      "avatarUrl": "/src/assets/images/creator_tech_portrait_1797409453606.jpg",
+      "bio": "Tự đóng kệ gỗ, sắp xếp phòng trọ nhỏ & review đồ nội thất tối giản giá sinh viên.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Home & Living",
+      "secondaryCategories": [],
+      "followers": 142000,
+      "following": 189,
+      "totalLikes": 3820000,
+      "videoCount": 96,
+      "profileUrl": "https://www.tiktok.com/@trungkien.diy",
+      "mcnAgency": null,
+      "contactEmail": null,
+      "hashtags": [
+        "decornha",
+        "diyvietnam",
+        "phongtro"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7280192837412",
+        "collectedAt": "2026-11-09T09:00:00.000Z",
+        "lastUpdatedAt": "2026-12-05T10:15:00.000Z",
+        "freshness": "stale",
+        "status": "partial"
+      }
+    },
+    {
+      "id": "cr-16",
+      "tiktokCreatorId": "7295102938471",
+      "username": "khanhvy.minimal",
+      "displayName": "Khánh Vy Minimal",
+      "avatarUrl": "/src/assets/images/creator_fashion_portrait_1797409454127.jpg",
+      "bio": "Tủ đồ tối giản 10 món cho nữ công sở & gợi ý phối phụ kiện thanh lịch. Hồ sơ mới thu thập 1 mốc dữ liệu.",
+      "verified": false,
+      "country": "VN",
+      "language": "vi",
+      "mainCategory": "Fashion & Style",
+      "secondaryCategories": [
+        "Lifestyle"
+      ],
+      "followers": 94500,
+      "following": 205,
+      "totalLikes": 2140000,
+      "videoCount": 64,
+      "profileUrl": "https://www.tiktok.com/@khanhvy.minimal",
+      "mcnAgency": null,
+      "contactEmail": null,
+      "hashtags": [
+        "thoitrangcongso",
+        "toigian",
+        "phoido"
+      ],
+      "commerce": {
+        "availability": "not_collected",
+        "gmv30dUsd": null,
+        "itemsSold30d": null,
+        "overallGpmUsd": null,
+        "videoGpmUsd": null,
+        "liveGpmUsd": null,
+        "primaryRevenueSource": null,
+        "salesChannelSplit": null,
+        "categoryGmvBreakdown": null,
+        "referenceBookingRateUsd": null
+      },
+      "audience": {
+        "availability": "not_collected",
+        "collectedAt": null,
+        "ageDistribution": null,
+        "genderDistribution": null,
+        "geoDistribution": null
+      },
+      "provenance": {
+        "sourcePlatform": "tiktok",
+        "sourceId": "7295102938471",
+        "collectedAt": "2026-12-14T10:00:00.000Z",
+        "lastUpdatedAt": "2026-12-14T10:00:00.000Z",
+        "freshness": "fresh",
+        "status": "partial"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid-17-1",
+      "creatorId": "cr-17",
+      "caption": "Hẹn 20h tối nay phiên Mega LIVE Cocoon chính hãng: mua 1 tinh chất bí đao tặng tẩy trang #megalive #skincare",
+      "publishedAt": "2026-12-14T08:00:00.000Z",
+      "durationSec": 46,
+      "views": 1620000,
+      "likes": 154000,
+      "comments": 4280,
+      "shares": 18400,
+      "hashtags": [
+        "megalive",
+        "skincare",
+        "myphamchinhhang"
+      ],
+      "musicTitle": "Nhạc gốc - Hà My Beauty Official",
+      "associatedProductIds": [
+        "pr-01"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 78500,
+      "collectedAt": "2026-12-14T18:30:00.000Z",
+      "thumbnailTone": "#1E3A5F"
+    },
+    {
+      "id": "vid-17-2",
+      "creatorId": "cr-17",
+      "caption": "Test camera UV 3 dòng kem chống nắng bán chạy nhất trên giỏ hàng tháng 12 #kemchongnang #skincare",
+      "publishedAt": "2026-12-10T11:00:00.000Z",
+      "durationSec": 58,
+      "views": 1180000,
+      "likes": 118000,
+      "comments": 3120,
+      "shares": 14200,
+      "hashtags": [
+        "kemchongnang",
+        "skincare",
+        "serum"
+      ],
+      "musicTitle": "Nhạc gốc - Hà My Beauty Official",
+      "associatedProductIds": [
+        "pr-02"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 62400,
+      "collectedAt": "2026-12-14T18:30:00.000Z",
+      "thumbnailTone": "#2B4C7E"
+    },
+    {
+      "id": "vid-17-3",
+      "creatorId": "cr-17",
+      "caption": "Tổng kết phiên Mega LIVE 12/12: 6.400 đơn Serum Vitamin C DermLab bay sạch trong 3 tiếng #megalive #serum",
+      "publishedAt": "2026-12-06T14:20:00.000Z",
+      "durationSec": 52,
+      "views": 940000,
+      "likes": 86400,
+      "comments": 2140,
+      "shares": 8920,
+      "hashtags": [
+        "megalive",
+        "serum",
+        "myphamchinhhang"
+      ],
+      "musicTitle": "Nhạc gốc - Hà My Beauty Official",
+      "associatedProductIds": [
+        "pr-03"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 54200,
+      "collectedAt": "2026-12-14T18:30:00.000Z",
+      "thumbnailTone": "#1B365D"
+    },
+    {
+      "id": "vid-01-1",
+      "creatorId": "cr-01",
+      "caption": "So sánh 2 tinh chất giảm mụn cho da dầu nhạy cảm sau 14 ngày dùng liên tục #skincare #chamsocda",
+      "publishedAt": "2026-12-13T10:30:00.000Z",
+      "durationSec": 54,
+      "views": 682000,
+      "likes": 71400,
+      "comments": 1940,
+      "shares": 6820,
+      "hashtags": [
+        "skincare",
+        "chamsocda",
+        "reviewmypham"
+      ],
+      "musicTitle": "Nhạc gốc - Linh Trần Skincare",
+      "associatedProductIds": [
+        "pr-01"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 46800,
+      "collectedAt": "2026-12-14T18:10:00.000Z",
+      "thumbnailTone": "#243B55"
+    },
+    {
+      "id": "vid-01-2",
+      "creatorId": "cr-01",
+      "caption": "Thoa đủ 2 đốt ngón tay kem chống nắng bí đao có bị vón khi trang điểm không? #kemchongnang #skincare",
+      "publishedAt": "2026-12-08T09:15:00.000Z",
+      "durationSec": 48,
+      "views": 524000,
+      "likes": 54200,
+      "comments": 1320,
+      "shares": 4980,
+      "hashtags": [
+        "kemchongnang",
+        "skincare"
+      ],
+      "musicTitle": "Nhạc gốc - Linh Trần Skincare",
+      "associatedProductIds": [
+        "pr-02"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 38200,
+      "collectedAt": "2026-12-14T18:10:00.000Z",
+      "thumbnailTone": "#334155"
+    },
+    {
+      "id": "vid-01-3",
+      "creatorId": "cr-01",
+      "caption": "Cách kết hợp Vitamin C 15% buổi sáng để da sáng đều màu không bị oxy hóa #vitaminc #skincare",
+      "publishedAt": "2026-12-02T12:00:00.000Z",
+      "durationSec": 61,
+      "views": 448000,
+      "likes": 43800,
+      "comments": 1120,
+      "shares": 4120,
+      "hashtags": [
+        "vitaminc",
+        "skincare"
+      ],
+      "musicTitle": "Nhạc gốc - Linh Trần Skincare",
+      "associatedProductIds": [
+        "pr-03"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 32400,
+      "collectedAt": "2026-12-14T18:10:00.000Z",
+      "thumbnailTone": "#1E293B"
+    },
+    {
+      "id": "vid-11-1",
+      "creatorId": "cr-11",
+      "caption": "Giải mã bảng thành phần 5 loại kem chống nắng phổ biến tại Việt Nam #kemchongnang #skincare",
+      "publishedAt": "2026-12-13T13:00:00.000Z",
+      "durationSec": 56,
+      "views": 592000,
+      "likes": 64100,
+      "comments": 1620,
+      "shares": 5410,
+      "hashtags": [
+        "kemchongnang",
+        "skincare"
+      ],
+      "musicTitle": "Nhạc gốc - An Nhiên GlowLab",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-14T09:45:00.000Z",
+      "thumbnailTone": "#2B4C7E"
+    },
+    {
+      "id": "vid-11-2",
+      "creatorId": "cr-11",
+      "caption": "Chu trình phục hồi hàng rào bảo vệ da 3 bước cho người mới bắt đầu treatment #routine #skincare",
+      "publishedAt": "2026-12-06T12:15:00.000Z",
+      "durationSec": 45,
+      "views": 418000,
+      "likes": 39200,
+      "comments": 890,
+      "shares": 2310,
+      "hashtags": [
+        "routine",
+        "skincare"
+      ],
+      "musicTitle": "Nhạc gốc - An Nhiên GlowLab",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-14T09:45:00.000Z",
+      "thumbnailTone": "#1E3A5F"
+    },
+    {
+      "id": "vid-06-1",
+      "creatorId": "cr-06",
+      "caption": "Dược sĩ phân tích nồng độ BHA và tinh chất bí đao cho da dễ kích ứng #duocsireview #skincare",
+      "publishedAt": "2026-12-13T15:00:00.000Z",
+      "durationSec": 58,
+      "views": 382000,
+      "likes": 41200,
+      "comments": 1180,
+      "shares": 4620,
+      "hashtags": [
+        "duocsireview",
+        "skincare",
+        "phuchoida"
+      ],
+      "musicTitle": "Nhạc gốc - Minh Thư DermNotes",
+      "associatedProductIds": [
+        "pr-01"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 26800,
+      "collectedAt": "2026-12-14T15:10:00.000Z",
+      "thumbnailTone": "#1E3A5F"
+    },
+    {
+      "id": "vid-06-2",
+      "creatorId": "cr-06",
+      "caption": "Livestream 20h30 tối nay soi da trực tiếp & tặng voucher Serum Vitamin C DermLab #serum #skincare",
+      "publishedAt": "2026-12-07T13:30:00.000Z",
+      "durationSec": 44,
+      "views": 314000,
+      "likes": 32400,
+      "comments": 820,
+      "shares": 2890,
+      "hashtags": [
+        "serum",
+        "skincare"
+      ],
+      "musicTitle": "Nhạc gốc - Minh Thư DermNotes",
+      "associatedProductIds": [
+        "pr-03"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 21400,
+      "collectedAt": "2026-12-14T15:10:00.000Z",
+      "thumbnailTone": "#334155"
+    },
+    {
+      "id": "vid-06-3",
+      "creatorId": "cr-06",
+      "caption": "Đo độ pH thực tế sữa rửa mặt DermLab dịu nhẹ cho da đang dùng retinol #duocsireview #phuchoida",
+      "publishedAt": "2026-11-30T16:00:00.000Z",
+      "durationSec": 51,
+      "views": 254000,
+      "likes": 24900,
+      "comments": 610,
+      "shares": 2120,
+      "hashtags": [
+        "duocsireview",
+        "phuchoida"
+      ],
+      "musicTitle": "Nhạc gốc - Minh Thư DermNotes",
+      "associatedProductIds": [
+        "pr-04"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 16200,
+      "collectedAt": "2026-12-14T15:10:00.000Z",
+      "thumbnailTone": "#1E293B"
+    },
+    {
+      "id": "vid-19-1",
+      "creatorId": "cr-19",
+      "caption": "Combo làm sạch & giảm mụn dưới 500k cho học sinh sinh viên test thực tế 2 tuần #kocvietnam #dadaumun",
+      "publishedAt": "2026-12-13T12:00:00.000Z",
+      "durationSec": 47,
+      "views": 196000,
+      "likes": 23400,
+      "comments": 760,
+      "shares": 2480,
+      "hashtags": [
+        "kocvietnam",
+        "dadaumun",
+        "reviewmypham"
+      ],
+      "musicTitle": "Nhạc gốc - Ngọc Ánh Review Da",
+      "associatedProductIds": [
+        "pr-01",
+        "pr-04"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 14200,
+      "collectedAt": "2026-12-14T16:40:00.000Z",
+      "thumbnailTone": "#2B4C7E"
+    },
+    {
+      "id": "vid-19-2",
+      "creatorId": "cr-19",
+      "caption": "Đi học cả ngày ngoài nắng test độ kiềm dầu kem chống nắng bí đao sau 6 tiếng #skincare #reviewmypham",
+      "publishedAt": "2026-12-06T11:30:00.000Z",
+      "durationSec": 42,
+      "views": 148000,
+      "likes": 17900,
+      "comments": 540,
+      "shares": 1890,
+      "hashtags": [
+        "skincare",
+        "reviewmypham"
+      ],
+      "musicTitle": "Nhạc gốc - Ngọc Ánh Review Da",
+      "associatedProductIds": [
+        "pr-02"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 9800,
+      "collectedAt": "2026-12-14T16:40:00.000Z",
+      "thumbnailTone": "#1E3A5F"
+    },
+    {
+      "id": "vid-21-1",
+      "creatorId": "cr-21",
+      "caption": "Nhật ký 14 ngày thử tinh chất bí đao thuần chay trên nền da hỗn hợp thiên dầu #nanokoc #myphamthuanchay",
+      "publishedAt": "2026-12-12T10:15:00.000Z",
+      "durationSec": 39,
+      "views": 68000,
+      "likes": 9200,
+      "comments": 340,
+      "shares": 980,
+      "hashtags": [
+        "nanokoc",
+        "myphamthuanchay",
+        "skincare"
+      ],
+      "musicTitle": "Nhạc gốc - Quỳnh Như Skincare",
+      "associatedProductIds": [
+        "pr-01",
+        "pr-04"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 4800,
+      "collectedAt": "2026-12-14T14:15:00.000Z",
+      "thumbnailTone": "#334155"
+    },
+    {
+      "id": "vid-21-2",
+      "creatorId": "cr-21",
+      "caption": "Unbox đơn hàng kem chống nắng thuần chay & test độ thấm trên da không nâng tông #nanokoc #reviewthat",
+      "publishedAt": "2026-12-05T14:00:00.000Z",
+      "durationSec": 36,
+      "views": 52000,
+      "likes": 7100,
+      "comments": 210,
+      "shares": 690,
+      "hashtags": [
+        "nanokoc",
+        "reviewthat"
+      ],
+      "musicTitle": "Nhạc gốc - Quỳnh Như Skincare",
+      "associatedProductIds": [
+        "pr-02"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 3400,
+      "collectedAt": "2026-12-14T14:15:00.000Z",
+      "thumbnailTone": "#1E293B"
+    },
+    {
+      "id": "vid-23-1",
+      "creatorId": "cr-23",
+      "caption": "Routine dưỡng da 5 phút trước khi đi làm cho hội chị em hay thức khuya #dailyvlog #skincare #nanokoc",
+      "publishedAt": "2026-12-12T07:30:00.000Z",
+      "durationSec": 35,
+      "views": 49500,
+      "likes": 7150,
+      "comments": 280,
+      "shares": 740,
+      "hashtags": [
+        "dailyvlog",
+        "skincare",
+        "nanokoc"
+      ],
+      "musicTitle": "Nhạc gốc - Phương Thảo Daily",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-13T18:00:00.000Z",
+      "thumbnailTone": "#475569"
+    },
+    {
+      "id": "vid-18-1",
+      "creatorId": "cr-18",
+      "caption": "Bí quyết ướp sườn nướng mềm mọng trong 10 phút với bộ sốt Vị Quê — hẹn 19h30 Mega LIVE tối nay #amthucviet #megalive",
+      "publishedAt": "2026-12-14T09:30:00.000Z",
+      "durationSec": 55,
+      "views": 1380000,
+      "likes": 129000,
+      "comments": 3640,
+      "shares": 19200,
+      "hashtags": [
+        "amthucviet",
+        "megalive",
+        "giaviviet"
+      ],
+      "musicTitle": "Nhạc gốc - Bếp Trưởng Quang Anh",
+      "associatedProductIds": [
+        "pr-05"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 64200,
+      "collectedAt": "2026-12-14T18:20:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-18-2",
+      "creatorId": "cr-18",
+      "caption": "Phân biệt nước mắm nhĩ truyền thống 40 độ đạm khi kho cá tộ chuẩn vị nhà hàng #nauanngon #dacsan",
+      "publishedAt": "2026-12-09T11:20:00.000Z",
+      "durationSec": 60,
+      "views": 980000,
+      "likes": 88500,
+      "comments": 2480,
+      "shares": 12600,
+      "hashtags": [
+        "nauanngon",
+        "dacsan",
+        "giaviviet"
+      ],
+      "musicTitle": "Nhạc gốc - Bếp Trưởng Quang Anh",
+      "associatedProductIds": [
+        "pr-06"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 48600,
+      "collectedAt": "2026-12-14T18:20:00.000Z",
+      "thumbnailTone": "#292524"
+    },
+    {
+      "id": "vid-18-3",
+      "creatorId": "cr-18",
+      "caption": "Thử nghiệm combo khô gà & cơm cháy chà bông Bếp Nhà Mây cùng ê-kíp trước phiên LIVE Tết #megalive #dacsan",
+      "publishedAt": "2026-12-04T15:10:00.000Z",
+      "durationSec": 47,
+      "views": 820000,
+      "likes": 71200,
+      "comments": 1840,
+      "shares": 7420,
+      "hashtags": [
+        "megalive",
+        "dacsan"
+      ],
+      "musicTitle": "Nhạc gốc - Bếp Trưởng Quang Anh",
+      "associatedProductIds": [
+        "pr-07"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 41200,
+      "collectedAt": "2026-12-14T18:20:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-04-1",
+      "creatorId": "cr-04",
+      "caption": "Mâm cơm gia đình 3 món xong trong 20 phút với combo sốt ướp Vị Quê — săn deal trong LIVE 20h #bepnha #livebanhang",
+      "publishedAt": "2026-12-13T11:00:00.000Z",
+      "durationSec": 52,
+      "views": 742000,
+      "likes": 69400,
+      "comments": 1980,
+      "shares": 9640,
+      "hashtags": [
+        "bepnha",
+        "livebanhang",
+        "comnha"
+      ],
+      "musicTitle": "Nhạc gốc - Bếp Nhà Hương Giang",
+      "associatedProductIds": [
+        "pr-05"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 42800,
+      "collectedAt": "2026-12-14T17:45:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-04-2",
+      "creatorId": "cr-04",
+      "caption": "Làm thịt kho trứng nước dừa thơm lừng đón cuối tuần bằng nước mắm nhĩ Phú Quốc #comnha #giavi",
+      "publishedAt": "2026-12-07T16:30:00.000Z",
+      "durationSec": 56,
+      "views": 586000,
+      "likes": 53200,
+      "comments": 1420,
+      "shares": 6820,
+      "hashtags": [
+        "comnha",
+        "giavi"
+      ],
+      "musicTitle": "Nhạc gốc - Bếp Nhà Hương Giang",
+      "associatedProductIds": [
+        "pr-06"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 34200,
+      "collectedAt": "2026-12-14T17:45:00.000Z",
+      "thumbnailTone": "#292524"
+    },
+    {
+      "id": "vid-04-3",
+      "creatorId": "cr-04",
+      "caption": "Phiên LIVE 12/12 nổ hơn 4.200 combo ăn vặt Bếp Nhà Mây — hẹn cả nhà tối nay mở thêm 500 suất #livebanhang #doanvat",
+      "publishedAt": "2026-12-02T13:10:00.000Z",
+      "durationSec": 43,
+      "views": 565000,
+      "likes": 51800,
+      "comments": 1520,
+      "shares": 5940,
+      "hashtags": [
+        "livebanhang",
+        "doanvat"
+      ],
+      "musicTitle": "Nhạc gốc - Bếp Nhà Hương Giang",
+      "associatedProductIds": [
+        "pr-07"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 38900,
+      "collectedAt": "2026-12-14T17:45:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-09-1",
+      "creatorId": "cr-09",
+      "caption": "Cơm hộp văn phòng 4 ngày không ngán với 3 loại sốt Vị Quê sẵn trong tủ bếp #comvanphong #sotcham",
+      "publishedAt": "2026-12-12T18:00:00.000Z",
+      "durationSec": 44,
+      "views": 218000,
+      "likes": 20400,
+      "comments": 490,
+      "shares": 2810,
+      "hashtags": [
+        "comvanphong",
+        "sotcham",
+        "monngonmoingay"
+      ],
+      "musicTitle": "Nhạc gốc - Tuấn Kiệt Món Ngon",
+      "associatedProductIds": [
+        "pr-05"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 14600,
+      "collectedAt": "2026-12-13T09:00:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-09-2",
+      "creatorId": "cr-09",
+      "caption": "Test vị trà đào cam sả đóng chai ít đường Bếp Nhà Mây — pha thêm đá giải nhiệt cực đã #reviewdoan",
+      "publishedAt": "2026-12-03T17:30:00.000Z",
+      "durationSec": 49,
+      "views": 174000,
+      "likes": 15800,
+      "comments": 360,
+      "shares": 1940,
+      "hashtags": [
+        "reviewdoan",
+        "monngonmoingay"
+      ],
+      "musicTitle": "Nhạc gốc - Tuấn Kiệt Món Ngon",
+      "associatedProductIds": [
+        "pr-08"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 10200,
+      "collectedAt": "2026-12-13T09:00:00.000Z",
+      "thumbnailTone": "#292524"
+    },
+    {
+      "id": "vid-14-1",
+      "creatorId": "cr-14",
+      "caption": "Bát cơm gạo lứt đậu hũ sốt nấm nướng làm trong 20 phút cho buổi trưa thanh đạm #anchay #eatclean",
+      "publishedAt": "2026-12-05T17:00:00.000Z",
+      "durationSec": 46,
+      "views": 132000,
+      "likes": 12900,
+      "comments": 340,
+      "shares": 1480,
+      "hashtags": [
+        "anchay",
+        "eatclean",
+        "nauanngon"
+      ],
+      "musicTitle": "Nhạc gốc - Lan Anh Bếp Chay",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-06T12:00:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-20-1",
+      "creatorId": "cr-20",
+      "caption": "Khui thùng combo khô gà lá chanh & cơm cháy giòn rụm — tối nay 21h LIVE freeship đơn từ 99k #doanvat #livebanhang",
+      "publishedAt": "2026-12-13T14:20:00.000Z",
+      "durationSec": 41,
+      "views": 164000,
+      "likes": 18900,
+      "comments": 620,
+      "shares": 2140,
+      "hashtags": [
+        "doanvat",
+        "livebanhang",
+        "kocfood"
+      ],
+      "musicTitle": "Nhạc gốc - Hải Yến Ăn Vặt",
+      "associatedProductIds": [
+        "pr-07"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 11800,
+      "collectedAt": "2026-12-14T16:15:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-20-2",
+      "creatorId": "cr-20",
+      "caption": "Mukbang đêm khuya với trà đào cam sả Bếp Nhà Mây ít ngọt không gắt cổ #mukbangvn #doanvat",
+      "publishedAt": "2026-12-07T16:00:00.000Z",
+      "durationSec": 38,
+      "views": 128000,
+      "likes": 14200,
+      "comments": 410,
+      "shares": 1490,
+      "hashtags": [
+        "mukbangvn",
+        "doanvat"
+      ],
+      "musicTitle": "Nhạc gốc - Hải Yến Ăn Vặt",
+      "associatedProductIds": [
+        "pr-08"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 8600,
+      "collectedAt": "2026-12-14T16:15:00.000Z",
+      "thumbnailTone": "#292524"
+    },
+    {
+      "id": "vid-22-1",
+      "creatorId": "cr-22",
+      "caption": "Review chân thực combo ăn vặt 160k có đáng tiền cho hội cày deadline văn phòng? #reviewdoan #nanokoc",
+      "publishedAt": "2026-12-13T11:10:00.000Z",
+      "durationSec": 37,
+      "views": 74000,
+      "likes": 9400,
+      "comments": 310,
+      "shares": 960,
+      "hashtags": [
+        "reviewdoan",
+        "nanokoc",
+        "doanvat"
+      ],
+      "musicTitle": "Nhạc gốc - Thành Đạt Food Review",
+      "associatedProductIds": [
+        "pr-07"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 5200,
+      "collectedAt": "2026-12-14T15:00:00.000Z",
+      "thumbnailTone": "#44403C"
+    },
+    {
+      "id": "vid-22-2",
+      "creatorId": "cr-22",
+      "caption": "Chấm điểm 3 loại trà trái cây đóng chai bán chạy nhất TikTok Shop tuần này #nuocgiaikhat #nanokoc",
+      "publishedAt": "2026-12-06T10:30:00.000Z",
+      "durationSec": 40,
+      "views": 58000,
+      "likes": 7200,
+      "comments": 240,
+      "shares": 720,
+      "hashtags": [
+        "nuocgiaikhat",
+        "nanokoc"
+      ],
+      "musicTitle": "Nhạc gốc - Thành Đạt Food Review",
+      "associatedProductIds": [
+        "pr-08"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 3900,
+      "collectedAt": "2026-12-14T15:00:00.000Z",
+      "thumbnailTone": "#292524"
+    },
+    {
+      "id": "vid-24-1",
+      "creatorId": "cr-24",
+      "caption": "Tự làm mì trộn sốt cay trứng lòng đào 15k trong phòng trọ sinh viên #gocbep #nauansinhvien #nanokoc",
+      "publishedAt": "2026-12-13T16:45:00.000Z",
+      "durationSec": 34,
+      "views": 54000,
+      "likes": 7600,
+      "comments": 290,
+      "shares": 840,
+      "hashtags": [
+        "gocbep",
+        "nauansinhvien",
+        "nanokoc"
+      ],
+      "musicTitle": "Nhạc gốc - Gia Huy Góc Bếp",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-14T11:30:00.000Z",
+      "thumbnailTone": "#292524"
+    },
+    {
+      "id": "vid-02-1",
+      "creatorId": "cr-02",
+      "caption": "Đập hộp & test âm gõ thực tế bàn phím cơ nhôm CNC KeyVN Pro 75% dưới 2 triệu #banphimco #reviewcongnghe",
+      "publishedAt": "2026-12-13T14:00:00.000Z",
+      "durationSec": 59,
+      "views": 890000,
+      "likes": 74200,
+      "comments": 2150,
+      "shares": 6420,
+      "hashtags": [
+        "banphimco",
+        "reviewcongnghe",
+        "goclamviec"
+      ],
+      "musicTitle": "Nhạc gốc - Minh Khoa TechLab",
+      "associatedProductIds": [
+        "pr-09"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 54200,
+      "collectedAt": "2026-12-14T14:20:00.000Z",
+      "thumbnailTone": "#0F172A"
+    },
+    {
+      "id": "vid-02-2",
+      "creatorId": "cr-02",
+      "caption": "So sánh chống ồn chủ động tai nghe Sóng Nhạc S1 trong quán cà phê giờ cao điểm #tainghe #reviewcongnghe",
+      "publishedAt": "2026-12-06T15:30:00.000Z",
+      "durationSec": 53,
+      "views": 642000,
+      "likes": 51800,
+      "comments": 1420,
+      "shares": 4380,
+      "hashtags": [
+        "tainghe",
+        "reviewcongnghe"
+      ],
+      "musicTitle": "Nhạc gốc - Minh Khoa TechLab",
+      "associatedProductIds": [
+        "pr-10"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 38600,
+      "collectedAt": "2026-12-14T14:20:00.000Z",
+      "thumbnailTone": "#1E293B"
+    },
+    {
+      "id": "vid-03-1",
+      "creatorId": "cr-03",
+      "caption": "3 cách phối áo blazer tuyết mưa CoolWear đi làm cả tuần không nhàm chán — tối nay 20h LIVE trợ giá #thoitrangcongso #livebanhang",
+      "publishedAt": "2026-12-13T10:00:00.000Z",
+      "durationSec": 46,
+      "views": 364000,
+      "likes": 34200,
+      "comments": 920,
+      "shares": 3180,
+      "hashtags": [
+        "thoitrangcongso",
+        "livebanhang",
+        "localbrandvn"
+      ],
+      "musicTitle": "Nhạc gốc - Thảo Vy Style",
+      "associatedProductIds": [
+        "pr-11"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 29400,
+      "collectedAt": "2026-12-14T13:15:00.000Z",
+      "thumbnailTone": "#334155"
+    },
+    {
+      "id": "vid-05-1",
+      "creatorId": "cr-05",
+      "caption": "Đọc bảng dinh dưỡng Whey Protein Isolate FitZone: hàm lượng đạm thực tế cho người tập bận rộn #gymvietnam #dinhduong",
+      "publishedAt": "2026-12-12T17:00:00.000Z",
+      "durationSec": 54,
+      "views": 368000,
+      "likes": 31200,
+      "comments": 840,
+      "shares": 2940,
+      "hashtags": [
+        "gymvietnam",
+        "dinhduong",
+        "tapluyen"
+      ],
+      "musicTitle": "Nhạc gốc - Hoàng Nam Fitness",
+      "associatedProductIds": [
+        "pr-12"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 26400,
+      "collectedAt": "2026-12-14T11:30:00.000Z",
+      "thumbnailTone": "#172554"
+    },
+    {
+      "id": "vid-05-2",
+      "creatorId": "cr-05",
+      "caption": "Thực đơn tăng cơ giảm mỡ 1.800 kcal chuẩn vị Việt dễ chuẩn bị tại nhà #eatclean #dinhduong",
+      "publishedAt": "2026-12-04T18:10:00.000Z",
+      "durationSec": 51,
+      "views": 292000,
+      "likes": 25400,
+      "comments": 620,
+      "shares": 2480,
+      "hashtags": [
+        "eatclean",
+        "dinhduong"
+      ],
+      "musicTitle": "Nhạc gốc - Hoàng Nam Fitness",
+      "associatedProductIds": [
+        "pr-12"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 18200,
+      "collectedAt": "2026-12-14T11:30:00.000Z",
+      "thumbnailTone": "#1E3A5F"
+    },
+    {
+      "id": "vid-07-1",
+      "creatorId": "cr-07",
+      "caption": "So sánh độ trễ không dây bàn phím cơ KeyVN Pro khi làm việc & dựng video #reviewcongnghe #goclamviec",
+      "publishedAt": "2026-12-12T10:30:00.000Z",
+      "durationSec": 59,
+      "views": 238000,
+      "likes": 18200,
+      "comments": 590,
+      "shares": 1240,
+      "hashtags": [
+        "reviewcongnghe",
+        "goclamviec"
+      ],
+      "musicTitle": "Nhạc gốc - Tuấn Anh Audio",
+      "associatedProductIds": [
+        "pr-09"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 18600,
+      "collectedAt": "2026-12-13T11:45:00.000Z",
+      "thumbnailTone": "#0F172A"
+    },
+    {
+      "id": "vid-07-2",
+      "creatorId": "cr-07",
+      "caption": "Test micro & chất âm tai nghe Sóng Nhạc S1 trong phòng livestream thực tế #tainghe #microlivestream",
+      "publishedAt": "2026-12-05T11:00:00.000Z",
+      "durationSec": 54,
+      "views": 194000,
+      "likes": 15900,
+      "comments": 410,
+      "shares": 1680,
+      "hashtags": [
+        "tainghe",
+        "microlivestream"
+      ],
+      "musicTitle": "Nhạc gốc - Tuấn Anh Audio",
+      "associatedProductIds": [
+        "pr-10"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 11800,
+      "collectedAt": "2026-12-13T11:45:00.000Z",
+      "thumbnailTone": "#1E293B"
+    },
+    {
+      "id": "vid-08-1",
+      "creatorId": "cr-08",
+      "caption": "Mẹo bố trí 3 điểm đèn ánh sáng ấm 2700K biến phòng khách chung cư thành góc nghỉ dưỡng #nhadep #decornha",
+      "publishedAt": "2026-12-11T15:00:00.000Z",
+      "durationSec": 47,
+      "views": 412000,
+      "likes": 38400,
+      "comments": 820,
+      "shares": 4120,
+      "hashtags": [
+        "nhadep",
+        "decornha",
+        "canho"
+      ],
+      "musicTitle": "Nhạc gốc - Bảo Ngọc Nhà Đẹp",
+      "associatedProductIds": [
+        "pr-13"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 29400,
+      "collectedAt": "2026-12-12T16:30:00.000Z",
+      "thumbnailTone": "#334155"
+    },
+    {
+      "id": "vid-08-2",
+      "creatorId": "cr-08",
+      "caption": "Vì sao đèn bàn chụp thủy tinh An Gia dễ chịu mắt hơn đèn tuýp trần #decornha #giadungthongminh",
+      "publishedAt": "2026-12-04T14:20:00.000Z",
+      "durationSec": 41,
+      "views": 289000,
+      "likes": 24200,
+      "comments": 530,
+      "shares": 2190,
+      "hashtags": [
+        "decornha",
+        "giadungthongminh"
+      ],
+      "musicTitle": "Nhạc gốc - Bảo Ngọc Nhà Đẹp",
+      "associatedProductIds": [
+        "pr-13"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 18400,
+      "collectedAt": "2026-12-12T16:30:00.000Z",
+      "thumbnailTone": "#475569"
+    },
+    {
+      "id": "vid-10-1",
+      "creatorId": "cr-10",
+      "caption": "3 kiểu phối áo blazer nam tối giản mặc được cả đi họp lẫn đi cà phê cuối tuần #thoitrangnam #localbrandvn",
+      "publishedAt": "2026-12-11T16:30:00.000Z",
+      "durationSec": 43,
+      "views": 274000,
+      "likes": 21400,
+      "comments": 480,
+      "shares": 1520,
+      "hashtags": [
+        "thoitrangnam",
+        "localbrandvn",
+        "phoido"
+      ],
+      "musicTitle": "Nhạc gốc - Quốc Bảo Menswear",
+      "associatedProductIds": [
+        "pr-11"
+      ],
+      "isShopVideo": true,
+      "estimatedVideoGmvUsd": 21800,
+      "collectedAt": "2026-12-12T10:15:00.000Z",
+      "thumbnailTone": "#1E293B"
+    },
+    {
+      "id": "vid-12-1",
+      "creatorId": "cr-12",
+      "caption": "Lắp cảm biến hiện diện tự bật đèn góc làm việc không cần kết nối đám mây #nhathongminh #reviewcongnghe",
+      "publishedAt": "2026-12-10T18:00:00.000Z",
+      "durationSec": 60,
+      "views": 178000,
+      "likes": 13800,
+      "comments": 420,
+      "shares": 1490,
+      "hashtags": [
+        "nhathongminh",
+        "reviewcongnghe"
+      ],
+      "musicTitle": "Nhạc gốc - Khánh Duy SmartHome",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-11T14:20:00.000Z",
+      "thumbnailTone": "#0F172A"
+    },
+    {
+      "id": "vid-12-2",
+      "creatorId": "cr-12",
+      "caption": "Đo công suất tiêu thụ chờ của 6 củ sạc nhanh phổ biến trên bàn làm việc #reviewcongnghe #goclamviec",
+      "publishedAt": "2026-12-01T19:00:00.000Z",
+      "durationSec": 52,
+      "views": 142000,
+      "likes": 9800,
+      "comments": 290,
+      "shares": null,
+      "hashtags": [
+        "reviewcongnghe",
+        "goclamviec"
+      ],
+      "musicTitle": "Nhạc gốc - Khánh Duy SmartHome",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-11T14:20:00.000Z",
+      "thumbnailTone": "#1E293B"
+    },
+    {
+      "id": "vid-13-1",
+      "creatorId": "cr-13",
+      "caption": "Kiểm tra độ mòn đế giày chạy bộ sau 600km chuẩn bị cho giải marathon cuối năm #chaybo #marathonvn",
+      "publishedAt": "2026-12-11T08:30:00.000Z",
+      "durationSec": 51,
+      "views": 312000,
+      "likes": 24800,
+      "comments": 710,
+      "shares": 1920,
+      "hashtags": [
+        "chaybo",
+        "marathonvn",
+        "suckhoe"
+      ],
+      "musicTitle": "Nhạc gốc - Đức Anh Chạy Bộ",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-12T08:45:00.000Z",
+      "thumbnailTone": "#172554"
+    },
+    {
+      "id": "vid-15-1",
+      "creatorId": "cr-15",
+      "caption": "Tự đóng kệ gỗ sồi giấu chân sắt tối ưu góc làm việc cho phòng trọ 18m2 #diyvietnam #decornha",
+      "publishedAt": "2026-12-03T14:00:00.000Z",
+      "durationSec": 57,
+      "views": 118000,
+      "likes": 9400,
+      "comments": 260,
+      "shares": 1120,
+      "hashtags": [
+        "diyvietnam",
+        "decornha",
+        "phongtro"
+      ],
+      "musicTitle": "Nhạc gốc - Trung Kiên DIY",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-05T10:15:00.000Z",
+      "thumbnailTone": "#334155"
+    },
+    {
+      "id": "vid-16-1",
+      "creatorId": "cr-16",
+      "caption": "5 set đồ công sở trung tính phối từ 8 món cơ bản trong tủ đồ tối giản #thoitrangcongso #toigian",
+      "publishedAt": "2026-12-13T10:00:00.000Z",
+      "durationSec": 38,
+      "views": 84000,
+      "likes": 7600,
+      "comments": 195,
+      "shares": 680,
+      "hashtags": [
+        "thoitrangcongso",
+        "toigian",
+        "phoido"
+      ],
+      "musicTitle": "Nhạc gốc - Khánh Vy Minimal",
+      "associatedProductIds": [],
+      "isShopVideo": false,
+      "estimatedVideoGmvUsd": null,
+      "collectedAt": "2026-12-14T10:00:00.000Z",
+      "thumbnailTone": "#475569"
+    }
+  ],
+  "products": [
+    {
+      "id": "pr-01",
+      "storeId": "st-01",
+      "name": "Tinh Chất Bí Đao Giảm Mụn Cocoon 70ml",
+      "brandName": "Cocoon Original",
+      "category": "Beauty & Skincare",
+      "priceUsd": 11.8,
+      "salesVolume30d": 14200,
+      "commissionRatePct": 18,
+      "imageUrl": "/src/assets/images/product_skincare_serum_1797409456989.jpg",
+      "associatedCreatorIds": [
+        "cr-17",
+        "cr-01",
+        "cr-06",
+        "cr-19",
+        "cr-21"
+      ],
+      "associatedVideoIds": [
+        "vid-17-1",
+        "vid-01-1",
+        "vid-06-1",
+        "vid-19-1",
+        "vid-21-1"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T18:00:00.000Z"
+    },
+    {
+      "id": "pr-02",
+      "storeId": "st-01",
+      "name": "Kem Chống Nắng Bí Đao Quang Phổ Rộng SPF50+ 50ml",
+      "brandName": "Cocoon Original",
+      "category": "Beauty & Skincare",
+      "priceUsd": 15.8,
+      "salesVolume30d": 11850,
+      "commissionRatePct": 20,
+      "imageUrl": "/src/assets/images/product_skincare_serum_1797409456989.jpg",
+      "associatedCreatorIds": [
+        "cr-17",
+        "cr-01",
+        "cr-19",
+        "cr-21"
+      ],
+      "associatedVideoIds": [
+        "vid-17-2",
+        "vid-01-2",
+        "vid-19-2",
+        "vid-21-2"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T18:00:00.000Z"
+    },
+    {
+      "id": "pr-03",
+      "storeId": "st-02",
+      "name": "Serum Vitamin C 15% + Ferulic Phục Hồi Sáng Da DermLab",
+      "brandName": "DermLab VN",
+      "category": "Beauty & Skincare",
+      "priceUsd": 21.6,
+      "salesVolume30d": 7940,
+      "commissionRatePct": 22,
+      "imageUrl": "/src/assets/images/product_skincare_serum_1797409456989.jpg",
+      "associatedCreatorIds": [
+        "cr-17",
+        "cr-01",
+        "cr-06"
+      ],
+      "associatedVideoIds": [
+        "vid-17-3",
+        "vid-01-3",
+        "vid-06-2"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T17:30:00.000Z"
+    },
+    {
+      "id": "pr-04",
+      "storeId": "st-02",
+      "name": "Sữa Rửa Mặt Dịu Nhẹ pH 5.5 Cho Da Nhạy Cảm 150ml",
+      "brandName": "DermLab VN",
+      "category": "Beauty & Skincare",
+      "priceUsd": 9.8,
+      "salesVolume30d": 9320,
+      "commissionRatePct": 16,
+      "imageUrl": "/src/assets/images/product_skincare_serum_1797409456989.jpg",
+      "associatedCreatorIds": [
+        "cr-06",
+        "cr-19",
+        "cr-21"
+      ],
+      "associatedVideoIds": [
+        "vid-06-3",
+        "vid-19-1",
+        "vid-21-1"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T17:30:00.000Z"
+    },
+    {
+      "id": "pr-05",
+      "storeId": "st-03",
+      "name": "Combo 3 Chai Nước Sốt Ướp Thịt Nướng & Kho Tiêu Vị Quê",
+      "brandName": "Vị Quê FMCG",
+      "category": "Food & Kitchen",
+      "priceUsd": 7.6,
+      "salesVolume30d": 18600,
+      "commissionRatePct": 15,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-18",
+        "cr-04",
+        "cr-09"
+      ],
+      "associatedVideoIds": [
+        "vid-18-1",
+        "vid-04-1",
+        "vid-09-1"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T16:30:00.000Z"
+    },
+    {
+      "id": "pr-06",
+      "storeId": "st-03",
+      "name": "Nước Mắm Nhĩ Cá Cơm Phú Quốc 40 Độ Đạm (Hộp Quà 2 Chai)",
+      "brandName": "Vị Quê FMCG",
+      "category": "Food & Kitchen",
+      "priceUsd": 11.2,
+      "salesVolume30d": 12450,
+      "commissionRatePct": 14,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-18",
+        "cr-04"
+      ],
+      "associatedVideoIds": [
+        "vid-18-2",
+        "vid-04-2"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T16:30:00.000Z"
+    },
+    {
+      "id": "pr-07",
+      "storeId": "st-04",
+      "name": "Combo Ăn Vặt Bếp Nhà Mây: Khô Gà Lá Chanh + Cơm Cháy Chà Bông",
+      "brandName": "Bếp Nhà Mây",
+      "category": "Food & Kitchen",
+      "priceUsd": 6.4,
+      "salesVolume30d": 24100,
+      "commissionRatePct": 18,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-18",
+        "cr-04",
+        "cr-20",
+        "cr-22"
+      ],
+      "associatedVideoIds": [
+        "vid-18-3",
+        "vid-04-3",
+        "vid-20-1",
+        "vid-22-1"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T15:00:00.000Z"
+    },
+    {
+      "id": "pr-08",
+      "storeId": "st-04",
+      "name": "Thùng 12 Chai Trà Đào Cam Sả Ít Đường Bếp Nhà Mây",
+      "brandName": "Bếp Nhà Mây",
+      "category": "Food & Kitchen",
+      "priceUsd": 8.4,
+      "salesVolume30d": 15200,
+      "commissionRatePct": 16,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-09",
+        "cr-20",
+        "cr-22"
+      ],
+      "associatedVideoIds": [
+        "vid-09-2",
+        "vid-20-2",
+        "vid-22-2"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T15:00:00.000Z"
+    },
+    {
+      "id": "pr-09",
+      "storeId": "st-05",
+      "name": "Bàn Phím Cơ Không Dây Nhôm CNC KeyVN Pro 75%",
+      "brandName": "Sóng Nhạc Tech",
+      "category": "Tech & Gadgets",
+      "priceUsd": 78,
+      "salesVolume30d": 2640,
+      "commissionRatePct": 12,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-02",
+        "cr-07"
+      ],
+      "associatedVideoIds": [
+        "vid-02-1",
+        "vid-07-1"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-13T15:30:00.000Z"
+    },
+    {
+      "id": "pr-10",
+      "storeId": "st-05",
+      "name": "Tai Nghe Studio Không Dây Chống Ồn Chủ Động Sóng Nhạc S1",
+      "brandName": "Sóng Nhạc Tech",
+      "category": "Tech & Gadgets",
+      "priceUsd": 59.6,
+      "salesVolume30d": 3180,
+      "commissionRatePct": 14,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-02",
+        "cr-07"
+      ],
+      "associatedVideoIds": [
+        "vid-02-2",
+        "vid-07-2"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-13T15:30:00.000Z"
+    },
+    {
+      "id": "pr-11",
+      "storeId": "st-06",
+      "name": "Áo Blazer Phom Rộng Vải Tuyết Mưa Công Sở CoolWear",
+      "brandName": "CoolWear VN",
+      "category": "Fashion & Style",
+      "priceUsd": 27.6,
+      "salesVolume30d": 6840,
+      "commissionRatePct": 16,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-03",
+        "cr-10"
+      ],
+      "associatedVideoIds": [
+        "vid-03-1",
+        "vid-10-1"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-14T10:20:00.000Z"
+    },
+    {
+      "id": "pr-12",
+      "storeId": "st-07",
+      "name": "Whey Protein Isolate Vị Sô-cô-la FitZone 2.2kg",
+      "brandName": "FitZone VN",
+      "category": "Fitness & Wellness",
+      "priceUsd": 58,
+      "salesVolume30d": 3920,
+      "commissionRatePct": 15,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-05"
+      ],
+      "associatedVideoIds": [
+        "vid-05-1",
+        "vid-05-2"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-12T20:00:00.000Z"
+    },
+    {
+      "id": "pr-13",
+      "storeId": "st-08",
+      "name": "Đèn Bàn Ánh Sáng Ấm 2700K Chụp Thủy Tinh An Gia",
+      "brandName": "An Gia Living",
+      "category": "Home & Living",
+      "priceUsd": 23.6,
+      "salesVolume30d": 4520,
+      "commissionRatePct": 16,
+      "imageUrl": null,
+      "associatedCreatorIds": [
+        "cr-08"
+      ],
+      "associatedVideoIds": [
+        "vid-08-1",
+        "vid-08-2"
+      ],
+      "availability": "available",
+      "collectedAt": "2026-12-13T11:20:00.000Z"
+    }
+  ],
+  "stores": [
+    {
+      "id": "st-01",
+      "storeName": "Cocoon Việt Nam Official Mall",
+      "brandName": "Cocoon Original",
+      "category": "Beauty & Skincare",
+      "rating": 4.9,
+      "country": "VN",
+      "logoInitials": "CC",
+      "collectedAt": "2026-12-14T18:00:00.000Z"
+    },
+    {
+      "id": "st-02",
+      "storeName": "DermLab Sài Gòn Official",
+      "brandName": "DermLab VN",
+      "category": "Beauty & Skincare",
+      "rating": 4.8,
+      "country": "VN",
+      "logoInitials": "DL",
+      "collectedAt": "2026-12-14T18:00:00.000Z"
+    },
+    {
+      "id": "st-03",
+      "storeName": "Gia Vị Việt & Đặc Sản Mall",
+      "brandName": "Vị Quê FMCG",
+      "category": "Food & Kitchen",
+      "rating": 4.9,
+      "country": "VN",
+      "logoInitials": "VQ",
+      "collectedAt": "2026-12-14T16:30:00.000Z"
+    },
+    {
+      "id": "st-04",
+      "storeName": "Bếp Nhà Mây Foods Official",
+      "brandName": "Bếp Nhà Mây",
+      "category": "Food & Kitchen",
+      "rating": 4.8,
+      "country": "VN",
+      "logoInitials": "BM",
+      "collectedAt": "2026-12-14T12:15:00.000Z"
+    },
+    {
+      "id": "st-05",
+      "storeName": "Sóng Nhạc Tech & Desk VN",
+      "brandName": "Sóng Nhạc Tech",
+      "category": "Tech & Gadgets",
+      "rating": 4.8,
+      "country": "VN",
+      "logoInitials": "SN",
+      "collectedAt": "2026-12-13T15:30:00.000Z"
+    },
+    {
+      "id": "st-06",
+      "storeName": "CoolWear Việt Nam Mall",
+      "brandName": "CoolWear VN",
+      "category": "Fashion & Style",
+      "rating": 4.7,
+      "country": "VN",
+      "logoInitials": "CW",
+      "collectedAt": "2026-12-14T10:20:00.000Z"
+    },
+    {
+      "id": "st-07",
+      "storeName": "FitZone Dinh Dưỡng Official",
+      "brandName": "FitZone VN",
+      "category": "Fitness & Wellness",
+      "rating": 4.7,
+      "country": "VN",
+      "logoInitials": "FZ",
+      "collectedAt": "2026-12-12T20:00:00.000Z"
+    },
+    {
+      "id": "st-08",
+      "storeName": "An Gia Home & Decor Mall",
+      "brandName": "An Gia Living",
+      "category": "Home & Living",
+      "rating": 4.6,
+      "country": "VN",
+      "logoInitials": "AG",
+      "collectedAt": "2026-12-13T11:20:00.000Z"
+    }
+  ],
+  "snapshots": [
+    {
+      "id": "snap-cr-17-1",
+      "creatorId": "cr-17",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 1588102,
+      "following": 110,
+      "totalLikes": 53885260,
+      "videoCount": 603,
+      "avgViews30d": 1096480
+    },
+    {
+      "id": "snap-cr-17-2",
+      "creatorId": "cr-17",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 1637333,
+      "following": 111,
+      "totalLikes": 55806269,
+      "videoCount": 606,
+      "avgViews30d": 1127630
+    },
+    {
+      "id": "snap-cr-17-3",
+      "creatorId": "cr-17",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 1688091,
+      "following": 112,
+      "totalLikes": 57795763,
+      "videoCount": 609,
+      "avgViews30d": 1158780
+    },
+    {
+      "id": "snap-cr-17-4",
+      "creatorId": "cr-17",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 1740421,
+      "following": 113,
+      "totalLikes": 59856182,
+      "videoCount": 612,
+      "avgViews30d": 1189930
+    },
+    {
+      "id": "snap-cr-17-5",
+      "creatorId": "cr-17",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 1794374,
+      "following": 114,
+      "totalLikes": 61990055,
+      "videoCount": 615,
+      "avgViews30d": 1221080
+    },
+    {
+      "id": "snap-cr-17-6",
+      "creatorId": "cr-17",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 1850000,
+      "following": 110,
+      "totalLikes": 64200000,
+      "videoCount": 618,
+      "avgViews30d": 1252230
+    },
+    {
+      "id": "snap-cr-18-1",
+      "creatorId": "cr-18",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 1242900,
+      "following": 110,
+      "totalLikes": 42739625,
+      "videoCount": 497,
+      "avgViews30d": 932800
+    },
+    {
+      "id": "snap-cr-18-2",
+      "creatorId": "cr-18",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 1276458,
+      "following": 111,
+      "totalLikes": 44066691,
+      "videoCount": 500,
+      "avgViews30d": 959300
+    },
+    {
+      "id": "snap-cr-18-3",
+      "creatorId": "cr-18",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 1310922,
+      "following": 112,
+      "totalLikes": 45434961,
+      "videoCount": 503,
+      "avgViews30d": 985800
+    },
+    {
+      "id": "snap-cr-18-4",
+      "creatorId": "cr-18",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 1346317,
+      "following": 113,
+      "totalLikes": 46845717,
+      "videoCount": 506,
+      "avgViews30d": 1012300
+    },
+    {
+      "id": "snap-cr-18-5",
+      "creatorId": "cr-18",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 1382668,
+      "following": 114,
+      "totalLikes": 48300276,
+      "videoCount": 509,
+      "avgViews30d": 1038800
+    },
+    {
+      "id": "snap-cr-18-6",
+      "creatorId": "cr-18",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 1420000,
+      "following": 110,
+      "totalLikes": 49800000,
+      "videoCount": 512,
+      "avgViews30d": 1065300
+    },
+    {
+      "id": "snap-cr-01-1",
+      "creatorId": "cr-01",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 733409,
+      "following": 110,
+      "totalLikes": 24238128,
+      "videoCount": 397,
+      "avgViews30d": 484880
+    },
+    {
+      "id": "snap-cr-01-2",
+      "creatorId": "cr-01",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 753945,
+      "following": 111,
+      "totalLikes": 25018595,
+      "videoCount": 400,
+      "avgViews30d": 498655
+    },
+    {
+      "id": "snap-cr-01-3",
+      "creatorId": "cr-01",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 775055,
+      "following": 112,
+      "totalLikes": 25824194,
+      "videoCount": 403,
+      "avgViews30d": 512430
+    },
+    {
+      "id": "snap-cr-01-4",
+      "creatorId": "cr-01",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 796757,
+      "following": 113,
+      "totalLikes": 26655733,
+      "videoCount": 406,
+      "avgViews30d": 526205
+    },
+    {
+      "id": "snap-cr-01-5",
+      "creatorId": "cr-01",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 819066,
+      "following": 114,
+      "totalLikes": 27514048,
+      "videoCount": 409,
+      "avgViews30d": 539980
+    },
+    {
+      "id": "snap-cr-01-6",
+      "creatorId": "cr-01",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 842000,
+      "following": 110,
+      "totalLikes": 28400000,
+      "videoCount": 412,
+      "avgViews30d": 553755
+    },
+    {
+      "id": "snap-cr-02-1",
+      "creatorId": "cr-02",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 1146832,
+      "following": 110,
+      "totalLikes": 37607830,
+      "videoCount": 523,
+      "avgViews30d": 674080
+    },
+    {
+      "id": "snap-cr-02-2",
+      "creatorId": "cr-02",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 1168621,
+      "following": 111,
+      "totalLikes": 38429561,
+      "videoCount": 526,
+      "avgViews30d": 693230
+    },
+    {
+      "id": "snap-cr-02-3",
+      "creatorId": "cr-02",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 1190825,
+      "following": 112,
+      "totalLikes": 39269247,
+      "videoCount": 529,
+      "avgViews30d": 712380
+    },
+    {
+      "id": "snap-cr-02-4",
+      "creatorId": "cr-02",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 1213451,
+      "following": 113,
+      "totalLikes": 40127280,
+      "videoCount": 532,
+      "avgViews30d": 731530
+    },
+    {
+      "id": "snap-cr-02-5",
+      "creatorId": "cr-02",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 1236506,
+      "following": 114,
+      "totalLikes": 41004061,
+      "videoCount": 535,
+      "avgViews30d": 750680
+    },
+    {
+      "id": "snap-cr-02-6",
+      "creatorId": "cr-02",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 1260000,
+      "following": 110,
+      "totalLikes": 41900000,
+      "videoCount": 538,
+      "avgViews30d": 769830
+    },
+    {
+      "id": "snap-cr-03-1",
+      "creatorId": "cr-03",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 460076,
+      "following": 110,
+      "totalLikes": 14138214,
+      "videoCount": 274,
+      "avgViews30d": 320320
+    },
+    {
+      "id": "snap-cr-03-2",
+      "creatorId": "cr-03",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 471118,
+      "following": 111,
+      "totalLikes": 14528428,
+      "videoCount": 277,
+      "avgViews30d": 329420
+    },
+    {
+      "id": "snap-cr-03-3",
+      "creatorId": "cr-03",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 482425,
+      "following": 112,
+      "totalLikes": 14929413,
+      "videoCount": 280,
+      "avgViews30d": 338520
+    },
+    {
+      "id": "snap-cr-03-4",
+      "creatorId": "cr-03",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 494003,
+      "following": 113,
+      "totalLikes": 15341465,
+      "videoCount": 283,
+      "avgViews30d": 347620
+    },
+    {
+      "id": "snap-cr-03-5",
+      "creatorId": "cr-03",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 505859,
+      "following": 114,
+      "totalLikes": 15764889,
+      "videoCount": 286,
+      "avgViews30d": 356720
+    },
+    {
+      "id": "snap-cr-03-6",
+      "creatorId": "cr-03",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 518000,
+      "following": 110,
+      "totalLikes": 16200000,
+      "videoCount": 289,
+      "avgViews30d": 365820
+    },
+    {
+      "id": "snap-cr-04-1",
+      "creatorId": "cr-04",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 852919,
+      "following": 110,
+      "totalLikes": 30895893,
+      "videoCount": 461,
+      "avgViews30d": 555280
+    },
+    {
+      "id": "snap-cr-04-2",
+      "creatorId": "cr-04",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 874242,
+      "following": 111,
+      "totalLikes": 31784150,
+      "videoCount": 464,
+      "avgViews30d": 571055
+    },
+    {
+      "id": "snap-cr-04-3",
+      "creatorId": "cr-04",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 896098,
+      "following": 112,
+      "totalLikes": 32697945,
+      "videoCount": 467,
+      "avgViews30d": 586830
+    },
+    {
+      "id": "snap-cr-04-4",
+      "creatorId": "cr-04",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 918501,
+      "following": 113,
+      "totalLikes": 33638010,
+      "videoCount": 470,
+      "avgViews30d": 602605
+    },
+    {
+      "id": "snap-cr-04-5",
+      "creatorId": "cr-04",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 941463,
+      "following": 114,
+      "totalLikes": 34605103,
+      "videoCount": 473,
+      "avgViews30d": 618380
+    },
+    {
+      "id": "snap-cr-04-6",
+      "creatorId": "cr-04",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 965000,
+      "following": 110,
+      "totalLikes": 35600000,
+      "videoCount": 476,
+      "avgViews30d": 634155
+    },
+    {
+      "id": "snap-cr-05-1",
+      "creatorId": "cr-05",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 562531,
+      "following": 110,
+      "totalLikes": 17973082,
+      "videoCount": 329,
+      "avgViews30d": 290400
+    },
+    {
+      "id": "snap-cr-05-2",
+      "creatorId": "cr-05",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 572094,
+      "following": 111,
+      "totalLikes": 18324455,
+      "videoCount": 332,
+      "avgViews30d": 298650
+    },
+    {
+      "id": "snap-cr-05-3",
+      "creatorId": "cr-05",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 581820,
+      "following": 112,
+      "totalLikes": 18682698,
+      "videoCount": 335,
+      "avgViews30d": 306900
+    },
+    {
+      "id": "snap-cr-05-4",
+      "creatorId": "cr-05",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 591711,
+      "following": 113,
+      "totalLikes": 19047945,
+      "videoCount": 338,
+      "avgViews30d": 315150
+    },
+    {
+      "id": "snap-cr-05-5",
+      "creatorId": "cr-05",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 601770,
+      "following": 114,
+      "totalLikes": 19420332,
+      "videoCount": 341,
+      "avgViews30d": 323400
+    },
+    {
+      "id": "snap-cr-05-6",
+      "creatorId": "cr-05",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 612000,
+      "following": 110,
+      "totalLikes": 19800000,
+      "videoCount": 344,
+      "avgViews30d": 331650
+    },
+    {
+      "id": "snap-cr-06-1",
+      "creatorId": "cr-06",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 358629,
+      "following": 110,
+      "totalLikes": 12001332,
+      "videoCount": 200,
+      "avgViews30d": 278080
+    },
+    {
+      "id": "snap-cr-06-2",
+      "creatorId": "cr-06",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 371539,
+      "following": 111,
+      "totalLikes": 12498188,
+      "videoCount": 203,
+      "avgViews30d": 285980
+    },
+    {
+      "id": "snap-cr-06-3",
+      "creatorId": "cr-06",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 384915,
+      "following": 112,
+      "totalLikes": 13015613,
+      "videoCount": 206,
+      "avgViews30d": 293880
+    },
+    {
+      "id": "snap-cr-06-4",
+      "creatorId": "cr-06",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 398772,
+      "following": 113,
+      "totalLikes": 13554459,
+      "videoCount": 209,
+      "avgViews30d": 301780
+    },
+    {
+      "id": "snap-cr-06-5",
+      "creatorId": "cr-06",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 413127,
+      "following": 114,
+      "totalLikes": 14115614,
+      "videoCount": 212,
+      "avgViews30d": 309680
+    },
+    {
+      "id": "snap-cr-06-6",
+      "creatorId": "cr-06",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 428000,
+      "following": 110,
+      "totalLikes": 14700000,
+      "videoCount": 215,
+      "avgViews30d": 317580
+    },
+    {
+      "id": "snap-cr-07-1",
+      "creatorId": "cr-07",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 291048,
+      "following": 110,
+      "totalLikes": 8216895,
+      "videoCount": 179,
+      "avgViews30d": 190080
+    },
+    {
+      "id": "snap-cr-07-2",
+      "creatorId": "cr-07",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 295123,
+      "following": 111,
+      "totalLikes": 8349187,
+      "videoCount": 182,
+      "avgViews30d": 195480
+    },
+    {
+      "id": "snap-cr-07-3",
+      "creatorId": "cr-07",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 299255,
+      "following": 112,
+      "totalLikes": 8483609,
+      "videoCount": 185,
+      "avgViews30d": 200880
+    },
+    {
+      "id": "snap-cr-07-4",
+      "creatorId": "cr-07",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 303444,
+      "following": 113,
+      "totalLikes": 8620195,
+      "videoCount": 188,
+      "avgViews30d": 206280
+    },
+    {
+      "id": "snap-cr-07-5",
+      "creatorId": "cr-07",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 307692,
+      "following": 114,
+      "totalLikes": 8758980,
+      "videoCount": 191,
+      "avgViews30d": 211680
+    },
+    {
+      "id": "snap-cr-07-6",
+      "creatorId": "cr-07",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 312000,
+      "following": 110,
+      "totalLikes": 8900000,
+      "videoCount": 194,
+      "avgViews30d": 217080
+    },
+    {
+      "id": "snap-cr-08-1",
+      "creatorId": "cr-08",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 435895,
+      "following": 110,
+      "totalLikes": 11826330,
+      "videoCount": 233,
+      "avgViews30d": 308000
+    },
+    {
+      "id": "snap-cr-08-2",
+      "creatorId": "cr-08",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 445485,
+      "following": 111,
+      "totalLikes": 12125537,
+      "videoCount": 236,
+      "avgViews30d": 316750
+    },
+    {
+      "id": "snap-cr-08-3",
+      "creatorId": "cr-08",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 455285,
+      "following": 112,
+      "totalLikes": 12432313,
+      "videoCount": 239,
+      "avgViews30d": 325500
+    },
+    {
+      "id": "snap-cr-08-4",
+      "creatorId": "cr-08",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 465302,
+      "following": 113,
+      "totalLikes": 12746850,
+      "videoCount": 242,
+      "avgViews30d": 334250
+    },
+    {
+      "id": "snap-cr-08-5",
+      "creatorId": "cr-08",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 475538,
+      "following": 114,
+      "totalLikes": 13069346,
+      "videoCount": 245,
+      "avgViews30d": 343000
+    },
+    {
+      "id": "snap-cr-08-6",
+      "creatorId": "cr-08",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 486000,
+      "following": 110,
+      "totalLikes": 13400000,
+      "videoCount": 248,
+      "avgViews30d": 351750
+    },
+    {
+      "id": "snap-cr-09-1",
+      "creatorId": "cr-09",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 250618,
+      "following": 110,
+      "totalLikes": 7085640,
+      "videoCount": 147,
+      "avgViews30d": 172480
+    },
+    {
+      "id": "snap-cr-09-2",
+      "creatorId": "cr-09",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 255129,
+      "following": 111,
+      "totalLikes": 7232313,
+      "videoCount": 150,
+      "avgViews30d": 177380
+    },
+    {
+      "id": "snap-cr-09-3",
+      "creatorId": "cr-09",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 259721,
+      "following": 112,
+      "totalLikes": 7382022,
+      "videoCount": 153,
+      "avgViews30d": 182280
+    },
+    {
+      "id": "snap-cr-09-4",
+      "creatorId": "cr-09",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 264396,
+      "following": 113,
+      "totalLikes": 7534829,
+      "videoCount": 156,
+      "avgViews30d": 187180
+    },
+    {
+      "id": "snap-cr-09-5",
+      "creatorId": "cr-09",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 269155,
+      "following": 114,
+      "totalLikes": 7690800,
+      "videoCount": 159,
+      "avgViews30d": 192080
+    },
+    {
+      "id": "snap-cr-09-6",
+      "creatorId": "cr-09",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 274000,
+      "following": 110,
+      "totalLikes": 7850000,
+      "videoCount": 162,
+      "avgViews30d": 196980
+    },
+    {
+      "id": "snap-cr-10-1",
+      "creatorId": "cr-10",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 361093,
+      "following": 110,
+      "totalLikes": 10282046,
+      "videoCount": 189,
+      "avgViews30d": 241120
+    },
+    {
+      "id": "snap-cr-10-2",
+      "creatorId": "cr-10",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 366510,
+      "following": 111,
+      "totalLikes": 10459411,
+      "videoCount": 192,
+      "avgViews30d": 247970
+    },
+    {
+      "id": "snap-cr-10-3",
+      "creatorId": "cr-10",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 372007,
+      "following": 112,
+      "totalLikes": 10639836,
+      "videoCount": 195,
+      "avgViews30d": 254820
+    },
+    {
+      "id": "snap-cr-10-4",
+      "creatorId": "cr-10",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 377587,
+      "following": 113,
+      "totalLikes": 10823373,
+      "videoCount": 198,
+      "avgViews30d": 261670
+    },
+    {
+      "id": "snap-cr-10-5",
+      "creatorId": "cr-10",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 383251,
+      "following": 114,
+      "totalLikes": 11010076,
+      "videoCount": 201,
+      "avgViews30d": 268520
+    },
+    {
+      "id": "snap-cr-10-6",
+      "creatorId": "cr-10",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 389000,
+      "following": 110,
+      "totalLikes": 11200000,
+      "videoCount": 204,
+      "avgViews30d": 275370
+    },
+    {
+      "id": "snap-cr-11-1",
+      "creatorId": "cr-11",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 596611,
+      "following": 110,
+      "totalLikes": 20227956,
+      "videoCount": 303,
+      "avgViews30d": 444400
+    },
+    {
+      "id": "snap-cr-11-2",
+      "creatorId": "cr-11",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 615106,
+      "following": 111,
+      "totalLikes": 20949082,
+      "videoCount": 306,
+      "avgViews30d": 457025
+    },
+    {
+      "id": "snap-cr-11-3",
+      "creatorId": "cr-11",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 634175,
+      "following": 112,
+      "totalLikes": 21695917,
+      "videoCount": 309,
+      "avgViews30d": 469650
+    },
+    {
+      "id": "snap-cr-11-4",
+      "creatorId": "cr-11",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 653834,
+      "following": 113,
+      "totalLikes": 22469377,
+      "videoCount": 312,
+      "avgViews30d": 482275
+    },
+    {
+      "id": "snap-cr-11-5",
+      "creatorId": "cr-11",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 674103,
+      "following": 114,
+      "totalLikes": 23270410,
+      "videoCount": 315,
+      "avgViews30d": 494900
+    },
+    {
+      "id": "snap-cr-11-6",
+      "creatorId": "cr-11",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 695000,
+      "following": 110,
+      "totalLikes": 24100000,
+      "videoCount": 318,
+      "avgViews30d": 507525
+    },
+    {
+      "id": "snap-cr-12-1",
+      "creatorId": "cr-12",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 202552,
+      "following": 110,
+      "totalLikes": 5742668,
+      "videoCount": 127,
+      "avgViews30d": 140800
+    },
+    {
+      "id": "snap-cr-12-2",
+      "creatorId": "cr-12",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 204982,
+      "following": 111,
+      "totalLikes": 5821916,
+      "videoCount": 130,
+      "avgViews30d": 144800
+    },
+    {
+      "id": "snap-cr-12-3",
+      "creatorId": "cr-12",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 207442,
+      "following": 112,
+      "totalLikes": 5902259,
+      "videoCount": 133,
+      "avgViews30d": 148800
+    },
+    {
+      "id": "snap-cr-12-4",
+      "creatorId": "cr-12",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 209931,
+      "following": 113,
+      "totalLikes": 5983710,
+      "videoCount": 136,
+      "avgViews30d": 152800
+    },
+    {
+      "id": "snap-cr-12-5",
+      "creatorId": "cr-12",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 212451,
+      "following": 114,
+      "totalLikes": 6066285,
+      "videoCount": 139,
+      "avgViews30d": 156800
+    },
+    {
+      "id": "snap-cr-12-6",
+      "creatorId": "cr-12",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 215000,
+      "following": 110,
+      "totalLikes": 6150000,
+      "videoCount": 142,
+      "avgViews30d": 160800
+    },
+    {
+      "id": "snap-cr-13-1",
+      "creatorId": "cr-13",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 411971,
+      "following": 110,
+      "totalLikes": 13784309,
+      "videoCount": 259,
+      "avgViews30d": 274560
+    },
+    {
+      "id": "snap-cr-13-2",
+      "creatorId": "cr-13",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 418562,
+      "following": 111,
+      "totalLikes": 14037940,
+      "videoCount": 262,
+      "avgViews30d": 282360
+    },
+    {
+      "id": "snap-cr-13-3",
+      "creatorId": "cr-13",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 425259,
+      "following": 112,
+      "totalLikes": 14296238,
+      "videoCount": 265,
+      "avgViews30d": 290160
+    },
+    {
+      "id": "snap-cr-13-4",
+      "creatorId": "cr-13",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 432063,
+      "following": 113,
+      "totalLikes": 14559289,
+      "videoCount": 268,
+      "avgViews30d": 297960
+    },
+    {
+      "id": "snap-cr-13-5",
+      "creatorId": "cr-13",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 438976,
+      "following": 114,
+      "totalLikes": 14827180,
+      "videoCount": 271,
+      "avgViews30d": 305760
+    },
+    {
+      "id": "snap-cr-13-6",
+      "creatorId": "cr-13",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 446000,
+      "following": 110,
+      "totalLikes": 15100000,
+      "videoCount": 274,
+      "avgViews30d": 313560
+    },
+    {
+      "id": "snap-cr-14-1",
+      "creatorId": "cr-14",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 175939,
+      "following": 110,
+      "totalLikes": 5129022,
+      "videoCount": 113,
+      "avgViews30d": 116160
+    },
+    {
+      "id": "snap-cr-14-2",
+      "creatorId": "cr-14",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 177522,
+      "following": 111,
+      "totalLikes": 5182107,
+      "videoCount": 116,
+      "avgViews30d": 119460
+    },
+    {
+      "id": "snap-cr-14-3",
+      "creatorId": "cr-14",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 179120,
+      "following": 112,
+      "totalLikes": 5235742,
+      "videoCount": 119,
+      "avgViews30d": 122760
+    },
+    {
+      "id": "snap-cr-14-4",
+      "creatorId": "cr-14",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 180732,
+      "following": 113,
+      "totalLikes": 5289932,
+      "videoCount": 122,
+      "avgViews30d": 126060
+    },
+    {
+      "id": "snap-cr-14-5",
+      "creatorId": "cr-14",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 182359,
+      "following": 114,
+      "totalLikes": 5344683,
+      "videoCount": 125,
+      "avgViews30d": 129360
+    },
+    {
+      "id": "snap-cr-14-6",
+      "creatorId": "cr-14",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 184000,
+      "following": 110,
+      "totalLikes": 5400000,
+      "videoCount": 128,
+      "avgViews30d": 132660
+    },
+    {
+      "id": "snap-cr-15-1",
+      "creatorId": "cr-15",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 137133,
+      "following": 110,
+      "totalLikes": 3669890,
+      "videoCount": 81,
+      "avgViews30d": 103840
+    },
+    {
+      "id": "snap-cr-15-2",
+      "creatorId": "cr-15",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 138093,
+      "following": 111,
+      "totalLikes": 3699432,
+      "videoCount": 84,
+      "avgViews30d": 106790
+    },
+    {
+      "id": "snap-cr-15-3",
+      "creatorId": "cr-15",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 139059,
+      "following": 112,
+      "totalLikes": 3729213,
+      "videoCount": 87,
+      "avgViews30d": 109740
+    },
+    {
+      "id": "snap-cr-15-4",
+      "creatorId": "cr-15",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 140033,
+      "following": 113,
+      "totalLikes": 3759233,
+      "videoCount": 90,
+      "avgViews30d": 112690
+    },
+    {
+      "id": "snap-cr-15-5",
+      "creatorId": "cr-15",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 141013,
+      "following": 114,
+      "totalLikes": 3789495,
+      "videoCount": 93,
+      "avgViews30d": 115640
+    },
+    {
+      "id": "snap-cr-15-6",
+      "creatorId": "cr-15",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 142000,
+      "following": 110,
+      "totalLikes": 3820000,
+      "videoCount": 96,
+      "avgViews30d": 118590
+    },
+    {
+      "id": "snap-cr-19-1",
+      "creatorId": "cr-19",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 104201,
+      "following": 110,
+      "totalLikes": 3831015,
+      "videoCount": 149,
+      "avgViews30d": 151360
+    },
+    {
+      "id": "snap-cr-19-2",
+      "creatorId": "cr-19",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 108577,
+      "following": 111,
+      "totalLikes": 4016053,
+      "videoCount": 152,
+      "avgViews30d": 155660
+    },
+    {
+      "id": "snap-cr-19-3",
+      "creatorId": "cr-19",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 113138,
+      "following": 112,
+      "totalLikes": 4210028,
+      "videoCount": 155,
+      "avgViews30d": 159960
+    },
+    {
+      "id": "snap-cr-19-4",
+      "creatorId": "cr-19",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 117889,
+      "following": 113,
+      "totalLikes": 4413372,
+      "videoCount": 158,
+      "avgViews30d": 164260
+    },
+    {
+      "id": "snap-cr-19-5",
+      "creatorId": "cr-19",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 122841,
+      "following": 114,
+      "totalLikes": 4626538,
+      "videoCount": 161,
+      "avgViews30d": 168560
+    },
+    {
+      "id": "snap-cr-19-6",
+      "creatorId": "cr-19",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 128000,
+      "following": 110,
+      "totalLikes": 4850000,
+      "videoCount": 164,
+      "avgViews30d": 172860
+    },
+    {
+      "id": "snap-cr-20-1",
+      "creatorId": "cr-20",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 68029,
+      "following": 110,
+      "totalLikes": 2614281,
+      "videoCount": 127,
+      "avgViews30d": 128480
+    },
+    {
+      "id": "snap-cr-20-2",
+      "creatorId": "cr-20",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 71294,
+      "following": 111,
+      "totalLikes": 2758589,
+      "videoCount": 130,
+      "avgViews30d": 132130
+    },
+    {
+      "id": "snap-cr-20-3",
+      "creatorId": "cr-20",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 74716,
+      "following": 112,
+      "totalLikes": 2910863,
+      "videoCount": 133,
+      "avgViews30d": 135780
+    },
+    {
+      "id": "snap-cr-20-4",
+      "creatorId": "cr-20",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 78303,
+      "following": 113,
+      "totalLikes": 3071543,
+      "videoCount": 136,
+      "avgViews30d": 139430
+    },
+    {
+      "id": "snap-cr-20-5",
+      "creatorId": "cr-20",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 82061,
+      "following": 114,
+      "totalLikes": 3241092,
+      "videoCount": 139,
+      "avgViews30d": 143080
+    },
+    {
+      "id": "snap-cr-20-6",
+      "creatorId": "cr-20",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 86000,
+      "following": 110,
+      "totalLikes": 3420000,
+      "videoCount": 142,
+      "avgViews30d": 146730
+    },
+    {
+      "id": "snap-cr-21-1",
+      "creatorId": "cr-21",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 30023,
+      "following": 110,
+      "totalLikes": 1067890,
+      "videoCount": 83,
+      "avgViews30d": 52800
+    },
+    {
+      "id": "snap-cr-21-2",
+      "creatorId": "cr-21",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 31554,
+      "following": 111,
+      "totalLikes": 1130521,
+      "videoCount": 86,
+      "avgViews30d": 54300
+    },
+    {
+      "id": "snap-cr-21-3",
+      "creatorId": "cr-21",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 33163,
+      "following": 112,
+      "totalLikes": 1196826,
+      "videoCount": 89,
+      "avgViews30d": 55800
+    },
+    {
+      "id": "snap-cr-21-4",
+      "creatorId": "cr-21",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 34854,
+      "following": 113,
+      "totalLikes": 1267020,
+      "videoCount": 92,
+      "avgViews30d": 57300
+    },
+    {
+      "id": "snap-cr-21-5",
+      "creatorId": "cr-21",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 36632,
+      "following": 114,
+      "totalLikes": 1341331,
+      "videoCount": 95,
+      "avgViews30d": 58800
+    },
+    {
+      "id": "snap-cr-21-6",
+      "creatorId": "cr-21",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 38500,
+      "following": 110,
+      "totalLikes": 1420000,
+      "videoCount": 98,
+      "avgViews30d": 60300
+    },
+    {
+      "id": "snap-cr-22-1",
+      "creatorId": "cr-22",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 35299,
+      "following": 110,
+      "totalLikes": 1298296,
+      "videoCount": 93,
+      "avgViews30d": 58080
+    },
+    {
+      "id": "snap-cr-22-2",
+      "creatorId": "cr-22",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 36923,
+      "following": 111,
+      "totalLikes": 1366976,
+      "videoCount": 96,
+      "avgViews30d": 59730
+    },
+    {
+      "id": "snap-cr-22-3",
+      "creatorId": "cr-22",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 38621,
+      "following": 112,
+      "totalLikes": 1439289,
+      "videoCount": 99,
+      "avgViews30d": 61380
+    },
+    {
+      "id": "snap-cr-22-4",
+      "creatorId": "cr-22",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 40398,
+      "following": 113,
+      "totalLikes": 1515427,
+      "videoCount": 102,
+      "avgViews30d": 63030
+    },
+    {
+      "id": "snap-cr-22-5",
+      "creatorId": "cr-22",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 42256,
+      "following": 114,
+      "totalLikes": 1595593,
+      "videoCount": 105,
+      "avgViews30d": 64680
+    },
+    {
+      "id": "snap-cr-22-6",
+      "creatorId": "cr-22",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 44200,
+      "following": 110,
+      "totalLikes": 1680000,
+      "videoCount": 108,
+      "avgViews30d": 66330
+    },
+    {
+      "id": "snap-cr-23-1",
+      "creatorId": "cr-23",
+      "capturedAt": "2026-11-09T09:00:00.000Z",
+      "followers": 22134,
+      "following": 110,
+      "totalLikes": 786967,
+      "videoCount": 59,
+      "avgViews30d": 43560
+    },
+    {
+      "id": "snap-cr-23-2",
+      "creatorId": "cr-23",
+      "capturedAt": "2026-11-16T09:00:00.000Z",
+      "followers": 22997,
+      "following": 111,
+      "totalLikes": 822262,
+      "videoCount": 62,
+      "avgViews30d": 44798
+    },
+    {
+      "id": "snap-cr-23-3",
+      "creatorId": "cr-23",
+      "capturedAt": "2026-11-23T09:00:00.000Z",
+      "followers": 23894,
+      "following": 112,
+      "totalLikes": 859141,
+      "videoCount": 65,
+      "avgViews30d": 46035
+    },
+    {
+      "id": "snap-cr-23-4",
+      "creatorId": "cr-23",
+      "capturedAt": "2026-11-30T09:00:00.000Z",
+      "followers": 24826,
+      "following": 113,
+      "totalLikes": 897673,
+      "videoCount": 68,
+      "avgViews30d": 47273
+    },
+    {
+      "id": "snap-cr-23-5",
+      "creatorId": "cr-23",
+      "capturedAt": "2026-12-07T09:00:00.000Z",
+      "followers": 25794,
+      "following": 114,
+      "totalLikes": 937934,
+      "videoCount": 71,
+      "avgViews30d": 48510
+    },
+    {
+      "id": "snap-cr-23-6",
+      "creatorId": "cr-23",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 26800,
+      "following": 110,
+      "totalLikes": 980000,
+      "videoCount": 74,
+      "avgViews30d": 49747
+    },
+    {
+      "id": "snap-cr-16-1",
+      "creatorId": "cr-16",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 94500,
+      "following": 110,
+      "totalLikes": 2140000,
+      "videoCount": 64,
+      "avgViews30d": 73920
+    },
+    {
+      "id": "snap-cr-24-1",
+      "creatorId": "cr-24",
+      "capturedAt": "2026-12-14T09:00:00.000Z",
+      "followers": 31500,
+      "following": 110,
+      "totalLikes": 840000,
+      "videoCount": 52,
+      "avgViews30d": 47520
+    }
+  ],
+  "shortlists": [
+    {
+      "id": "sl-01",
+      "name": "Danh sách Đa tầng KOL/KOC Mỹ phẩm — Ra mắt Kem chống nắng",
+      "description": "Kết hợp Mega KOL chốt đơn LIVE, Macro/Mid review chuyên sâu & Micro/Nano KOC phủ seeding thực tế.",
+      "niche": "Beauty & Skincare",
+      "createdAt": "2026-12-02T10:00:00.000Z",
+      "updatedAt": "2026-12-14T15:30:00.000Z",
+      "entries": [
+        {
+          "creatorId": "cr-17",
+          "addedAt": "2026-12-02T10:05:00.000Z",
+          "note": "Mega KOL chủ lực Mega LIVE (GPM LIVE rất cao, đã xác thực báo giá MCN)."
+        },
+        {
+          "creatorId": "cr-01",
+          "addedAt": "2026-12-03T09:30:00.000Z",
+          "note": "Macro KOL mạnh video phân tích bảng thành phần & gắn giỏ chuyển đổi ổn định."
+        },
+        {
+          "creatorId": "cr-19",
+          "addedAt": "2026-12-06T14:20:00.000Z",
+          "note": "Micro KOC da dầu mụn, ER cao và CPM tối ưu cho sóng phủ đầu."
+        },
+        {
+          "creatorId": "cr-21",
+          "addedAt": "2026-12-10T09:15:00.000Z",
+          "note": "Nano KOC trải nghiệm 14 ngày chân thực, chi phí seeding thấp."
+        }
+      ]
+    },
+    {
+      "id": "sl-02",
+      "name": "Đội ngũ LIVE & Seeding Ẩm thực — Chiến dịch Tết FMCG",
+      "description": "Tuyển chọn đầu bếp Mega KOL, mẹ bỉm LIVE gia vị & KOC ăn vặt phục vụ bán hàng mùa cao điểm.",
+      "niche": "Food & Kitchen",
+      "createdAt": "2026-12-05T14:00:00.000Z",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "entries": [
+        {
+          "creatorId": "cr-18",
+          "addedAt": "2026-12-05T14:10:00.000Z",
+          "note": "Đầu bếp Mega KOL kéo nhận diện & bán combo gia vị/nước mắm trên LIVE."
+        },
+        {
+          "creatorId": "cr-04",
+          "addedAt": "2026-12-07T16:40:00.000Z",
+          "note": "Chủ lực phiên LIVE gia đình 20h hằng ngày, tỷ lệ doanh thu LIVE 68%."
+        },
+        {
+          "creatorId": "cr-20",
+          "addedAt": "2026-12-09T11:20:00.000Z",
+          "note": "Micro KOC mukbang & LIVE đồ ăn vặt tệp Gen Z chốt đơn nhanh."
+        }
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "cmp-01",
+      "name": "Chiến dịch Ra mắt Kem chống nắng & Serum Bí Đao — Đa tầng KOL/KOC",
+      "objective": "Kết hợp 1 Mega KOL chạy Mega LIVE chốt đơn, 2 Macro/Mid-Tier làm video giáo dục thành phần và 2 Micro/Nano KOC phủ đánh giá thực tế.",
+      "targetCategory": "Beauty & Skincare",
+      "status": "active",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-16T11:13:16.866Z",
+      "creators": [
+        {
+          "creatorId": "cr-17",
+          "status": "confirmed",
+          "deliverableType": "live_commerce",
+          "notes": "Chốt 1 phiên Mega LIVE 3 tiếng + 1 video teaser thông báo ưu đãi.",
+          "estimatedFeeUsd": 5800,
+          "addedAt": "2026-12-02T10:00:00.000Z"
+        },
+        {
+          "creatorId": "cr-01",
+          "status": "confirmed",
+          "deliverableType": "video_ads",
+          "notes": "2 video test camera UV + gắn giỏ hàng & cấp quyền chạy Spark Ads 30 ngày.",
+          "estimatedFeeUsd": 3400,
+          "addedAt": "2026-12-03T10:00:00.000Z"
+        },
+        {
+          "creatorId": "cr-06",
+          "status": "negotiating",
+          "deliverableType": "shop_review",
+          "notes": "Đang chốt kịch bản dược sĩ giải mã thành phần + 1 phiên LIVE tư vấn da.",
+          "estimatedFeeUsd": 1600,
+          "addedAt": "2026-12-05T11:30:00.000Z"
+        },
+        {
+          "creatorId": "cr-19",
+          "status": "confirmed",
+          "deliverableType": "shop_review",
+          "notes": "Video review da dầu mụn sau 14 ngày, gắn link sản phẩm trực tiếp.",
+          "estimatedFeeUsd": 420,
+          "addedAt": "2026-12-08T09:00:00.000Z"
+        },
+        {
+          "creatorId": "cr-21",
+          "status": "contacted",
+          "deliverableType": "seeding_koc",
+          "notes": "Đã gửi bộ sản phẩm mẫu để quay clip trải nghiệm tự nhiên.",
+          "estimatedFeeUsd": 110,
+          "addedAt": "2026-12-11T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "cmp-02",
+      "name": "Chiến dịch Mega LIVE Gia vị & Đồ ăn vặt Mùa Lễ Hội",
+      "objective": "Đẩy mạnh sản lượng combo gia vị Vị Quê và đồ ăn vặt Bếp Nhà Mây qua chuỗi phiên LIVE bán hàng kết hợp KOC review.",
+      "targetCategory": "Food & Kitchen",
+      "status": "planning",
+      "createdAt": "2026-12-08T12:00:00.000Z",
+      "updatedAt": "2026-12-14T16:30:00.000Z",
+      "creators": [
+        {
+          "creatorId": "cr-18",
+          "status": "negotiating",
+          "deliverableType": "live_commerce",
+          "notes": "Mega LIVE ẩm thực cuối tuần, lồng ghép nấu thử combo sốt ướp trực tiếp.",
+          "estimatedFeeUsd": 4800,
+          "addedAt": "2026-12-08T12:15:00.000Z"
+        },
+        {
+          "creatorId": "cr-04",
+          "status": "confirmed",
+          "deliverableType": "live_commerce",
+          "notes": "2 phiên LIVE khung 20h tệp mẹ bỉm & nội trợ, ưu tiên combo hộp quà Tết.",
+          "estimatedFeeUsd": 3200,
+          "addedAt": "2026-12-09T10:00:00.000Z"
+        },
+        {
+          "creatorId": "cr-20",
+          "status": "shortlisted",
+          "deliverableType": "live_commerce",
+          "notes": "Phiên LIVE khuya 21h bán combo khô gà + trà đào tệp Gen Z.",
+          "estimatedFeeUsd": 340,
+          "addedAt": "2026-12-10T14:20:00.000Z"
+        },
+        {
+          "creatorId": "cr-22",
+          "status": "identified",
+          "deliverableType": "seeding_koc",
+          "notes": "Seeding video review đồ ăn vặt văn phòng kéo tìm kiếm tự nhiên.",
+          "estimatedFeeUsd": 100,
+          "addedAt": "2026-12-12T08:30:00.000Z"
+        }
+      ]
+    }
+  ]
+}

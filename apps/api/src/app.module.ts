@@ -15,6 +15,7 @@ import { AlertModule } from './interface/modules/alert.module';
 import { SyncModule } from './interface/modules/sync.module';
 import { CatalogModule } from './interface/modules/catalog.module';
 import { HealthModule } from './interface/modules/health.module';
+import { CreatorPulseModule } from './interface/modules/creatorpulse.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { HealthModule } from './interface/modules/health.module';
     SyncModule,
     CatalogModule,
     HealthModule,
+    CreatorPulseModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

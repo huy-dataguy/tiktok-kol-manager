@@ -21,6 +21,19 @@ Cập nhật: **2026-12-11** (phiên đầu tiên trên Linux).
 
 ## 2. Trạng thái hiện tại
 
+**Cập nhật 2026-12-16 — CreatorPulse migration:**
+
+- Web mới `CreatorPulse` (từ `kol-koc-manager`) đã thay thế web Glowbase trong `apps/web`
+  (React 19 + Tailwind v4 + Recharts + Lucide); auth dùng lại JWT + refresh cookie.
+- Backend bổ sung `CreatorPulseModule` + migration `004-creatorpulse`; API mới khớp UI:
+  `/api/creators`, `/api/analytics/*`, `/api/shortlists`, `/api/campaigns` (CreatorPulse contract),
+  `/api/data/*`, `/api/export/creators`, `/api/assistant/query`.
+- Seed kết hợp: 144 KOC beauty mock + 24 fixture CreatorPulse (commerce/audience/product/store)
+  + 73 KOL crawl thật dtk từ `data/dtk-real-export.json` (nguồn gốc local dtk).
+- Phân tích crawl-field và quyết định xử lý field thiếu: xem
+  [`docs/18-creatorpulse-migration-and-dtk-capability.md`](docs/18-creatorpulse-migration-and-dtk-capability.md).
+- Trang Dữ liệu có thêm nút đồng bộ dtk local (admin) + bảng kiểm toán coverage thật.
+
 **Đã xong:**
 
 - Bộ specs 15 file trong `docs/`.

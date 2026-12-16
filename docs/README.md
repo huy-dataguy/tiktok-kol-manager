@@ -58,6 +58,7 @@ Trạng thái: **MVP đã chạy trên Linux** (dtk + TimescaleDB Docker + app n
 | [15-local-linux-deploy.md](15-local-linux-deploy.md) | Triển khai Linux: TimescaleDB Docker, dtk/browser native, start/stop/backup, verify |
 | [16-product-blueprint.md](16-product-blueprint.md) | Blueprint sản phẩm: discovery search-first, feature map dtk, roadmap, non-goals |
 | [17-vercel-deploy.md](17-vercel-deploy.md) | Deploy web + API lên Vercel, Neon Postgres, env vars, giới hạn serverless |
+| [18-creatorpulse-migration-and-dtk-capability.md](18-creatorpulse-migration-and-dtk-capability.md) | Migrate web CreatorPulse, kết hợp data thật dtk + mock, phân tích field crawl được/không crawl được |
 
 Bàn giao & lịch sử:
 

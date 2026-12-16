@@ -1,6 +1,8 @@
-# TikTok KOL/KOC Intelligence
+# TikTok KOL/KOC Intelligence — CreatorPulse
 
-Workspace cho team brand ngành làm đẹp: khám phá KOC beauty, shortlist theo ngân sách, so sánh hiệu suất, quản lý chiến dịch và booking. Giao diện được thiết kế cho marketer/nhãn hàng, phần vận hành dữ liệu (crawl/sync/import) tách riêng cho admin.
+Workspace cho team brand: **CreatorPulse** — khám phá KOL/KOC TikTok, phân tích hiệu suất video, sản phẩm/cửa hàng (dữ liệu mẫu nhập tay khi dtk không crawl được), shortlist, so sánh, quản lý chiến dịch, trợ lý phân tích và quản lý dữ liệu. Backend NestJS + PostgreSQL + tích hợp dtk local để crawl dữ liệu thật.
+
+> **Migration CreatorPulse (2026-12-16)**: web mới đã thay thế web Glowbase cũ trong `apps/web`; dữ liệu kết hợp 144 KOC beauty mock + 24 fixture CreatorPulse + 73 KOL crawl thật từ dtk. Phân tích field dtk crawl được / không crawl được: [`docs/18-creatorpulse-migration-and-dtk-capability.md`](docs/18-creatorpulse-migration-and-dtk-capability.md).
 
 - **Data engine**: [Evil0ctal/Douyin_TikTok_Download_API](https://github.com/Evil0ctal/Douyin_TikTok_Download_API) v5 (self-host).
 - **Backend**: NestJS + Fastify + Kysely + PostgreSQL.
@@ -58,9 +60,15 @@ Chạy migration + seed:
 ```bash
 npm run migrate
 npm run seed
-# optional: dữ liệu demo để xem UI
+# dữ liệu cho CreatorPulse (144 KOC beauty mock + fixture + real dtk export)
+npm run seed:beauty
+# optional: dữ liệu demo cũ để xem UI legacy
 npm run seed:demo
 ```
+
+Seed `seed:beauty` chạy `scripts/seed-beauty.mjs` rồi `scripts/seed-creatorpulse.mjs`
+(đọc `data/creatorpulse-fixture.json` + `data/dtk-real-export.json`). Làm mới export dtk thật:
+`npm run export:dtk-real` (khi dtk local đang chạy) rồi `npm run seed:beauty`.
 
 Chạy dev:
 

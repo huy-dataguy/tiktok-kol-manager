@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
 import { BookingService } from '../../application/services/booking.service';
-import { BookingsController, CampaignsController } from '../http/bookings.controller';
+import { BookingsController } from '../http/bookings.controller';
 
 @Module({
   providers: [BookingService],
-  controllers: [CampaignsController, BookingsController],
+  // `/campaigns` is now owned by CreatorPulseModule (CreatorPulse contract).
+  controllers: [BookingsController],
 })
 export class BookingModule {}
