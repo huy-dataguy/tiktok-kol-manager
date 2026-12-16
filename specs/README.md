@@ -12,6 +12,7 @@ API thương mại bên ngoài.
 | [04-crawl-top50.md](04-crawl-top50.md) | Crawl 50 KOL theo batch, giãn cách, state resume |
 | [05-kol-analytics.md](05-kol-analytics.md) | Growth 7/30/90, cadence, volatility, view durability proxy |
 | [06-benchmarks-breakouts-exports.md](06-benchmarks-breakouts-exports.md) | Benchmark niche, breakout 3×/10×, distribution, CSV/PDF |
+| [07-external-data-providers.md](07-external-data-providers.md) | Draft: adapter lấy commerce/audience từ provider ngoài, provenance estimated/verified (chi tiết ở docs/19) |
 
 Quy ước:
 - `Verify:` phải chạy thật trên stack Linux.

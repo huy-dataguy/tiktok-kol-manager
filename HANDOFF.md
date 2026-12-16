@@ -33,6 +33,10 @@ Cập nhật: **2026-12-11** (phiên đầu tiên trên Linux).
 - Phân tích crawl-field và quyết định xử lý field thiếu: xem
   [`docs/18-creatorpulse-migration-and-dtk-capability.md`](docs/18-creatorpulse-migration-and-dtk-capability.md).
 - Trang Dữ liệu có thêm nút đồng bộ dtk local (admin) + bảng kiểm toán coverage thật.
+- **Tài liệu chờ implement**: [`docs/19-external-data-providers.md`](docs/19-external-data-providers.md) +
+  [`specs/07-external-data-providers.md`](specs/07-external-data-providers.md) — thiết kế provider
+  commerce/audience bên ngoài (official TikTok Shop API, TokConnect/Kalodata/FastMoss/EchoTik,
+  HypeAuditor/Modash/CreatorDB), provenance estimated/verified, migration `005` dự kiến, pilot plan.
 
 **Đã xong:**
 

@@ -159,6 +159,10 @@ Nếu muốn chế độ strict “chỉ real data”, có thể bỏ 24 fixture
 chỉ chạy phần import `data/dtk-real-export.json` (hoặc sync trực tiếp dtk); khi đó các trang
 Sản phẩm/Cửa hàng sẽ rỗng và commerce/demographics sẽ 100% “Chưa thu thập”.
 
+> Kế hoạch lấy dữ liệu thật cho các field thiếu (provider bên ngoài, provenance
+> `estimated`/`verified`, adapter, migration `005` dự kiến): xem
+> [`19-external-data-providers.md`](19-external-data-providers.md).
+
 ## 6. Launcher AI Assistant
 
 Web mới có trang **Trợ lý AI**. Trong môi trường không có `GEMINI_API_KEY`, backend

@@ -59,6 +59,7 @@ Trạng thái: **MVP đã chạy trên Linux** (dtk + TimescaleDB Docker + app n
 | [16-product-blueprint.md](16-product-blueprint.md) | Blueprint sản phẩm: discovery search-first, feature map dtk, roadmap, non-goals |
 | [17-vercel-deploy.md](17-vercel-deploy.md) | Deploy web + API lên Vercel, Neon Postgres, env vars, giới hạn serverless |
 | [18-creatorpulse-migration-and-dtk-capability.md](18-creatorpulse-migration-and-dtk-capability.md) | Migrate web CreatorPulse, kết hợp data thật dtk + mock, phân tích field crawl được/không crawl được |
+| [19-external-data-providers.md](19-external-data-providers.md) | Thiết kế lấy dữ liệu thương mại/nhân khẩu học từ provider ngoài (official + paid API), provenance estimated/verified, schema & rollout |
 
 Bàn giao & lịch sử:
 

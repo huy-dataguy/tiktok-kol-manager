@@ -301,6 +301,8 @@ npm run build     # API + web
 - [`docs/15-local-linux-deploy.md`](docs/15-local-linux-deploy.md) — triển khai Linux: TimescaleDB Docker, start/stop/backup, verify.
 - [`docs/16-product-blueprint.md`](docs/16-product-blueprint.md) — blueprint sản phẩm: discovery search-first, feature map dtk, roadmap.
 - [`docs/17-vercel-deploy.md`](docs/17-vercel-deploy.md) — deploy web + API lên Vercel, Neon, env vars, giới hạn.
+- [`docs/18-creatorpulse-migration-and-dtk-capability.md`](docs/18-creatorpulse-migration-and-dtk-capability.md) — migration CreatorPulse + phân tích field dtk crawl được/không.
+- [`docs/19-external-data-providers.md`](docs/19-external-data-providers.md) — thiết kế lấy dữ liệu thương mại/nhân khẩu học từ provider ngoài (chờ implement).
 - [`docs/01-data-source-analysis.md`](docs/01-data-source-analysis.md) — phân tích dtk + rate limit.
 - [`docs/02-prd.md`](docs/02-prd.md) — yêu cầu sản phẩm.
 - [`docs/03-architecture.md`](docs/03-architecture.md) — kiến trúc.
