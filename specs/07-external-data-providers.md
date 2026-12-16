@@ -37,6 +37,10 @@ Bổ sung nguồn dữ liệu thật cho các field dtk không crawl được:
 
 1. Pilot 10–20 creator beauty VN với trial TokConnect/Kalodata/FastMoss/EchoTik + HypeAuditor/
    Modash/CreatorDB; chọn theo coverage VN, field non-null, chi phí, ToS.
+   - Có thể pilot bằng **authenticated crawl** (cookie seller/affiliate + Playwright/Chrome CDP
+     local, tham khảo repo `1Milkdeliver/tiktok-shop-creator-scraper`) để lấy GMV/GPM/demographics
+     từ Creator Marketplace/Studio, map cùng schema với `provider='affiliate_crawl'`,
+     `is_verified=false`; chạy local worker, không đưa cookie lên Vercel, chấp nhận rủi ro ToS.
 2. Implement adapter commerce market (estimated) + mapping vào `creator_commerce`, `product`,
    `store`, `product_creator`, `product_video`.
 3. Nếu có TikTok Shop seller VN: tích hợp official Affiliate Seller API (`verified`) qua SDK

@@ -20,7 +20,8 @@ Bổ sung lớp **external data providers** vào CreatorPulse để lấy dữ l
 
 - Không thay thế dtk cho profile/video/ER/snapshot (dtk vẫn là nguồn chính).
 - Không tự động ký hợp đồng/thanh toán booking.
-- Không scrape bằng cookie tài khoản seller trên production (chỉ tham khảo / nhập tay).
+- Không scrape bằng cookie tài khoản seller trên production/serverless; crawl có xác thực nếu
+  dùng thì chạy local worker riêng (xem §4.1b) hoặc nhập tay/CSV.
 - Không trộn số liệu ước tính với số liệu verified mà không gắn nhãn.
 
 ## 2. Hiện trạng & khoảng trống
@@ -74,6 +75,48 @@ Hạn chế của schema hiện tại cho external provider:
 |---|---|---|---|
 | **TikTok Shop Partner API** — [Affiliate Seller API overview](https://partner.tiktokshop.com/docv2/page/affiliate-seller-api-overview), [Creator performance](https://partner.tiktokshop.com/docv2/page/get-marketplace-creator-performance-202608), SDKs [`isaackogan/TikTok-Shop-Api-SDKs`](https://github.com/isaackogan/TikTok-Shop-Api-SDKs), sample [`tiktok/ttspc-server-sample`](https://github.com/tiktok/ttspc-server-sample) | Creator marketplace search/filter (GMV, keyword, followers), creator performance (units sold, GMV, GPM distributions, price range, collaboration), affiliate orders (attributed GMV/commission theo creator/video/LIVE), products/orders/finance của shop được authorize | Partner Center account, tạo app, seller/creator/partner OAuth; seller custom app chỉ shop mình; public app cần company certification + compliance review (có thể 3+ tuần). Local seller VN thuộc diện onboarding | Chuẩn xác nhất cho shop/campaign của brand; không phải market-wide cho mọi shop nếu chưa authorize. SDK unofficial MIT hỗ trợ TS/Python/Go/Java/... signing/OAuth/webhooks |
 | **TikTok One Creator Marketplace API** — [`Get TTO Public Account Insights`](https://business-api.tiktok.com/portal/docs/get-tto-public-account-insights/v1.3), `Get Authorized TTO Creator Insights`, `Get TTO Public Media Insights` | Profile insights, median views, media insights; với creator đã authorize có first-party audience data | Approved TikTok One partners | Không mở cho brand/agency thường; không thay thế API thị trường. Display API chỉ đọc user login, không demographics; Research API chỉ academic phi thương mại |
+
+### 4.1b. Crawl có xác thực (authenticated browser crawl) — KHẢ THI
+
+**Đính chính quan trọng**: dữ liệu thương mại/nhân khẩu học **không crawl được ẩn danh từ web
+public**, nhưng **hoàn toàn crawl được nếu có phiên đăng nhập hợp lệ** (seller/affiliate account
+hoặc creator account được cấp quyền). Repo `1Milkdeliver/tiktok-shop-creator-scraper` là bằng
+chứng: nó dùng cookie Affiliate Seller Center để đọc Creator Marketplace và lấy GMV, video/live
+GMV, units sold, e-comm GPM, follower age/gender, bio/email/MCN.
+
+Các nguồn crawl được khi có session:
+
+| Nguồn authenticated | Field crawl được | Ghi chú |
+|---|---|---|
+| **TikTok Shop Affiliate Seller Center / Creator Marketplace** | Creator GMV (total/video/LIVE), GMV range, units sold, e-comm GPM/live GPM, avg/median views, engagement, follower age/gender/PPS, category, bio/email/MCN (tùy quyền/region) | Cần tài khoản seller/affiliate VN; region + permission quyết định field nào có; có thể bắt XHR JSON bằng Playwright/Chrome CDP hoặc export UI |
+| **Seller Center shop của brand** | Products, orders, affiliate orders, commission, attribution creator/video/LIVE, doanh thu shop | Chính xác cho shop mình; nên ưu tiên Official API nếu đã có app |
+| **TikTok Studio của creator đã authorize** | Audience demographics (age/gender/country), follower/viewer analytics | Chỉ với creator cấp quyền/tài khoản agency-MCN; có thể export CSV |
+| **TikTok Shop public product pages** (có browser + proxy/captcha handling) | Giá, SKU/stock, rating, review, `sold_count` lifetime, shop rating/followers | Không có GMV/commission/demographics; dễ bị Security Check nếu không có profile/browser phù hợp |
+| **Affiliate product link (VN)** | Giá, shop, hoa hồng, commission rate, affiliate info của sản phẩm VN | Qua API unofficial hoặc session affiliate; không có GMV/audience |
+
+**Cách triển khai nếu chọn hướng crawl có xác thực**:
+
+- Chạy **worker local** (Playwright/Chromium hoặc browser-rpc giống dtk), **không deploy lên
+  Vercel**; cookie/session lưu mã hoá ngoài repo, không commit/log.
+- Import cookie session của tài khoản seller/affiliate (hoặc creator account được phép) vào
+  browser profile; ưu tiên **1 account + 1 profile**, rate limit chậm, không chạy song song ồ ạt.
+- Bắt request XHR/JSON của các trang Creator Marketplace / Affiliate / Studio thay vì parse HTML;
+  hoặc dùng export CSV từ UI rồi import.
+- Chuẩn hoá kết quả về `NormalizedCommerceSnapshot` / `NormalizedAudienceSnapshot`; ghi
+  `provider='affiliate_crawl'`, `is_estimated` theo ngữ cảnh (dữ liệu seller center thường là
+  first-party/estimated tuỳ field), `is_verified=false` cho đến khi đối chiếu official API;
+  lưu raw payload + `fetched_at`.
+- Map creator theo `username`/handle; nếu chưa có trong `kol` thì tạo `manual_import`/chờ resolve.
+- **Rủi ro**: vi phạm ToS TikTok nếu tự động hoá tài khoản seller; có thể bị captcha/khóa account;
+  field thay đổi theo region/permission; dữ liệu GMV trên marketplace có thể là số ước tính của
+  TikTok. Dùng tài khoản phụ/phạm vi nội bộ, có thể dừng ngay, không dùng làm settlement.
+- Repo tham khảo endpoint/flow: `1Milkdeliver/tiktok-shop-creator-scraper` (GPL-3.0) — chỉ đọc
+  tham khảo hoặc chạy desktop xuất CSV, không nhúng code GPL vào backend production.
+
+> Vì vậy có 2 hướng hợp lệ: **crawl có xác thực (local worker + cookie)** để lấy dữ liệu thật
+> nhanh/tiết kiệm, hoặc **API trả phí/official** để ổn định, có điều khoản thương mại và ít rủi ro
+> khóa tài khoản. Docs này ưu tiên API cho production, nhưng hướng crawl authenticated là phương
+> án fallback/pilot hoàn toàn khả thi.
 
 ### 4.2. Open-source / tham khảo (không khuyến nghị production tự động)
 
@@ -333,6 +376,10 @@ GET  /api/creators/:id/provenance         # nguồn từng cụm field: dtk | of
 ### Giai đoạn 1 — Commerce market provider (ưu tiên)
 - Đề xuất shortlist: **TokConnect** (VN rõ ràng, REST+MCP, commission/creator count, pricing
   API key dễ) hoặc **Kalodata/FastMoss** (coverage/history lớn, cần xác nhận plan VN).
+- **Phương án thay thế/tiết kiệm**: authenticated crawl Affiliate Seller Center/Creator
+  Marketplace bằng worker local + cookie seller (Playwright/browser-rpc), bắt XHR JSON;
+  map vào cùng bảng với `provider='affiliate_crawl'`, `is_verified=false` cho tới khi đối chiếu
+  official; tuân thủ rate limit và không đưa cookie lên serverless/Vercel.
 - Adapter `TokConnectCommerceProvider`/`KalodataCommerceProvider` chuẩn hóa về
   `NormalizedCommerceSnapshot` + `NormalizedProductSnapshot`.
 - Sync vào `creator_commerce` (`is_estimated=true`, `is_verified=false`, `provider=...`),
