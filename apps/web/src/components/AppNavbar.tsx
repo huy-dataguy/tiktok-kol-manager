@@ -9,10 +9,8 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Package,
   Settings,
   Sparkles,
-  Store,
   User,
   X,
   Zap,
@@ -27,8 +25,6 @@ import {
 const ICON_MAP: Record<NavIconName, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   LayoutDashboard,
   Compass,
-  Package,
-  Store,
   BriefcaseBusiness,
   ChartNoAxesCombined,
   Bookmark,
@@ -457,7 +453,7 @@ export function AppNavbar({
                 </div>
                 <div>
                   <dt className="text-slate-500">Chế độ dữ liệu</dt>
-                  <dd className="font-medium text-slate-900 mt-0.5">Crawl dtk thật + dữ liệu mẫu</dd>
+                  <dd className="font-medium text-slate-900 mt-0.5">Dữ liệu công khai TikTok qua dtk</dd>
                 </div>
               </dl>
             </div>

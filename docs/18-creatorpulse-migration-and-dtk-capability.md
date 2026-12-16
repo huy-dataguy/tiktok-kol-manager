@@ -194,3 +194,23 @@ Không gọi mạng ngoài, không bịa số.
 - Avatar TikTok CDN có thể hết hạn/403 (URL signed); UI tự fallback chữ cái đầu.
 - `GET /api/kols`, `/api/dashboard/*`, `/api/alerts/*`, `/api/bookings/*` legacy vẫn còn
   nhưng web mới không dùng; có thể dọn sau nếu không cần vận hành cũ.
+
+## 9. Đơn giản hoá UI theo dữ liệu dtk crawl được (2026-12-16)
+
+Theo yêu cầu chỉ hiển thị các value dtk crawl được, web CreatorPulse được tinh gọn:
+
+- **Đã ẩn/loại khỏi UI**: nav Sản phẩm & Cửa hàng; tab Phân tích sản phẩm; Creator Detail
+  các mục thương mại (GMV/GPM/items sold/channel split/category GMV/booking/MCN/email/CPM),
+  Khán giả nhân khẩu học, Sản phẩm quảng bá, Cửa hàng hợp tác; cột/filter/sort GMV, booking,
+  LIVE-ready, hình thức hợp tác trong Discover/Overview/Analytics/Compare/Shortlists/Campaigns;
+  cost/GMV trong Campaign Workspace; prompt/trả lời thương mại trong Assistant và bảng
+  capability/CSV export có field thương mại.
+- **Giữ lại**: hồ sơ creator, follower/following/total likes/video count, hashtags, bio,
+  avatar, verified; video + views/likes/comments/shares/saves; ER video/ER trung bình/trung vị/
+  tổng hợp; view trung bình/trung vị; lịch sử follower + tăng trưởng 30 ngày; tần suất đăng;
+  tier theo follower; khám phá/lọc/sắp xếp theo dữ liệu này; so sánh; shortlist ghi chú;
+  chiến dịch (danh sách, trạng thái liên hệ, ghi chú); đồng bộ dtk local & nhập hồ sơ/snapshot.
+- Backend `getCapabilities`, `exportCreatorsCsv`, `queryAssistant` đã bỏ các field thương mại/
+  nhân khẩu học khỏi output; dữ liệu mock/fixture vẫn có trong DB nhưng không hiển thị.
+- Thiết kế lấy lại các field này (khi cần) vẫn giữ ở
+  [`19-external-data-providers.md`](19-external-data-providers.md).

@@ -1,35 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ArrowUpDown,
-  Bookmark,
-  Download,
-  GitCompare,
-  Search,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
+import { ArrowUpDown, Bookmark, Download, GitCompare, Search, SlidersHorizontal, X } from 'lucide-react';
 import { api, type CreatorFiltersPayload } from '../lib/api';
-import {
-  TIER_META_VI,
-  TIER_ORDER,
-  translateCategory,
-  translateCollaborationFormat,
-  translateRevenueSource,
-  translateTier,
-} from '../lib/i18n';
-import {
-  formatCompactNumber,
-  formatPercent,
-  formatVnd,
-  USD_TO_VND,
-} from '../lib/metrics';
-import type {
-  CollaborationFormat,
-  CreatorComputedSummary,
-  CreatorTier,
-  PaginatedResponse,
-  RevenueSource,
-} from '../shared/types';
+import { TIER_META_VI, TIER_ORDER, translateCategory, translateTier } from '../lib/i18n';
+import { formatCompactNumber, formatPercent, formatShortDate } from '../lib/metrics';
+import type { CreatorComputedSummary, CreatorTier, PaginatedResponse } from '../shared/types';
 import {
   CreatorAvatar,
   downloadCsvBlob,
@@ -52,66 +26,30 @@ const DEFAULT_FILTERS: CreatorFiltersPayload = {
   search: '',
   category: 'all',
   tier: 'all',
-  collaborationFormat: 'all',
-  liveOnly: false,
-  maxBookingFeeUsd: '',
   minFollowers: '',
   maxFollowers: '',
   minLikes: '',
   minEr: '',
   maxEr: '',
-  minGmv: '',
-  maxGmv: '',
-  revenueSource: '',
-  commerceOnly: false,
   sortBy: 'followers',
   sortDir: 'desc',
   page: 1,
   pageSize: 10,
 };
 
-interface QuickGoalPreset {
+interface QuickPreset {
   id: string;
   label: string;
   patch: Partial<CreatorFiltersPayload>;
 }
 
-const QUICK_GOAL_PRESETS: QuickGoalPreset[] = [
-  { id: 'all', label: 'Tất cả KOL/KOC', patch: {} },
-  {
-    id: 'live',
-    label: 'LIVE bán hàng',
-    patch: { liveOnly: true, sortBy: 'gmv30dUsd', sortDir: 'desc' },
-  },
-  {
-    id: 'video_ads',
-    label: 'Video quảng cáo & Gắn giỏ',
-    patch: { collaborationFormat: 'video_ads', sortBy: 'gmv30dUsd', sortDir: 'desc' },
-  },
-  {
-    id: 'cosmetics',
-    label: 'Mỹ phẩm & Chăm sóc da',
-    patch: { category: 'Beauty & Skincare', sortBy: 'gmv30dUsd', sortDir: 'desc' },
-  },
-  {
-    id: 'food',
-    label: 'Ẩm thực & Bếp núc',
-    patch: { category: 'Food & Kitchen', sortBy: 'gmv30dUsd', sortDir: 'desc' },
-  },
-  {
-    id: 'koc_seeding',
-    label: 'Seeding KOC (< 200K)',
-    patch: { maxFollowers: '200000', sortBy: 'aggregateEr', sortDir: 'desc' },
-  },
+const QUICK_PRESETS: QuickPreset[] = [
+  { id: 'all', label: 'Tất cả', patch: {} },
+  { id: 'mega_macro', label: 'Mega / Macro', patch: { tier: 'macro', sortBy: 'followers', sortDir: 'desc' } },
+  { id: 'mid', label: 'Mid-Tier', patch: { tier: 'mid', sortBy: 'aggregateEr', sortDir: 'desc' } },
+  { id: 'seeding', label: 'KOC seeding (< 200K)', patch: { maxFollowers: '200000', sortBy: 'aggregateEr', sortDir: 'desc' } },
+  { id: 'beauty', label: 'Làm đẹp & Chăm sóc da', patch: { category: 'Beauty & Skincare' } },
 ];
-
-// Convert million VND user input into stored USD base (1 USD = 25,000 VND -> 1M VND = 40 USD)
-function millionVndToUsdString(millionVnd: string): string {
-  if (!millionVnd.trim()) return '';
-  const n = Number(millionVnd);
-  if (!Number.isFinite(n) || n <= 0) return '';
-  return String(Math.round((n * 1_000_000) / USD_TO_VND));
-}
 
 export function DiscoverPage({
   onSelectCreator,
@@ -120,16 +58,10 @@ export function DiscoverPage({
   onPresetConsumed,
 }: DiscoverPageProps) {
   const [filters, setFilters] = useState<CreatorFiltersPayload>(DEFAULT_FILTERS);
-  const [activeGoalId, setActiveGoalId] = useState<string>('all');
+  const [activePresetId, setActivePresetId] = useState('all');
   const [searchInput, setSearchInput] = useState('');
-  const [minGmvMillionInput, setMinGmvMillionInput] = useState('');
-  const [maxBookingMillionInput, setMaxBookingMillionInput] = useState('');
   const [showFilters, setShowFilters] = useState(true);
-  const [options, setOptions] = useState<{
-    categories: string[];
-    revenueSources: RevenueSource[];
-  }>({ categories: [], revenueSources: ['video', 'live', 'showcase', 'mixed'] });
-
+  const [options, setOptions] = useState<{ categories: string[] }>({ categories: [] });
   const [result, setResult] = useState<PaginatedResponse<CreatorComputedSummary> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -139,26 +71,20 @@ export function DiscoverPage({
   const [feedback, setFeedback] = useState<string | null>(null);
 
   useEffect(() => {
-    api.getFilterOptions().then(setOptions).catch(() => {});
+    api.getFilterOptions().then((res) => setOptions({ categories: res.categories })).catch(() => {});
   }, []);
 
-  // Apply one-click preset coming from Overview Tier cards
   useEffect(() => {
     if (!initialPreset) return;
     setSearchInput(initialPreset.search ?? '');
-    setMinGmvMillionInput('');
-    setMaxBookingMillionInput('');
-    setActiveGoalId(initialPreset.liveOnly ? 'live' : 'custom');
+    setActivePresetId('custom');
     setFilters({ ...DEFAULT_FILTERS, ...initialPreset, page: 1 });
     onPresetConsumed?.();
   }, [initialPreset, onPresetConsumed]);
 
-  // Debounce search input by 250ms
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setFilters((prev) =>
-        prev.search === searchInput ? prev : { ...prev, search: searchInput, page: 1 }
-      );
+      setFilters((prev) => (prev.search === searchInput ? prev : { ...prev, search: searchInput, page: 1 }));
     }, 250);
     return () => window.clearTimeout(timer);
   }, [searchInput]);
@@ -169,9 +95,7 @@ export function DiscoverPage({
     api
       .getCreators(filters)
       .then(setResult)
-      .catch((err) =>
-        setError(err instanceof Error ? err.message : 'Không thể tải danh sách nhà sáng tạo.')
-      )
+      .catch((err) => setError(err instanceof Error ? err.message : 'Không thể tải danh sách nhà sáng tạo.'))
       .finally(() => setLoading(false));
   }, [filters]);
 
@@ -180,15 +104,13 @@ export function DiscoverPage({
   }, [fetchCreators]);
 
   function updateFilter<K extends keyof CreatorFiltersPayload>(key: K, value: CreatorFiltersPayload[K]) {
-    setActiveGoalId('custom');
+    setActivePresetId('custom');
     setFilters((prev) => ({ ...prev, [key]: value, page: 1 }));
   }
 
-  function applyQuickGoal(preset: QuickGoalPreset) {
-    setActiveGoalId(preset.id);
+  function applyPreset(preset: QuickPreset) {
+    setActivePresetId(preset.id);
     setSearchInput('');
-    setMinGmvMillionInput('');
-    setMaxBookingMillionInput('');
     setFilters({ ...DEFAULT_FILTERS, ...preset.patch, page: 1 });
   }
 
@@ -203,9 +125,7 @@ export function DiscoverPage({
 
   function resetFilters() {
     setSearchInput('');
-    setMinGmvMillionInput('');
-    setMaxBookingMillionInput('');
-    setActiveGoalId('all');
+    setActivePresetId('all');
     setFilters(DEFAULT_FILTERS);
   }
 
@@ -216,44 +136,19 @@ export function DiscoverPage({
       chips.push({ key: 'tier', label: `Cấp độ: ${translateTier(filters.tier as CreatorTier)}` });
     if (filters.category && filters.category !== 'all')
       chips.push({ key: 'category', label: `Ngành hàng: ${translateCategory(filters.category)}` });
-    if (filters.collaborationFormat && filters.collaborationFormat !== 'all')
-      chips.push({
-        key: 'collaborationFormat',
-        label: `Hình thức: ${translateCollaborationFormat(filters.collaborationFormat as CollaborationFormat)}`,
-      });
-    if (filters.liveOnly) chips.push({ key: 'liveOnly', label: 'Sẵn sàng LIVE bán hàng' });
-    if (filters.maxBookingFeeUsd)
-      chips.push({
-        key: 'maxBookingFeeUsd',
-        label: `Booking ≤ ${formatVnd(Number(filters.maxBookingFeeUsd))}`,
-      });
     if (filters.minFollowers)
-      chips.push({
-        key: 'minFollowers',
-        label: `Follower ≥ ${Number(filters.minFollowers).toLocaleString('vi-VN')}`,
-      });
+      chips.push({ key: 'minFollowers', label: `Follower ≥ ${Number(filters.minFollowers).toLocaleString('vi-VN')}` });
     if (filters.maxFollowers)
-      chips.push({
-        key: 'maxFollowers',
-        label: `Follower ≤ ${Number(filters.maxFollowers).toLocaleString('vi-VN')}`,
-      });
+      chips.push({ key: 'maxFollowers', label: `Follower ≤ ${Number(filters.maxFollowers).toLocaleString('vi-VN')}` });
+    if (filters.minLikes)
+      chips.push({ key: 'minLikes', label: `Lượt thích ≥ ${Number(filters.minLikes).toLocaleString('vi-VN')}` });
     if (filters.minEr) chips.push({ key: 'minEr', label: `ER ≥ ${filters.minEr}%` });
-    if (filters.minGmv)
-      chips.push({ key: 'minGmv', label: `GMV ≥ ${formatVnd(Number(filters.minGmv))}` });
-    if (filters.revenueSource)
-      chips.push({
-        key: 'revenueSource',
-        label: `Nguồn doanh thu: ${translateRevenueSource(filters.revenueSource as RevenueSource)}`,
-      });
-    if (filters.commerceOnly)
-      chips.push({ key: 'commerceOnly', label: 'Chỉ kênh có dữ liệu GMV Shop' });
+    if (filters.maxEr) chips.push({ key: 'maxEr', label: `ER ≤ ${filters.maxEr}%` });
     return chips;
   }, [filters]);
 
   function clearSingleFilter(key: keyof CreatorFiltersPayload) {
     if (key === 'search') setSearchInput('');
-    if (key === 'minGmv') setMinGmvMillionInput('');
-    if (key === 'maxBookingFeeUsd') setMaxBookingMillionInput('');
     updateFilter(key, DEFAULT_FILTERS[key]);
   }
 
@@ -265,11 +160,8 @@ export function DiscoverPage({
     if (!result) return;
     const pageIds = result.items.map((c) => c.id);
     const allSelected = pageIds.length > 0 && pageIds.every((id) => selectedIds.includes(id));
-    if (allSelected) {
-      setSelectedIds((prev) => prev.filter((id) => !pageIds.includes(id)));
-    } else {
-      setSelectedIds((prev) => Array.from(new Set([...prev, ...pageIds])));
-    }
+    if (allSelected) setSelectedIds((prev) => prev.filter((id) => !pageIds.includes(id)));
+    else setSelectedIds((prev) => Array.from(new Set([...prev, ...pageIds])));
   }
 
   async function handleExport(onlySelected: boolean) {
@@ -283,8 +175,7 @@ export function DiscoverPage({
             maxFollowers: filters.maxFollowers ? Number(filters.maxFollowers) : undefined,
             minLikes: filters.minLikes ? Number(filters.minLikes) : undefined,
             minEr: filters.minEr ? Number(filters.minEr) : undefined,
-            minGmv: filters.minGmv ? Number(filters.minGmv) : undefined,
-            maxBookingFeeUsd: filters.maxBookingFeeUsd ? Number(filters.maxBookingFeeUsd) : undefined,
+            maxEr: filters.maxEr ? Number(filters.maxEr) : undefined,
           };
       const blob = await api.exportCreatorsCsv(payload);
       downloadCsvBlob(blob, onlySelected ? 'kol-koc-da-chon.csv' : 'danh-sach-kol-koc.csv');
@@ -303,29 +194,24 @@ export function DiscoverPage({
 
   return (
     <div className="space-y-4">
-      {/* Enterprise Campaign Goal Presets */}
       <div className="bg-white border border-slate-200 rounded-lg p-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-slate-500 mr-1">Mục tiêu chiến dịch:</span>
-        {QUICK_GOAL_PRESETS.map((preset) => {
-          const active = activeGoalId === preset.id;
-          return (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => applyQuickGoal(preset)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                active
-                  ? 'bg-[#0B1628] text-white'
-                  : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
-              }`}
-            >
-              {preset.label}
-            </button>
-          );
-        })}
+        <span className="text-xs font-medium text-slate-500 mr-1">Lọc nhanh:</span>
+        {QUICK_PRESETS.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            onClick={() => applyPreset(preset)}
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              activePresetId === preset.id
+                ? 'bg-[#0B1628] text-white'
+                : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            {preset.label}
+          </button>
+        ))}
       </div>
 
-      {/* Top Search & Action Bar */}
       <div className="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[240px] max-w-md">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -337,25 +223,21 @@ export function DiscoverPage({
             type="search"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Tìm username, tên kênh, TikTok ID hoặc hashtag (#megalive, #skincare)..."
+            placeholder="Tìm username, tên kênh, TikTok ID hoặc hashtag..."
             className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-md text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
           />
         </div>
-
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
             className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
-              showFilters
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+              showFilters ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Bộ lọc{activeFilters.length > 0 ? ` (${activeFilters.length})` : ''}
           </button>
-
           <button
             type="button"
             onClick={() => handleExport(false)}
@@ -368,12 +250,9 @@ export function DiscoverPage({
         </div>
       </div>
 
-      {/* Bulk Action Bar when creators selected */}
       {selectedIds.length > 0 && (
         <div className="bg-[#0B1628] text-white rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span className="font-medium font-mono tabular-nums">
-            Đã chọn {selectedIds.length} KOL/KOC
-          </span>
+          <span className="font-medium font-mono tabular-nums">Đã chọn {selectedIds.length} KOL/KOC</span>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -385,12 +264,7 @@ export function DiscoverPage({
             </button>
             <button
               type="button"
-              onClick={() =>
-                setShortlistTarget({
-                  ids: selectedIds,
-                  label: `${selectedIds.length} KOL/KOC đã chọn`,
-                })
-              }
+              onClick={() => setShortlistTarget({ ids: selectedIds, label: `${selectedIds.length} KOL/KOC đã chọn` })}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-medium transition-colors whitespace-nowrap"
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -404,11 +278,7 @@ export function DiscoverPage({
               <Download className="w-3.5 h-3.5" />
               Xuất mục đã chọn
             </button>
-            <button
-              type="button"
-              onClick={() => setSelectedIds([])}
-              className="text-slate-300 hover:text-white px-2 py-1"
-            >
+            <button type="button" onClick={() => setSelectedIds([])} className="text-slate-300 hover:text-white px-2 py-1">
               Bỏ chọn
             </button>
           </div>
@@ -421,7 +291,6 @@ export function DiscoverPage({
         </div>
       )}
 
-      {/* Active Filter Controls */}
       {activeFilters.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-500">Bộ lọc đang bật:</span>
@@ -436,35 +305,24 @@ export function DiscoverPage({
               <X className="w-3 h-3 text-slate-400" />
             </button>
           ))}
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="text-xs font-medium text-blue-600 hover:text-blue-800 px-1.5 py-1"
-          >
+          <button type="button" onClick={resetFilters} className="text-xs font-medium text-blue-600 hover:text-blue-800 px-1.5 py-1">
             Xóa tất cả
           </button>
         </div>
       )}
 
-      {/* Main Split: Filter Sidebar + Creator Table */}
       <div className="flex flex-col lg:flex-row gap-5 items-start">
         {showFilters && (
           <aside className="w-full lg:w-[244px] shrink-0 bg-white border border-slate-200 rounded-lg p-4 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold text-slate-900">Tiêu chí tuyển chọn KOL/KOC</h2>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="text-xs text-blue-600 hover:text-blue-800 font-medium"
-              >
+              <h2 className="text-xs font-semibold text-slate-900">Bộ lọc nhà sáng tạo</h2>
+              <button type="button" onClick={resetFilters} className="text-xs text-blue-600 hover:text-blue-800 font-medium">
                 Đặt lại
               </button>
             </div>
 
             <div>
-              <label htmlFor="filter-tier" className="block text-xs font-medium text-slate-700 mb-1">
-                Cấp độ KOL/KOC
-              </label>
+              <label htmlFor="filter-tier" className="block text-xs font-medium text-slate-700 mb-1">Cấp độ KOL/KOC</label>
               <select
                 id="filter-tier"
                 value={filters.tier ?? 'all'}
@@ -481,9 +339,7 @@ export function DiscoverPage({
             </div>
 
             <div>
-              <label htmlFor="filter-category" className="block text-xs font-medium text-slate-700 mb-1">
-                Ngành hàng
-              </label>
+              <label htmlFor="filter-category" className="block text-xs font-medium text-slate-700 mb-1">Ngành hàng</label>
               <select
                 id="filter-category"
                 value={filters.category}
@@ -492,44 +348,14 @@ export function DiscoverPage({
               >
                 <option value="all">Tất cả ngành hàng</option>
                 {options.categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {translateCategory(cat)}
-                  </option>
+                  <option key={cat} value={cat}>{translateCategory(cat)}</option>
                 ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-collab-format"
-                className="block text-xs font-medium text-slate-700 mb-1"
-              >
-                Hình thức hợp tác phù hợp
-              </label>
-              <select
-                id="filter-collab-format"
-                value={filters.collaborationFormat ?? 'all'}
-                onChange={(e) =>
-                  updateFilter('collaborationFormat', e.target.value as CollaborationFormat | 'all')
-                }
-                className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
-              >
-                <option value="all">Tất cả hình thức</option>
-                <option value="live_commerce">LIVE bán hàng chủ lực</option>
-                <option value="video_ads">Video quảng cáo & Gắn giỏ</option>
-                <option value="multi_channel">Đa kênh Video + LIVE</option>
-                <option value="brand_seeding">Seeding & Phủ nhận diện</option>
               </select>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label
-                  htmlFor="filter-min-followers"
-                  className="block text-xs font-medium text-slate-700 mb-1"
-                >
-                  Follower từ
-                </label>
+                <label htmlFor="filter-min-followers" className="block text-xs font-medium text-slate-700 mb-1">Follower từ</label>
                 <input
                   id="filter-min-followers"
                   type="number"
@@ -542,12 +368,7 @@ export function DiscoverPage({
                 />
               </div>
               <div>
-                <label
-                  htmlFor="filter-max-followers"
-                  className="block text-xs font-medium text-slate-700 mb-1"
-                >
-                  Follower đến
-                </label>
+                <label htmlFor="filter-max-followers" className="block text-xs font-medium text-slate-700 mb-1">Follower đến</label>
                 <input
                   id="filter-max-followers"
                   type="number"
@@ -561,11 +382,23 @@ export function DiscoverPage({
               </div>
             </div>
 
+            <div>
+              <label htmlFor="filter-min-likes" className="block text-xs font-medium text-slate-700 mb-1">Tổng lượt thích tối thiểu</label>
+              <input
+                id="filter-min-likes"
+                type="number"
+                min={0}
+                step={10000}
+                value={filters.minLikes}
+                onChange={(e) => updateFilter('minLikes', e.target.value)}
+                placeholder="VD: 1000000"
+                className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs font-mono tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label htmlFor="filter-min-er" className="block text-xs font-medium text-slate-700 mb-1">
-                  ER tối thiểu (%)
-                </label>
+                <label htmlFor="filter-min-er" className="block text-xs font-medium text-slate-700 mb-1">ER tối thiểu (%)</label>
                 <input
                   id="filter-min-er"
                   type="number"
@@ -578,93 +411,17 @@ export function DiscoverPage({
                 />
               </div>
               <div>
-                <label
-                  htmlFor="filter-max-booking"
-                  className="block text-xs font-medium text-slate-700 mb-1"
-                >
-                  Booking ≤ (tr ₫)
-                </label>
+                <label htmlFor="filter-max-er" className="block text-xs font-medium text-slate-700 mb-1">ER tối đa (%)</label>
                 <input
-                  id="filter-max-booking"
+                  id="filter-max-er"
                   type="number"
                   min={0}
-                  step={5}
-                  value={maxBookingMillionInput}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setMaxBookingMillionInput(val);
-                    updateFilter('maxBookingFeeUsd', millionVndToUsdString(val));
-                  }}
-                  placeholder="50"
+                  step={0.5}
+                  value={filters.maxEr}
+                  onChange={(e) => updateFilter('maxEr', e.target.value)}
+                  placeholder="Bất kỳ"
                   className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs font-mono tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 space-y-3">
-              <div className="text-xs font-semibold text-slate-800">
-                Hiệu suất bán hàng & LIVE
-              </div>
-
-              <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={Boolean(filters.liveOnly)}
-                  onChange={(e) => updateFilter('liveOnly', e.target.checked)}
-                  className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
-                />
-                <span>Chỉ kênh có hiệu suất LIVE</span>
-              </label>
-
-              <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={Boolean(filters.commerceOnly)}
-                  onChange={(e) => updateFilter('commerceOnly', e.target.checked)}
-                  className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
-                />
-                <span>Chỉ kênh đã có GMV Shop</span>
-              </label>
-
-              <div>
-                <label htmlFor="filter-min-gmv" className="block text-xs font-medium text-slate-700 mb-1">
-                  GMV 30 ngày từ (triệu ₫)
-                </label>
-                <input
-                  id="filter-min-gmv"
-                  type="number"
-                  min={0}
-                  step={100}
-                  value={minGmvMillionInput}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setMinGmvMillionInput(val);
-                    updateFilter('minGmv', millionVndToUsdString(val));
-                  }}
-                  placeholder="500"
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-mono tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="filter-revenue-source"
-                  className="block text-xs font-medium text-slate-700 mb-1"
-                >
-                  Nguồn doanh thu chính
-                </label>
-                <select
-                  id="filter-revenue-source"
-                  value={filters.revenueSource}
-                  onChange={(e) => updateFilter('revenueSource', e.target.value as RevenueSource | '')}
-                  className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
-                >
-                  <option value="">Tất cả nguồn doanh thu</option>
-                  <option value="live">LIVE bán hàng</option>
-                  <option value="video">Video ngắn</option>
-                  <option value="mixed">Kết hợp Video & LIVE</option>
-                  <option value="showcase">Trưng bày hồ sơ</option>
-                </select>
               </div>
             </div>
           </aside>
@@ -673,13 +430,11 @@ export function DiscoverPage({
         <div className="flex-1 min-w-0 w-full">
           <SectionCard
             title={`Danh sách KOL/KOC${result ? ` (${result.total})` : ''}`}
-            subtitle="Phân tầng tự động theo quy mô follower; giá booking & CPM tham khảo tính từ dữ liệu đã xác thực"
+            subtitle="Phân tầng theo quy mô follower; số liệu lấy từ dữ liệu công khai TikTok qua dtk"
             noPadding
             action={
               <div className="flex items-center gap-2 text-xs">
-                <label htmlFor="discover-sort-select" className="text-slate-500 whitespace-nowrap">
-                  Sắp xếp:
-                </label>
+                <label htmlFor="discover-sort-select" className="text-slate-500 whitespace-nowrap">Sắp xếp:</label>
                 <select
                   id="discover-sort-select"
                   value={`${filters.sortBy}:${filters.sortDir}`}
@@ -690,31 +445,26 @@ export function DiscoverPage({
                   className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
                 >
                   <option value="followers:desc">Follower (Cao đến thấp)</option>
-                  <option value="gmv30dUsd:desc">GMV 30 ngày (Cao đến thấp)</option>
+                  <option value="totalLikes:desc">Tổng lượt thích (Cao đến thấp)</option>
                   <option value="aggregateEr:desc">Tỷ lệ tương tác ER (Cao đến thấp)</option>
-                  <option value="estimatedCpmUsd:asc">CPM tham khảo (Thấp đến cao)</option>
                   <option value="averageViews:desc">Lượt xem TB (Cao đến thấp)</option>
+                  <option value="medianViews:desc">Lượt xem trung vị (Cao đến thấp)</option>
                   <option value="followerGrowthRate30d:desc">Tăng trưởng 30 ngày (Cao đến thấp)</option>
+                  <option value="lastUpdatedAt:desc">Cập nhật gần nhất</option>
                 </select>
               </div>
             }
           >
             {error ? (
-              <div className="p-5">
-                <ErrorState message={error} onRetry={fetchCreators} />
-              </div>
+              <div className="p-5"><ErrorState message={error} onRetry={fetchCreators} /></div>
             ) : loading ? (
               <TableSkeleton rows={8} cols={7} />
             ) : !result || result.items.length === 0 ? (
               <EmptyState
                 title="Không tìm thấy KOL/KOC phù hợp"
-                description="Thử mở rộng cấp độ follower, nâng mức ngân sách booking hoặc đặt lại bộ lọc mục tiêu."
+                description="Thử mở rộng khoảng follower hoặc đặt lại bộ lọc."
                 action={
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                    className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700"
-                  >
+                  <button type="button" onClick={resetFilters} className="px-4 py-2 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700">
                     Đặt lại bộ lọc
                   </button>
                 }
@@ -729,63 +479,35 @@ export function DiscoverPage({
                           <input
                             type="checkbox"
                             aria-label="Chọn tất cả KOL/KOC trên trang"
-                            checked={
-                              result.items.length > 0 &&
-                              result.items.every((c) => selectedIds.includes(c.id))
-                            }
+                            checked={result.items.length > 0 && result.items.every((c) => selectedIds.includes(c.id))}
                             onChange={toggleSelectAllPage}
                             className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
                           />
                         </th>
                         <th className="py-2.5 px-2.5 whitespace-nowrap">Nhà sáng tạo / Cấp độ</th>
                         <th className="py-2.5 px-2.5 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => handleSort('followers')}
-                            className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
-                          >
-                            Follower
-                            <ArrowUpDown className="w-3 h-3" />
+                          <button type="button" onClick={() => handleSort('followers')} className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap">
+                            Follower <ArrowUpDown className="w-3 h-3" />
                           </button>
                         </th>
                         <th className="py-2.5 px-2.5 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => handleSort('averageViews')}
-                            className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
-                          >
-                            View TB
-                            <ArrowUpDown className="w-3 h-3" />
+                          <button type="button" onClick={() => handleSort('averageViews')} className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap">
+                            View TB <ArrowUpDown className="w-3 h-3" />
                           </button>
                         </th>
                         <th className="py-2.5 px-2.5 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => handleSort('aggregateEr')}
-                            className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
-                          >
-                            ER tổng
-                            <ArrowUpDown className="w-3 h-3" />
+                          <button type="button" onClick={() => handleSort('aggregateEr')} className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap">
+                            ER tổng <ArrowUpDown className="w-3 h-3" />
                           </button>
                         </th>
                         <th className="py-2.5 px-2.5 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => handleSort('gmv30dUsd')}
-                            className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
-                          >
-                            GMV 30 ngày
-                            <ArrowUpDown className="w-3 h-3" />
+                          <button type="button" onClick={() => handleSort('followerGrowthRate30d')} className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap">
+                            Tăng 30 ngày <ArrowUpDown className="w-3 h-3" />
                           </button>
                         </th>
                         <th className="py-2.5 px-2.5 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => handleSort('estimatedCpmUsd')}
-                            className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap"
-                          >
-                            Booking / CPM
-                            <ArrowUpDown className="w-3 h-3" />
+                          <button type="button" onClick={() => handleSort('lastUpdatedAt')} className="inline-flex items-center gap-1 hover:text-slate-900 whitespace-nowrap">
+                            Cập nhật <ArrowUpDown className="w-3 h-3" />
                           </button>
                         </th>
                         <th className="py-2.5 pl-2 pr-4 text-right whitespace-nowrap">Thao tác</th>
@@ -795,12 +517,7 @@ export function DiscoverPage({
                       {result.items.map((creator) => {
                         const isChecked = selectedIds.includes(creator.id);
                         return (
-                          <tr
-                            key={creator.id}
-                            className={`transition-colors ${
-                              isChecked ? 'bg-blue-50/50' : 'hover:bg-slate-50/80'
-                            }`}
-                          >
+                          <tr key={creator.id} className={`transition-colors ${isChecked ? 'bg-blue-50/50' : 'hover:bg-slate-50/80'}`}>
                             <td className="py-2.5 pl-4 pr-1.5">
                               <input
                                 type="checkbox"
@@ -810,25 +527,13 @@ export function DiscoverPage({
                                 className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
                               />
                             </td>
-                            <td className="py-2.5 px-2.5 max-w-[250px]">
-                              <button
-                                type="button"
-                                onClick={() => onSelectCreator(creator.id)}
-                                className="flex items-center gap-2.5 text-left group focus-visible:outline-none min-w-0"
-                              >
-                                <CreatorAvatar
-                                  src={creator.avatarUrl}
-                                  name={creator.displayName}
-                                  size="sm"
-                                />
+                            <td className="py-2.5 px-2.5 max-w-[260px]">
+                              <button type="button" onClick={() => onSelectCreator(creator.id)} className="flex items-center gap-2.5 text-left group focus-visible:outline-none min-w-0">
+                                <CreatorAvatar src={creator.avatarUrl} name={creator.displayName} size="sm" />
                                 <div className="min-w-0">
-                                  <div className="text-xs font-semibold text-slate-900 group-hover:text-blue-600 truncate">
-                                    {creator.displayName}
-                                  </div>
+                                  <div className="text-xs font-semibold text-slate-900 group-hover:text-blue-600 truncate">{creator.displayName}</div>
                                   <div className="text-[11px] text-slate-500 truncate">
-                                    <span className="font-medium text-slate-700">
-                                      {translateTier(creator.computed.tier)}
-                                    </span>
+                                    <span className="font-medium text-slate-700">{translateTier(creator.computed.tier)}</span>
                                     {' · '}
                                     {translateCategory(creator.mainCategory)}
                                   </div>
@@ -837,64 +542,33 @@ export function DiscoverPage({
                             </td>
                             <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-xs text-slate-900 whitespace-nowrap">
                               <div className="font-medium">{formatCompactNumber(creator.followers)}</div>
-                              <div className="text-[11px] text-slate-400 font-sans">
-                                {creator.computed.liveReady ? 'Có LIVE' : 'Chuyên Video'}
-                              </div>
+                              <div className="text-[11px] text-slate-400 font-sans">{formatCompactNumber(creator.totalLikes)} thích</div>
                             </td>
                             <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-xs text-slate-800 whitespace-nowrap">
                               {formatCompactNumber(creator.computed.averageViews)}
                             </td>
                             <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-xs whitespace-nowrap">
-                              <span
-                                className={
-                                  creator.computed.aggregateEr !== null
-                                    ? 'text-slate-900 font-medium'
-                                    : 'text-slate-400'
-                                }
-                              >
+                              <span className={creator.computed.aggregateEr !== null ? 'text-slate-900 font-medium' : 'text-slate-400'}>
                                 {formatPercent(creator.computed.aggregateEr)}
                               </span>
                             </td>
                             <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-xs whitespace-nowrap">
-                              {creator.commerce.gmv30dUsd !== null ? (
-                                <div>
-                                  <div className="text-slate-900 font-medium">
-                                    {formatVnd(creator.commerce.gmv30dUsd)}
-                                  </div>
-                                  <div className="text-[11px] text-slate-500 font-sans">
-                                    {translateRevenueSource(creator.commerce.primaryRevenueSource)}
-                                  </div>
-                                </div>
+                              {creator.computed.followerGrowthRate30d !== null ? (
+                                <span className="text-emerald-700 font-medium">
+                                  {formatPercent(creator.computed.followerGrowthRate30d, true)}
+                                </span>
                               ) : (
-                                <span className="text-[11px] text-slate-400 font-sans">Chưa thu thập</span>
+                                <span className="text-[11px] text-slate-400 font-sans">Chưa đủ lịch sử</span>
                               )}
                             </td>
-                            <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-xs whitespace-nowrap">
-                              {creator.commerce.referenceBookingRateUsd ? (
-                                <div>
-                                  <div className="text-slate-900 font-medium">
-                                    {formatVnd(creator.commerce.referenceBookingRateUsd.amount)}
-                                  </div>
-                                  <div className="text-[11px] text-slate-500">
-                                    {creator.computed.estimatedCpmUsd !== null
-                                      ? `CPM ${formatVnd(creator.computed.estimatedCpmUsd, false)}`
-                                      : 'CPM —'}
-                                  </div>
-                                </div>
-                              ) : (
-                                <span className="text-[11px] text-slate-400 font-sans">Chưa có báo giá</span>
-                              )}
+                            <td className="py-2.5 px-2.5 text-right font-mono tabular-nums text-[11px] text-slate-500 whitespace-nowrap">
+                              {formatShortDate(creator.provenance.lastUpdatedAt)}
                             </td>
                             <td className="py-2.5 pl-2 pr-4 text-right whitespace-nowrap">
                               <div className="inline-flex items-center gap-1">
                                 <button
                                   type="button"
-                                  onClick={() =>
-                                    setShortlistTarget({
-                                      ids: [creator.id],
-                                      label: `${creator.displayName} (@${creator.username})`,
-                                    })
-                                  }
+                                  onClick={() => setShortlistTarget({ ids: [creator.id], label: `${creator.displayName} (@${creator.username})` })}
                                   aria-label={`Lưu ${creator.displayName} vào danh sách`}
                                   className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
                                 >
@@ -915,7 +589,6 @@ export function DiscoverPage({
                     </tbody>
                   </table>
                 </div>
-
                 <PaginationBar
                   page={result.page}
                   totalPages={result.totalPages}

@@ -19,12 +19,7 @@ test('parseUrlToRoute resolves all primary and secondary paths accurately', () =
     openNewCampaign: false,
   });
   assert.deepEqual(parseUrlToRoute('/products'), {
-    key: 'products',
-    creatorId: null,
-    openNewCampaign: false,
-  });
-  assert.deepEqual(parseUrlToRoute('/brands'), {
-    key: 'brands',
+    key: 'analytics',
     creatorId: null,
     openNewCampaign: false,
   });

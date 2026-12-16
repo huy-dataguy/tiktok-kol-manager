@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Download, GitCompare, Plus, Trash2 } from 'lucide-react';
 import { api, type EnrichedShortlist } from '../lib/api';
 import { translateCategory, translateTier } from '../lib/i18n';
-import { formatCompactNumber, formatPercent, formatShortDate, formatVnd } from '../lib/metrics';
+import { formatCompactNumber, formatPercent, formatShortDate } from '../lib/metrics';
 import {
   CreatorAvatar,
   downloadCsvBlob,
@@ -307,9 +307,7 @@ export function ShortlistsPage({ onSelectCreator, onCompareCreators }: Shortlist
                                   </span>
                                   {' · '}@{creator.username} · {formatCompactNumber(creator.followers)} follower ·{' '}
                                   {formatPercent(creator.computed.aggregateEr)} ER ·{' '}
-                                  {creator.commerce.gmv30dUsd !== null
-                                    ? `${formatVnd(creator.commerce.gmv30dUsd)} GMV`
-                                    : 'Chưa thu thập GMV'}
+                                  {formatCompactNumber(creator.computed.averageViews)} view TB
                                 </div>
                               </div>
                             </button>

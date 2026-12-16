@@ -106,7 +106,7 @@ export function DataManagementPage() {
         bio,
       });
       setNotice(
-        `Đã nhập hồ sơ @${created.username} vào hệ thống. Các trường thương mại và nhân khẩu học được giữ nguyên trạng thái Chưa thu thập.`
+        `Đã nhập hồ sơ @${created.username} vào hệ thống.`
       );
       setUsername('');
       setDisplayName('');
@@ -136,8 +136,8 @@ export function DataManagementPage() {
 
       {/* Capability Audit Matrix */}
       <SectionCard
-        title="Bảng kiểm toán năng lực & độ phủ dữ liệu"
-        subtitle="Đánh giá thời gian thực mức độ đáp ứng dữ liệu của từng mô-đun trên nền tảng"
+        title="Bảng kiểm toán dữ liệu thu thập được"
+        subtitle="Các nhóm dữ liệu công khai TikTok đã thu thập qua dtk và mức độ bao phủ"
         noPadding
       >
         {loading ? (
@@ -223,7 +223,7 @@ export function DataManagementPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <SectionCard
           title="Ghi nhận bản ghi lịch sử hồ sơ"
-          subtitle="Lưu thêm mốc dữ liệu theo thời gian mà không ghi đè các bản ghi trước đó"
+          subtitle="Lưu thêm mốc follower & lượt thích theo thời gian"
         >
           <form onSubmit={handleRecordSnapshot} className="space-y-3.5 text-xs">
             <div>
@@ -298,7 +298,7 @@ export function DataManagementPage() {
 
         <SectionCard
           title="Nhập hồ sơ nhà sáng tạo mới"
-          subtitle="Thêm hồ sơ mới thu thập; các trường thương mại & nhân khẩu học chưa có sẽ để rỗng"
+          subtitle="Thêm hồ sơ mới với các thông tin công khai: username, tên hiển thị, ngành hàng, follower, lượt thích"
         >
           <form onSubmit={handleIngestCreator} className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-3">

@@ -1275,11 +1275,6 @@ export class CreatorPulseService {
       'Median Video ER (%)',
       '30D Follower Growth',
       '30D Growth Rate (%)',
-      'Commerce Status',
-      '30D GMV (USD)',
-      '30D Items Sold',
-      'Overall GPM (USD)',
-      'Primary Revenue Source',
       'Last Updated',
     ];
     const rows = selected.map((c) => [
@@ -1296,11 +1291,6 @@ export class CreatorPulseService {
       c.computed.medianVideoEr ?? 'Unavailable',
       c.computed.followerGrowth30d ?? 'Unavailable',
       c.computed.followerGrowthRate30d ?? 'Unavailable',
-      c.commerce.availability,
-      c.commerce.gmv30dUsd ?? 'Unavailable',
-      c.commerce.itemsSold30d ?? 'Unavailable',
-      c.commerce.overallGpmUsd ?? 'Unavailable',
-      c.commerce.primaryRevenueSource ?? 'Unavailable',
       c.provenance.lastUpdatedAt,
     ]);
     return [headers, ...rows].map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
@@ -1574,77 +1564,46 @@ export class CreatorPulseService {
     const { items } = await this.loadSummaries(true);
     const overview = await this.getOverview();
     const total = Math.max(1, items.length);
-    const commerceCount = items.filter((c) => c.commerce.availability === 'available').length;
-    const demoCount = items.filter((c) => c.audience.availability === 'available').length;
-    const bookingCount = items.filter((c) => c.commerce.referenceBookingRateUsd !== null).length;
+    const videoCount = items.filter((c) => c.computed.collectedVideoCount > 0).length;
     const historyCount = items.filter((c) => c.computed.snapshotCount >= 2).length;
     const realCount = items.filter((c) => c.provenance.sourcePlatform === 'tiktok').length;
-    const videoCount = items.filter((c) => c.computed.collectedVideoCount > 0).length;
     const pct = (count: number) => Math.round((count / total) * 100);
 
     const capabilities: CapabilityAuditItem[] = [
       {
-        feature: 'Hồ sơ & danh mục khám phá nhà sáng tạo',
+        feature: 'Hồ sơ nhà sáng tạo (TikTok công khai)',
         status: 'available',
         coveragePct: 100,
-        backingSource: 'dtk archived_authors + hồ sơ nhập tay/mẫu',
-        notes: 'dtk crawl được uid, handle, nickname, bio, avatar, verified, follower, following, số bài và tổng lượt thích.',
+        backingSource: 'dtk archived_authors + hồ sơ nhập tay',
+        notes: 'uid, handle, nickname, bio, avatar, verified, follower, following, tổng video, tổng lượt thích.',
       },
       {
-        feature: 'Phân tích hiệu suất video & tương tác',
+        feature: 'Danh mục & phân tầng KOL/KOC',
+        status: 'available',
+        coveragePct: 100,
+        backingSource: 'Ngành hàng gắn khi import + phân tầng tính từ follower',
+        notes: 'Phân tầng Mega/Macro/Mid/Micro/Nano tính trực tiếp từ follower; ngành hàng lưu theo hồ sơ.',
+      },
+      {
+        feature: 'Video & chỉ số tương tác',
         status: videoCount === total ? 'available' : 'partial',
         coveragePct: pct(videoCount),
         backingSource: 'dtk archived_contents + content_snapshots (views/likes/comments/shares/saves)',
-        notes: 'ER video, ER trung bình/trung vị và ER tổng hợp được tính từ dữ liệu thật; thiếu chỉ số nào sẽ trả null thay vì 0.',
+        notes: 'ER video, ER trung bình/trung vị và ER tổng hợp được tính từ dữ liệu công khai; thiếu chỉ số sẽ trả null thay vì 0.',
       },
       {
-        feature: 'Lịch sử tăng trưởng Follower theo mốc thời gian',
+        feature: 'Lịch sử Follower & tăng trưởng theo thời gian',
         status: historyCount === total ? 'available' : 'partial',
         coveragePct: pct(historyCount),
-        backingSource: 'kol_snapshot_daily (lịch sử crawl dtk + dữ liệu mẫu 6 tháng)',
+        backingSource: 'kol_snapshot_daily (lịch sử crawl dtk + dữ liệu mẫu)',
         notes: 'Kênh có dưới 2 bản ghi sẽ báo "Chưa đủ lịch sử" thay vì hiển thị tăng trưởng 0%.',
       },
       {
-        feature: 'Dữ liệu crawl thật từ dtk (profile + video + snapshots)',
+        feature: 'Nguồn dữ liệu crawl thật từ dtk',
         status: realCount > 0 ? 'available' : 'requires_collection',
         coveragePct: pct(realCount),
         backingSource: 'dtk archived_authors / archived_contents / content_snapshots',
-        notes: `${realCount} kênh có nguồn Tiktok thật từ dtk; phần còn lại là bộ dữ liệu mẫu beauty phục vụ demo.`,
-      },
-      {
-        feature: 'Thương mại TikTok Shop (GMV, GPM, Lượt bán)',
-        status: commerceCount > 0 ? 'partial' : 'requires_collection',
-        coveragePct: pct(commerceCount),
-        backingSource: 'Fixture thương mại nhập tay (dtk KHÔNG crawl được GMV/GPM/Shop)',
-        notes: 'Chỉ kênh có dữ liệu thương mại nhập tay mới hiển thị GMV; kênh chỉ crawl từ dtk sẽ hiển thị "Chưa thu thập", không suy đoán.',
-      },
-      {
-        feature: 'Nhân khẩu học khán giả (Độ tuổi & Giới tính)',
-        status: demoCount > 0 ? 'partial' : 'requires_collection',
-        coveragePct: pct(demoCount),
-        backingSource: 'Fixture nhân khẩu học nhập tay (dtk KHÔNG crawl được)',
-        notes: 'TikTok không trả demographics qua web công khai; chỉ hiển thị khi có nguồn ủy quyền/nhập tay.',
-      },
-      {
-        feature: 'Bảng giá booking tham khảo',
-        status: bookingCount > 0 ? 'partial' : 'requires_collection',
-        coveragePct: pct(bookingCount),
-        backingSource: 'Báo giá xác thực nhập tay (MCN/brand)',
-        notes: 'Chỉ hiển thị khi có nguồn xác thực rõ ràng; không tự ước lượng bằng thuật toán.',
-      },
-      {
-        feature: 'Sản phẩm / cửa hàng / hoa hồng TikTok Shop',
-        status: 'partial',
-        coveragePct: pct(items.filter((c) => c.computed.promotedProductCount > 0).length),
-        backingSource: 'Fixture sản phẩm/cửa hàng nhập tay (dtk KHÔNG crawl được catalogue Shop)',
-        notes: 'Danh mục sản phẩm & cửa hàng là dữ liệu mẫu; không lấy được từ TikTok web công khai.',
-      },
-      {
-        feature: 'Thanh toán & ký hợp đồng booking tự động',
-        status: 'unsupported',
-        coveragePct: null,
-        backingSource: 'Chưa tích hợp trong hệ thống thu thập',
-        notes: 'Khu vực Chiến dịch phục vụ lập kế hoạch & theo dõi tiến độ; chưa hỗ trợ thanh toán trực tuyến.',
+        notes: `${realCount} kênh có nguồn TikTok thật từ dtk; phần còn lại là dữ liệu mẫu phục vụ demo.`,
       },
     ];
 
@@ -1741,8 +1700,9 @@ export class CreatorPulseService {
 
   async queryAssistant(question: string, history: Array<{ role: string; content: string }>) {
     const { items } = await this.loadSummaries();
-    const products = (await this.getAnalyticsProducts({})).products;
     const q = question.toLowerCase();
+    const lines: string[] = [];
+    const tierName = (tier: CreatorTier) => TIER_LABELS_VI[tier];
 
     const mentioned = new Set<string>();
     const handleRegex = /@([a-z0-9._]+)/gi;
@@ -1751,24 +1711,15 @@ export class CreatorPulseService {
       mentioned.add(match[1].toLowerCase());
     }
     const matchedCreators = items.filter(
-      (c) =>
-        mentioned.has(c.username.toLowerCase()) ||
-        (c.displayName.length >= 3 && q.includes(c.displayName.toLowerCase())),
+      (c) => mentioned.has(c.username.toLowerCase()) || (c.displayName.length >= 3 && q.includes(c.displayName.toLowerCase())),
     );
 
-    const lines: string[] = [];
-    const tierName = (tier: CreatorTier) => TIER_LABELS_VI[tier];
     const describe = (c: CreatorComputedSummary) => {
-      const gmv =
-        c.commerce.gmv30dUsd !== null ? formatVnd(c.commerce.gmv30dUsd) : 'Chưa thu thập';
-      const booking = c.commerce.referenceBookingRateUsd
-        ? formatVnd(c.commerce.referenceBookingRateUsd.amount)
-        : 'Chưa có';
       const growth =
         c.computed.followerGrowthRate30d !== null
           ? formatPercent(c.computed.followerGrowthRate30d, true)
           : 'Chưa đủ lịch sử';
-      return `- @${c.username} (${c.displayName}) — ${tierName(c.computed.tier)} · ${c.mainCategory} · ${formatCompactNumber(c.followers)} follower · ER tổng hợp ${formatPercent(c.computed.aggregateEr)} · view TB ${formatCompactNumber(c.computed.averageViews)} · tăng trưởng 30d ${growth} · GMV 30d ${gmv} · giá booking ${booking} · ${c.computed.collectedVideoCount} video · nguồn ${c.provenance.sourcePlatform}`;
+      return `- @${c.username} (${c.displayName}) — ${tierName(c.computed.tier)} · ${c.mainCategory} · ${formatCompactNumber(c.followers)} follower · ${formatCompactNumber(c.totalLikes)} lượt thích · ER tổng hợp ${formatPercent(c.computed.aggregateEr)} · view TB ${formatCompactNumber(c.computed.averageViews)} · view trung vị ${formatCompactNumber(c.computed.medianViews)} · tăng trưởng 30d ${growth} · ${c.computed.collectedVideoCount} video đã thu thập`;
     };
 
     if (matchedCreators.length > 0) {
@@ -1777,67 +1728,39 @@ export class CreatorPulseService {
       if (matchedCreators.length > 1) {
         const withEr = matchedCreators.filter((c) => c.computed.aggregateEr !== null);
         if (withEr.length > 0) {
-          const bestEr = [...withEr].sort(
-            (a, b) => (b.computed.aggregateEr ?? 0) - (a.computed.aggregateEr ?? 0),
-          )[0];
+          const bestEr = [...withEr].sort((a, b) => (b.computed.aggregateEr ?? 0) - (a.computed.aggregateEr ?? 0))[0];
           const highestFollowers = [...matchedCreators].sort((a, b) => b.followers - a.followers)[0];
           lines.push(
-            `So sánh nhanh: @${highestFollowers.username} dẫn đầu về quy mô follower; @${bestEr.username} có ER tổng hợp cao nhất (${formatPercent(bestEr.computed.aggregateEr)}).`,
+            `So sánh nhanh: @${highestFollowers.username} dẫn đầu về follower; @${bestEr.username} có ER tổng hợp cao nhất (${formatPercent(bestEr.computed.aggregateEr)}).`,
           );
         }
       }
-      lines.push(
-        'Lưu ý minh bạch: các chỉ số GMV/GPM/booking/nhân khẩu học chỉ có ở kênh được nhập dữ liệu thương mại; kênh chỉ crawl từ dtk sẽ hiển thị "Chưa thu thập".',
-      );
-    } else if (/(gmv|doanh thu|bán hàng|live|shop|gpm|booking|giá)/.test(q)) {
-      const commerce = items
-        .filter((c) => c.commerce.gmv30dUsd !== null)
-        .sort((a, b) => (b.commerce.gmv30dUsd ?? 0) - (a.commerce.gmv30dUsd ?? 0));
-      lines.push('Top nhà sáng tạo theo GMV 30 ngày (chỉ tính các kênh có dữ liệu thương mại):');
-      for (const c of commerce.slice(0, 6)) lines.push(describe(c));
-      if (/(live)/.test(q)) {
-        const live = commerce.filter((c) => c.computed.liveReady).slice(0, 5);
-        lines.push('', 'Nhóm sẵn sàng LIVE bán hàng:');
-        for (const c of live) lines.push(describe(c));
-      }
-      lines.push(
-        '',
-        'Nguồn dữ liệu: GMV/GPM/giá booking là fixture thương mại nhập tay (dtk không crawl được các trường này từ TikTok web công khai).',
-      );
+      lines.push('Các chỉ số trên được tính từ hồ sơ, video và lịch sử follower đã thu thập qua dtk.');
     } else if (/(er|tương tác|engagement|view)/.test(q)) {
       const ranked = items
         .filter((c) => c.computed.aggregateEr !== null)
         .sort((a, b) => (b.computed.aggregateEr ?? 0) - (a.computed.aggregateEr ?? 0));
       lines.push('Top nhà sáng tạo theo ER tổng hợp (tổng tương tác / tổng lượt xem của video đã thu thập):');
-      for (const c of ranked.slice(0, 6)) lines.push(describe(c));
+      for (const c of ranked.slice(0, 8)) lines.push(describe(c));
     } else if (/(follower|tăng trưởng|growth|phát triển)/.test(q)) {
       const ranked = items
         .filter((c) => c.computed.followerGrowthRate30d !== null)
-        .sort(
-          (a, b) =>
-            (b.computed.followerGrowthRate30d ?? -999) - (a.computed.followerGrowthRate30d ?? -999),
-        );
+        .sort((a, b) => (b.computed.followerGrowthRate30d ?? -999) - (a.computed.followerGrowthRate30d ?? -999));
       lines.push('Top nhà sáng tạo tăng trưởng follower 30 ngày nhanh nhất:');
-      for (const c of ranked.slice(0, 6)) lines.push(describe(c));
-    } else if (/(sản phẩm|product|hoa hồng|thương hiệu|brand|cửa hàng|store)/.test(q)) {
-      lines.push('Top sản phẩm theo sản lượng bán 30 ngày (dữ liệu mẫu thương mại):');
-      for (const p of products.slice(0, 8)) {
-        lines.push(
-          `- ${p.name} (${p.brandName}) — ${formatVnd(p.priceUsd)} · bán 30d ${formatCompactNumber(p.salesVolume30d)} · hoa hồng ${p.commissionRatePct ?? 0}% · ${p.storeName} · ${p.videoCount} video · ${p.associatedCreators.length} nhà sáng tạo`,
-        );
-      }
-      lines.push('Danh mục sản phẩm/cửa hàng là dữ liệu mẫu nhập tay; dtk không crawl được TikTok Shop catalogue.');
-    } else if (/(seeding|koc|nano|micro|kế hoạch|đa tầng|chiến dịch)/.test(q)) {
+      for (const c of ranked.slice(0, 8)) lines.push(describe(c));
+    } else if (/(seeding|koc|nano|micro|mid|kế hoạch|chiến dịch|đội hình)/.test(q)) {
       const kocs = items
         .filter((c) => ['nano', 'micro', 'mid'].includes(c.computed.tier))
         .sort((a, b) => (b.computed.aggregateEr ?? 0) - (a.computed.aggregateEr ?? 0));
-      lines.push('Gợi ý đội hình KOC seeding từ dữ liệu hiện có (ưu tiên ER cao, tier Nano/Micro/Mid):');
-      for (const c of kocs.slice(0, 6)) lines.push(describe(c));
-      const byTier = TIER_ORDER.map((tier) => {
-        const count = items.filter((c) => c.computed.tier === tier).length;
-        return `${TIER_LABELS_VI[tier]}: ${count}`;
-      });
+      lines.push('Gợi ý đội hình KOC seeding theo ER cao (tier Nano/Micro/Mid):');
+      for (const c of kocs.slice(0, 8)) lines.push(describe(c));
+      const byTier = TIER_ORDER.map((tier) => `${TIER_LABELS_VI[tier]}: ${items.filter((c) => c.computed.tier === tier).length}`);
       lines.push('', `Phân bổ hiện tại theo cấp độ — ${byTier.join(' · ')}.`);
+    } else if (/(gmv|gpm|doanh thu|booking|nhân khẩu|audience|giới tính|độ tuổi|shop|sản phẩm|product)/.test(q)) {
+      lines.push(
+        'Trang phân tích hiện chỉ hiển thị dữ liệu công khai TikTok đã thu thập qua dtk: hồ sơ, video, lượt xem, lượt thích, bình luận, chia sẻ, ER và lịch sử tăng trưởng follower.',
+      );
+      lines.push('Bạn có thể hỏi về top ER, tăng trưởng follower, so sánh các kênh hoặc gợi ý đội hình theo cấp độ KOL/KOC.');
     } else {
       const overview = await this.getOverview();
       const topFollowers = [...items].sort((a, b) => b.followers - a.followers).slice(0, 3);
@@ -1846,7 +1769,7 @@ export class CreatorPulseService {
         .sort((a, b) => (b.computed.aggregateEr ?? 0) - (a.computed.aggregateEr ?? 0))
         .slice(0, 3);
       lines.push(
-        `Tổng quan tập dữ liệu: ${overview.totals.creators} nhà sáng tạo · ${overview.totals.videos} video · ${overview.totals.snapshots} bản ghi lịch sử · ${overview.totals.products} sản phẩm / ${overview.totals.stores} cửa hàng.`,
+        `Tổng quan dữ liệu: ${overview.totals.creators} nhà sáng tạo · ${overview.totals.videos} video · ${overview.totals.snapshots} bản ghi lịch sử.`,
         `Kênh crawl thật từ dtk: ${items.filter((c) => c.provenance.sourcePlatform === 'tiktok').length}; kênh dữ liệu mẫu/nhập tay: ${items.filter((c) => c.provenance.sourcePlatform !== 'tiktok').length}.`,
         '',
         'Top follower:',
@@ -1855,13 +1778,12 @@ export class CreatorPulseService {
         'Top ER tổng hợp:',
         ...topEr.map(describe),
         '',
-        'Bạn có thể hỏi cụ thể hơn: so sánh các @username, top GMV/LIVE, top ER, tăng trưởng follower, sản phẩm bán chạy hoặc gợi ý đội hình seeding KOC.',
-        'Minh bạch dữ liệu: dtk crawl được hồ sơ, video, lượt xem/thích/bình luận/chia sẻ và lịch sử snapshot; không crawl được GMV/GPM Shop, nhân khẩu học, catalogue sản phẩm/cửa hàng hay giá booking (các trường này là dữ liệu mẫu nhập tay hoặc để trống).',
+        'Bạn có thể hỏi: so sánh các @username, top ER, tăng trưởng follower, hoặc gợi ý đội hình seeding KOC theo cấp độ.',
       );
     }
 
     if (history.length > 0) {
-      // No external LLM call — answers stay strictly grounded in collected rows.
+      // Local grounded answer only; no external LLM call.
     }
     return { answer: lines.join('\n'), model: 'creatorpulse-local-analyst' };
   }

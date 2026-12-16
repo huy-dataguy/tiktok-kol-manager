@@ -9,10 +9,10 @@ interface ChatTurn {
 }
 
 const SUGGESTED_PROMPTS = [
-  'Đề xuất kế hoạch kết hợp 1 Mega KOL LIVE bán hàng + 2 Micro/Nano KOC seeding cho chiến dịch Mỹ phẩm từ dữ liệu hiện có (kèm báo giá VNĐ).',
-  'Những KOL/KOC ngành Ẩm thực & Bếp núc nào có hiệu suất LIVE bán hàng và GMV 30 ngày cao nhất?',
-  'So sánh hiệu quả chi phí (CPM tham khảo & ER) giữa @hamy.beautylab, @linh.skincare, @ngocanh.reviewda và @quynhnhu.skin.',
-  'Những kênh nào có ER cao nhưng chưa thu thập dữ liệu thương mại TikTok Shop hoặc báo giá booking?',
+  'Top 10 nhà sáng tạo có tỷ lệ tương tác ER tổng hợp cao nhất hiện tại?',
+  'Những kênh nào đang tăng trưởng follower 30 ngày nhanh nhất?',
+  'Gợi ý đội hình KOC tier Nano/Micro/Mid theo ER để làm seeding?',
+  'So sánh @hamy.beautylab và @linh.skincare theo follower, ER và lượt xem trung bình.',
 ];
 
 export function AssistantPage() {
@@ -32,17 +32,10 @@ export function AssistantPage() {
     setLoading(true);
 
     try {
-      const res = await api.queryAssistant({
-        question: trimmed,
-        history: messages,
-      });
+      const res = await api.queryAssistant({ question: trimmed, history: messages });
       setMessages([...nextHistory, { role: 'assistant', content: res.answer }]);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Hiện không thể kết nối tới trợ lý AI. Vui lòng thử lại.'
-      );
+      setError(err instanceof Error ? err.message : 'Hiện không thể kết nối tới trợ lý phân tích. Vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
@@ -52,8 +45,8 @@ export function AssistantPage() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div className="lg:col-span-8">
         <SectionCard
-          title="Trợ lý nghiên cứu AI"
-          subtitle="Đặt câu hỏi bằng ngôn ngữ tự nhiên trên dữ liệu nhà sáng tạo, video, sản phẩm và lịch sử đã thu thập"
+          title="Trợ lý phân tích dữ liệu"
+          subtitle="Hỏi đáp dựa trên hồ sơ, video, lượt xem, tương tác và lịch sử tăng trưởng đã thu thập từ TikTok"
           action={
             messages.length > 0 ? (
               <button
@@ -73,11 +66,9 @@ export function AssistantPage() {
           <div className="min-h-[380px] max-h-[540px] overflow-y-auto space-y-4 pr-1">
             {messages.length === 0 ? (
               <div className="py-10 text-center max-w-md mx-auto space-y-2">
-                <h3 className="text-sm font-semibold text-slate-900">
-                  Hỏi đáp dựa trên dữ liệu nhà sáng tạo thực tế
-                </h3>
+                <h3 className="text-sm font-semibold text-slate-900">Hỏi đáp dựa trên dữ liệu đã thu thập</h3>
                 <p className="text-xs text-slate-500 leading-relaxed">
-                  Mọi câu trả lời đều bám sát bản ghi đã thu thập trong hệ thống. Các trường thương mại hoặc nhân khẩu học chưa thu thập sẽ được thông báo minh bạch thay vì suy đoán.
+                  Câu trả lời bám sát follower, lượt xem, lượt thích, bình luận, chia sẻ, ER và lịch sử tăng trưởng của các kênh.
                 </p>
               </div>
             ) : (
@@ -90,35 +81,23 @@ export function AssistantPage() {
                       : 'bg-slate-50 border border-slate-200 text-slate-800 mr-4'
                   }`}
                 >
-                  <div
-                    className={`text-[11px] font-medium mb-1 ${
-                      turn.role === 'user' ? 'text-slate-300' : 'text-slate-500'
-                    }`}
-                  >
+                  <div className={`text-[11px] font-medium mb-1 ${turn.role === 'user' ? 'text-slate-300' : 'text-slate-500'}`}>
                     {turn.role === 'user' ? 'Bạn' : 'Chuyên viên phân tích CreatorPulse'}
                   </div>
-                  <div className="whitespace-pre-wrap text-xs sm:text-sm leading-relaxed">
-                    {turn.content}
-                  </div>
+                  <div className="whitespace-pre-wrap text-xs sm:text-sm leading-relaxed">{turn.content}</div>
                 </div>
               ))
             )}
-
             {loading && (
               <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 mr-4">
-                <div className="text-[11px] font-medium text-slate-500 mb-1">
-                  Chuyên viên phân tích CreatorPulse
-                </div>
+                <div className="text-[11px] font-medium text-slate-500 mb-1">Chuyên viên phân tích CreatorPulse</div>
                 <p className="text-xs text-slate-500">Đang phân tích dữ liệu đã thu thập...</p>
               </div>
             )}
           </div>
 
           {error && (
-            <div
-              role="alert"
-              className="mt-4 bg-red-50 border border-red-200 text-red-800 rounded-md px-3.5 py-2.5 text-xs"
-            >
+            <div role="alert" className="mt-4 bg-red-50 border border-red-200 text-red-800 rounded-md px-3.5 py-2.5 text-xs">
               {error}
             </div>
           )}
@@ -130,15 +109,13 @@ export function AssistantPage() {
             }}
             className="mt-4 pt-4 border-t border-slate-200 flex items-center gap-2"
           >
-            <label htmlFor="assistant-question-input" className="sr-only">
-              Đặt câu hỏi về tập dữ liệu nhà sáng tạo TikTok
-            </label>
+            <label htmlFor="assistant-question-input" className="sr-only">Đặt câu hỏi về tập dữ liệu nhà sáng tạo TikTok</label>
             <input
               id="assistant-question-input"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Hỏi về top nhà sáng tạo, tỷ lệ tương tác ER, doanh thu GMV hoặc hoa hồng sản phẩm..."
+              placeholder="Hỏi về top nhà sáng tạo, ER, lượt xem, tăng trưởng follower..."
               className="flex-1 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
             />
             <button
@@ -154,10 +131,7 @@ export function AssistantPage() {
       </div>
 
       <div className="lg:col-span-4 space-y-5">
-        <SectionCard
-          title="Gợi ý câu hỏi phân tích"
-          subtitle="Nhấn vào một câu hỏi để truy vấn ngay tập dữ liệu hiện tại"
-        >
+        <SectionCard title="Gợi ý câu hỏi phân tích" subtitle="Nhấn vào một câu hỏi để truy vấn ngay tập dữ liệu hiện tại">
           <div className="space-y-2">
             {SUGGESTED_PROMPTS.map((prompt) => (
               <button
@@ -173,12 +147,12 @@ export function AssistantPage() {
           </div>
         </SectionCard>
 
-        <SectionCard title="Nguyên tắc minh bạch dữ liệu">
+        <SectionCard title="Nguyên tắc phân tích">
           <ul className="space-y-2 text-xs text-slate-600 leading-relaxed list-disc pl-4">
-            <li>Trả lời hoàn toàn dựa trên bản ghi nhà sáng tạo, video, sản phẩm và lịch sử đã thu thập.</li>
-            <li>Không bao giờ suy đoán GMV hoặc giá booking cho các kênh chưa có dữ liệu thương mại.</li>
-            <li>Phân biệt rõ ER tổng hợp và ER trung vị video.</li>
-            <li>Thông báo rõ trạng thái "Chưa thu thập" với các chỉ số bị thiếu.</li>
+            <li>Chỉ sử dụng hồ sơ, video, lượt xem, tương tác và lịch sử follower đã thu thập.</li>
+            <li>Không suy đoán các chỉ số không có trong dữ liệu.</li>
+            <li>Phân biệt rõ ER tổng hợp, ER trung bình và ER trung vị video.</li>
+            <li>Báo rõ khi kênh chưa đủ lịch sử để tính tăng trưởng.</li>
           </ul>
         </SectionCard>
       </div>

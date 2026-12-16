@@ -207,7 +207,7 @@ export function SaveToShortlistModal({
                   rows={2}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="Lý do phù hợp với brief, mức GPM mục tiêu hoặc hướng tiếp cận..."
+                  placeholder="Lý do phù hợp với brief, ngành hàng hoặc hướng tiếp cận..."
                   className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                 />
               </div>

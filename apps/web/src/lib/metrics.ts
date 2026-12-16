@@ -91,22 +91,6 @@ export const METRIC_DEFINITIONS: Record<string, MetricDefinitionDoc> = {
     unit: '%',
     missingBehavior: 'Trả về rỗng khi có ít hơn 2 bản ghi hoặc follower ban đầu ≤ 0.',
   },
-  gmv_30d: {
-    id: 'gmv_30d',
-    name: 'GMV 30 ngày',
-    sourceType: 'source_provided',
-    formula: 'Tổng doanh thu trực tiếp từ dữ liệu TikTok Shop (không bao giờ suy đoán từ lượt xem hay lượt thích)',
-    unit: 'USD',
-    missingBehavior: 'Hiển thị "Chưa thu thập" khi nhà sáng tạo chưa có dữ liệu thương mại.',
-  },
-  gpm: {
-    id: 'gpm',
-    name: 'GPM (Doanh thu trên mỗi 1.000 lượt xem)',
-    sourceType: 'source_provided',
-    formula: 'GMV từ dữ liệu thương mại trên mỗi 1.000 lượt hiển thị video/LIVE',
-    unit: 'VNĐ / 1k lượt xem',
-    missingBehavior: 'Hiển thị "Chưa khả dụng" khi chưa có dữ liệu kết nối thương mại.',
-  },
   creator_tier: {
     id: 'creator_tier',
     name: 'Phân hạng KOL/KOC (Level)',
@@ -114,14 +98,6 @@ export const METRIC_DEFINITIONS: Record<string, MetricDefinitionDoc> = {
     formula: 'Mega KOL (≥1M) · Macro KOL (500K–1M) · Mid-Tier (200K–500K) · Micro KOC (50K–200K) · Nano KOC (<50K)',
     unit: 'cấp độ',
     missingBehavior: 'Luôn xác định trực tiếp từ số follower ghi nhận mới nhất.',
-  },
-  cpm_reference: {
-    id: 'cpm_reference',
-    name: 'CPM tham khảo (Chi phí / 1.000 lượt xem)',
-    sourceType: 'calculated',
-    formula: 'Giá booking tham khảo xác thực / Lượt xem trung bình × 1.000',
-    unit: 'VNĐ / 1k lượt xem',
-    missingBehavior: 'Trả về rỗng nếu thiếu báo giá xác thực hoặc lượt xem trung bình ≤ 0.',
   },
 };
 

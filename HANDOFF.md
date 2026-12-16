@@ -33,6 +33,7 @@ Cập nhật: **2026-12-11** (phiên đầu tiên trên Linux).
 - Phân tích crawl-field và quyết định xử lý field thiếu: xem
   [`docs/18-creatorpulse-migration-and-dtk-capability.md`](docs/18-creatorpulse-migration-and-dtk-capability.md).
 - Trang Dữ liệu có thêm nút đồng bộ dtk local (admin) + bảng kiểm toán coverage thật.
+- **Đơn giản hoá UI**: ẩn toàn bộ field thương mại/nhân khẩu học/sản phẩm/cửa hàng/booking (dtk không crawl được); web chỉ hiển thị dữ liệu công khai TikTok (hồ sơ, video, tương tác, ER, lịch sử follower, tăng trưởng, tier, hashtag) + shortlist/campaign workflow. Chi tiết: `docs/18` §9.
 - **Tài liệu chờ implement**: [`docs/19-external-data-providers.md`](docs/19-external-data-providers.md) +
   [`specs/07-external-data-providers.md`](specs/07-external-data-providers.md) — thiết kế provider
   commerce/audience bên ngoài (official TikTok Shop API, TokConnect/Kalodata/FastMoss/EchoTik,

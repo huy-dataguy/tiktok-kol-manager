@@ -17,7 +17,6 @@ import {
   formatCompactNumber,
   formatPercent,
   formatShortDate,
-  formatVnd,
   METRIC_DEFINITIONS,
 } from '../lib/metrics';
 import type { OverviewResponse } from '../shared/types';
@@ -91,12 +90,11 @@ export function OverviewPage({
 
   return (
     <div className="space-y-6">
-      {/* KPI Row — strictly backed by collected dataset counts */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
           label="Tổng KOL/KOC đã thu thập"
           value={data.totals.creators.toLocaleString('vi-VN')}
-          subtext={`${data.totals.liveReadyCreators} sẵn sàng LIVE · ${data.totals.commerceEnabledCreators} có GMV Shop`}
+          subtext={`${data.categoryDistribution.length} ngành hàng · ${data.freshness.freshCreators} kênh dữ liệu mới`}
         />
         <MetricCard
           label="Tổng video đã lập chỉ mục"
@@ -104,32 +102,31 @@ export function OverviewPage({
           subtext="Đủ lượt xem, thích, bình luận & chia sẻ"
         />
         <MetricCard
-          label="Sản phẩm quảng bá"
-          value={data.totals.products.toLocaleString('vi-VN')}
-          subtext={`Thuộc ${data.totals.stores} thương hiệu & cửa hàng VN`}
-        />
-        <MetricCard
           label="Bản ghi lịch sử"
           value={data.totals.snapshots.toLocaleString('vi-VN')}
           subtext={`Cập nhật gần nhất ${formatShortDate(data.freshness.latestCollectionAt)}`}
         />
+        <MetricCard
+          label="Ngành hàng đang theo dõi"
+          value={data.categoryDistribution.length.toString()}
+          subtext={`${data.tierDistribution.length} cấp độ KOL/KOC · ${data.freshness.recentCreators + data.freshness.staleCreators} kênh cần cập nhật`}
+        />
       </div>
 
-      {/* 5-Level KOL/KOC Ecosystem Strip for Enterprise Brands */}
       <SectionCard
         title="Hệ sinh thái KOL/KOC theo cấp độ (5 Level)"
-        subtitle="Phân tầng nhà sáng tạo từ Mega KOL đến Nano KOC — nhấn vào từng cấp độ để mở bộ lọc tương ứng"
+        subtitle="Phân tầng theo quy mô follower — nhấn vào từng cấp độ để lọc nhanh"
         action={
           <button
             type="button"
             onClick={() =>
               onOpenDiscoverPreset
-                ? onOpenDiscoverPreset({ liveOnly: true, sortBy: 'gmv30dUsd', sortDir: 'desc' })
+                ? onOpenDiscoverPreset({ sortBy: 'aggregateEr', sortDir: 'desc' })
                 : onNavigate('discover')
             }
             className="text-xs font-medium text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
           >
-            Xem kênh LIVE bán hàng
+            Khám phá theo ER
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         }
@@ -142,9 +139,7 @@ export function OverviewPage({
                 key={row.tier}
                 type="button"
                 onClick={() =>
-                  onOpenDiscoverPreset
-                    ? onOpenDiscoverPreset({ tier: row.tier })
-                    : onNavigate('discover')
+                  onOpenDiscoverPreset ? onOpenDiscoverPreset({ tier: row.tier }) : onNavigate('discover')
                 }
                 className="text-left rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-blue-300 transition-colors p-3.5 group cursor-pointer"
               >
@@ -152,9 +147,7 @@ export function OverviewPage({
                   <span className="text-xs font-semibold text-slate-900 group-hover:text-blue-700">
                     {meta.label}
                   </span>
-                  <span className="font-mono tabular-nums text-[11px] text-slate-500">
-                    {meta.range}
-                  </span>
+                  <span className="font-mono tabular-nums text-[11px] text-slate-500">{meta.range}</span>
                 </div>
                 <div className="mt-2 flex items-baseline gap-1.5">
                   <span className="font-mono tabular-nums text-xl font-semibold text-slate-900">
@@ -170,9 +163,9 @@ export function OverviewPage({
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>Sẵn sàng LIVE</span>
+                    <span>View trung bình</span>
                     <span className="font-mono tabular-nums font-medium text-slate-900">
-                      {row.liveReadyCount} kênh
+                      {formatCompactNumber(row.avgViews)}
                     </span>
                   </div>
                 </div>
@@ -182,11 +175,10 @@ export function OverviewPage({
         </div>
       </SectionCard>
 
-      {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <SectionCard
           title="Xu hướng tổng tệp Follower theo dõi"
-          subtitle="Tổng lượt theo dõi (triệu) qua các bản ghi lịch sử định kỳ hàng tuần"
+          subtitle="Tổng lượt theo dõi (triệu) qua các bản ghi lịch sử định kỳ"
           className="lg:col-span-7"
         >
           <div className="h-[260px] w-full">
@@ -199,36 +191,13 @@ export function OverviewPage({
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis
-                  dataKey="date"
-                  tick={{ fontSize: 11, fill: '#64748B' }}
-                  axisLine={{ stroke: '#CBD5E1' }}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={{ fontSize: 11, fill: '#64748B' }}
-                  axisLine={false}
-                  tickLine={false}
-                  unit="M"
-                  width={48}
-                />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={{ stroke: '#CBD5E1' }} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} unit="M" width={48} />
                 <Tooltip
                   formatter={(value: unknown) => [`${value}M follower`, 'Tổng tiếp cận']}
-                  contentStyle={{
-                    backgroundColor: '#0B1628',
-                    border: 'none',
-                    borderRadius: '6px',
-                    color: '#F8FAFC',
-                    fontSize: '12px',
-                  }}
+                  contentStyle={{ backgroundColor: '#0B1628', border: 'none', borderRadius: '6px', color: '#F8FAFC', fontSize: '12px' }}
                 />
-                <Area
-                  type="monotone"
-                  dataKey="followersM"
-                  stroke="#2563EB"
-                  strokeWidth={2}
-                  fill="url(#followersFill)"
-                />
+                <Area type="monotone" dataKey="followersM" stroke="#2563EB" strokeWidth={2} fill="url(#followersFill)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -246,7 +215,7 @@ export function OverviewPage({
               onClick={() => onNavigate('data')}
               className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center gap-1"
             >
-              Xem kiểm toán dữ liệu
+              Quản lý dữ liệu
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -259,36 +228,13 @@ export function OverviewPage({
         >
           <div className="h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={categoryChartData}
-                layout="vertical"
-                margin={{ top: 4, right: 20, left: 4, bottom: 4 }}
-              >
+              <BarChart data={categoryChartData} layout="vertical" margin={{ top: 4, right: 20, left: 4, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
-                <XAxis
-                  type="number"
-                  allowDecimals={false}
-                  tick={{ fontSize: 11, fill: '#64748B' }}
-                  axisLine={{ stroke: '#CBD5E1' }}
-                  tickLine={false}
-                />
-                <YAxis
-                  type="category"
-                  dataKey="categoryLabel"
-                  width={142}
-                  tick={{ fontSize: 11, fill: '#334155' }}
-                  axisLine={false}
-                  tickLine={false}
-                />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#64748B' }} axisLine={{ stroke: '#CBD5E1' }} tickLine={false} />
+                <YAxis type="category" dataKey="categoryLabel" width={142} tick={{ fontSize: 11, fill: '#334155' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value: unknown) => [`${value} nhà sáng tạo`, 'Số lượng']}
-                  contentStyle={{
-                    backgroundColor: '#0B1628',
-                    border: 'none',
-                    borderRadius: '6px',
-                    color: '#F8FAFC',
-                    fontSize: '12px',
-                  }}
+                  contentStyle={{ backgroundColor: '#0B1628', border: 'none', borderRadius: '6px', color: '#F8FAFC', fontSize: '12px' }}
                 />
                 <Bar dataKey="creatorCount" fill="#1E3A8A" radius={[0, 4, 4, 0]} barSize={18} />
               </BarChart>
@@ -308,18 +254,13 @@ export function OverviewPage({
         </SectionCard>
       </div>
 
-      {/* Rankings Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <SectionCard
           title="Top nhà sáng tạo theo Follower"
           subtitle="Xếp hạng theo số lượt theo dõi mới nhất được ghi nhận"
           noPadding
           action={
-            <button
-              type="button"
-              onClick={() => onNavigate('discover')}
-              className="text-xs font-medium text-blue-600 hover:text-blue-800"
-            >
+            <button type="button" onClick={() => onNavigate('discover')} className="text-xs font-medium text-blue-600 hover:text-blue-800">
               Xem tất cả
             </button>
           }
@@ -331,23 +272,17 @@ export function OverviewPage({
                   <th className="py-2.5 pl-5 pr-3">Nhà sáng tạo</th>
                   <th className="py-2.5 px-3 text-right">Follower</th>
                   <th className="py-2.5 px-3 text-right">ER tổng hợp</th>
-                  <th className="py-2.5 pl-3 pr-5 text-right">GMV 30 ngày</th>
+                  <th className="py-2.5 pl-3 pr-5 text-right">Tăng 30 ngày</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {data.topCreatorsByFollowers.map((creator) => (
                   <tr key={creator.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-2.5 pl-5 pr-3">
-                      <button
-                        type="button"
-                        onClick={() => onSelectCreator(creator.id)}
-                        className="flex items-center gap-3 text-left group focus-visible:outline-none focus-visible:underline"
-                      >
+                      <button type="button" onClick={() => onSelectCreator(creator.id)} className="flex items-center gap-3 text-left group">
                         <CreatorAvatar src={creator.avatarUrl} name={creator.displayName} size="sm" />
                         <div className="min-w-0">
-                          <div className="font-medium text-slate-900 group-hover:text-blue-600 truncate">
-                            {creator.displayName}
-                          </div>
+                          <div className="font-medium text-slate-900 group-hover:text-blue-600 truncate">{creator.displayName}</div>
                           <div className="text-xs text-slate-500 truncate">
                             {translateTier(creator.computed.tier)} · {translateCategory(creator.mainCategory)}
                           </div>
@@ -360,11 +295,11 @@ export function OverviewPage({
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700">
                       {formatPercent(creator.computed.aggregateEr)}
                     </td>
-                    <td className="py-2.5 pl-3 pr-5 text-right font-mono tabular-nums whitespace-nowrap">
-                      {creator.commerce.gmv30dUsd !== null ? (
-                        <span className="text-slate-900">{formatVnd(creator.commerce.gmv30dUsd)}</span>
+                    <td className="py-2.5 pl-3 pr-5 text-right font-mono tabular-nums text-slate-700">
+                      {creator.computed.followerGrowthRate30d !== null ? (
+                        <span className="text-emerald-700">{formatPercent(creator.computed.followerGrowthRate30d, true)}</span>
                       ) : (
-                        <span className="text-xs text-slate-400 font-sans">Chưa thu thập</span>
+                        <span className="text-xs text-slate-400 font-sans">Chưa đủ lịch sử</span>
                       )}
                     </td>
                   </tr>
@@ -379,11 +314,7 @@ export function OverviewPage({
           subtitle={METRIC_DEFINITIONS.aggregate_er.formula}
           noPadding
           action={
-            <button
-              type="button"
-              onClick={() => onNavigate('analytics')}
-              className="text-xs font-medium text-blue-600 hover:text-blue-800"
-            >
+            <button type="button" onClick={() => onNavigate('analytics')} className="text-xs font-medium text-blue-600 hover:text-blue-800">
               Mở phân tích
             </button>
           }
@@ -402,16 +333,10 @@ export function OverviewPage({
                 {data.topCreatorsByEngagement.map((creator) => (
                   <tr key={creator.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-2.5 pl-5 pr-3">
-                      <button
-                        type="button"
-                        onClick={() => onSelectCreator(creator.id)}
-                        className="flex items-center gap-3 text-left group focus-visible:outline-none focus-visible:underline"
-                      >
+                      <button type="button" onClick={() => onSelectCreator(creator.id)} className="flex items-center gap-3 text-left group">
                         <CreatorAvatar src={creator.avatarUrl} name={creator.displayName} size="sm" />
                         <div className="min-w-0">
-                          <div className="font-medium text-slate-900 group-hover:text-blue-600 truncate">
-                            {creator.displayName}
-                          </div>
+                          <div className="font-medium text-slate-900 group-hover:text-blue-600 truncate">{creator.displayName}</div>
                           <div className="text-xs text-slate-500 truncate">
                             {translateTier(creator.computed.tier)} · {translateCategory(creator.mainCategory)}
                           </div>
@@ -426,9 +351,7 @@ export function OverviewPage({
                     </td>
                     <td className="py-2.5 pl-3 pr-5 text-right font-mono tabular-nums text-slate-700">
                       {creator.computed.followerGrowthRate30d !== null ? (
-                        <span className="text-emerald-700">
-                          {formatPercent(creator.computed.followerGrowthRate30d, true)}
-                        </span>
+                        <span className="text-emerald-700">{formatPercent(creator.computed.followerGrowthRate30d, true)}</span>
                       ) : (
                         <span className="text-xs text-slate-400 font-sans">Chưa đủ lịch sử</span>
                       )}
@@ -441,7 +364,6 @@ export function OverviewPage({
         </SectionCard>
       </div>
 
-      {/* Top Videos + Recently Updated */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <SectionCard
           title="Top video theo lượt xem"
@@ -463,17 +385,12 @@ export function OverviewPage({
                 {data.topVideosByViews.map((video) => (
                   <tr key={video.id} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-2.5 pl-5 pr-3 max-w-sm">
-                      <button
-                        type="button"
-                        onClick={() => onSelectCreator(video.creatorId)}
-                        className="text-left group focus-visible:outline-none"
-                      >
+                      <button type="button" onClick={() => onSelectCreator(video.creatorId)} className="text-left group">
                         <div className="text-sm text-slate-900 group-hover:text-blue-600 line-clamp-1 font-medium">
                           {video.caption}
                         </div>
                         <div className="text-xs text-slate-500 mt-0.5">
                           @{video.creatorUsername} · {formatShortDate(video.publishedAt)}
-                          {video.isShopVideo ? ' · Gắn giỏ hàng' : ''}
                         </div>
                       </button>
                     </td>
@@ -501,20 +418,11 @@ export function OverviewPage({
         >
           <div className="divide-y divide-slate-100">
             {data.recentlyUpdatedCreators.map((creator) => (
-              <div
-                key={creator.id}
-                className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors"
-              >
-                <button
-                  type="button"
-                  onClick={() => onSelectCreator(creator.id)}
-                  className="flex items-center gap-3 min-w-0 text-left group"
-                >
+              <div key={creator.id} className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors">
+                <button type="button" onClick={() => onSelectCreator(creator.id)} className="flex items-center gap-3 min-w-0 text-left group">
                   <CreatorAvatar src={creator.avatarUrl} name={creator.displayName} size="sm" />
                   <div className="min-w-0">
-                    <div className="text-sm font-medium text-slate-900 group-hover:text-blue-600 truncate">
-                      {creator.displayName}
-                    </div>
+                    <div className="text-sm font-medium text-slate-900 group-hover:text-blue-600 truncate">{creator.displayName}</div>
                     <div className="text-xs text-slate-500 truncate">
                       @{creator.username} · {formatShortDate(creator.provenance.lastUpdatedAt)}
                     </div>

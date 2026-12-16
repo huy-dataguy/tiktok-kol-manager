@@ -202,24 +202,8 @@ export default function App() {
               initialPreset={discoverPreset}
               onPresetConsumed={() => setDiscoverPreset(null)}
             />
-          ) : route.key === 'products' ? (
-            <AnalyticsPage
-              onSelectCreator={openCreatorProfile}
-              initialTab="products"
-              focusSection="products"
-            />
-          ) : route.key === 'brands' ? (
-            <AnalyticsPage
-              onSelectCreator={openCreatorProfile}
-              initialTab="products"
-              focusSection="stores"
-            />
           ) : route.key === 'analytics' ? (
-            <AnalyticsPage
-              onSelectCreator={openCreatorProfile}
-              initialTab="creators"
-              focusSection="products"
-            />
+            <AnalyticsPage onSelectCreator={openCreatorProfile} initialTab="creators" />
           ) : route.key === 'compare' ? (
             <ComparePage initialIds={compareIds} onSelectCreator={openCreatorProfile} />
           ) : route.key === 'shortlists' ? (

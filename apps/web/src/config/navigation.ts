@@ -1,8 +1,6 @@
 export type RouteKey =
   | 'overview'
   | 'discover'
-  | 'products'
-  | 'brands'
   | 'campaigns'
   | 'analytics'
   | 'shortlists'
@@ -14,8 +12,6 @@ export type RouteKey =
 export type NavIconName =
   | 'LayoutDashboard'
   | 'Compass'
-  | 'Package'
-  | 'Store'
   | 'BriefcaseBusiness'
   | 'ChartNoAxesCombined'
   | 'Bookmark'
@@ -55,28 +51,12 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     description: 'Tìm kiếm và lọc nhà sáng tạo TikTok',
   },
   {
-    key: 'products',
-    label: 'Sản phẩm',
-    compactLabel: 'Sản phẩm',
-    path: '/products',
-    icon: 'Package',
-    description: 'Phân tích sản phẩm bán chạy trên TikTok Shop',
-  },
-  {
-    key: 'brands',
-    label: 'Cửa hàng',
-    compactLabel: 'Cửa hàng',
-    path: '/brands',
-    icon: 'Store',
-    description: 'Thương hiệu và cửa hàng TikTok Shop hợp tác',
-  },
-  {
     key: 'campaigns',
     label: 'Chiến dịch',
     compactLabel: 'Chiến dịch',
     path: '/campaigns',
     icon: 'BriefcaseBusiness',
-    description: 'Lập kế hoạch và quản lý danh sách booking',
+    description: 'Lập kế hoạch và theo dõi danh sách chiến dịch',
   },
   {
     key: 'analytics',
@@ -96,7 +76,7 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
   },
   {
     key: 'assistant',
-    label: 'Trợ lý AI',
+    label: 'Trợ lý',
     compactLabel: 'AI',
     path: '/assistant',
     icon: 'Sparkles',
@@ -108,21 +88,19 @@ export const PRIMARY_NAV_ITEMS: PrimaryNavItem[] = [
     compactLabel: 'Dữ liệu',
     path: '/data',
     icon: 'Database',
-    description: 'Quản lý năng lực thu thập và nhập dữ liệu',
+    description: 'Đồng bộ dữ liệu dtk và nhập hồ sơ',
   },
 ];
 
 export const ROUTE_LABELS: Record<RouteKey, string> = {
   overview: 'Tổng quan',
   discover: 'Khám phá nhà sáng tạo',
-  products: 'Phân tích sản phẩm',
-  brands: 'Thương hiệu & Cửa hàng',
   campaigns: 'Quản lý chiến dịch',
   analytics: 'Phân tích chuyên sâu',
   shortlists: 'Danh sách đã lưu',
   compare: 'So sánh nhà sáng tạo',
-  assistant: 'Trợ lý nghiên cứu AI',
-  data: 'Quản lý dữ liệu & Năng lực hệ thống',
+  assistant: 'Trợ lý phân tích',
+  data: 'Quản lý dữ liệu',
   settings: 'Cài đặt',
 };
 
@@ -131,16 +109,12 @@ const PATH_TO_KEY: Record<string, RouteKey> = {
   '/overview': 'overview',
   '/discover': 'discover',
   '/creators': 'discover',
-  '/products': 'products',
-  '/brands': 'brands',
-  '/shops': 'brands',
   '/campaigns': 'campaigns',
   '/analytics': 'analytics',
   '/shortlists': 'shortlists',
   '/compare': 'compare',
   '/assistant': 'assistant',
   '/data': 'data',
-  '/integrations': 'data',
   '/settings': 'settings',
 };
 
@@ -161,6 +135,9 @@ export function parseUrlToRoute(pathname: string, search = ''): ParsedRoute {
       creatorId: decodeURIComponent(creatorMatch[1]),
       openNewCampaign: false,
     };
+  }
+  if (['/products', '/brands', '/shops'].includes(normalized)) {
+    return { key: 'analytics', creatorId: null, openNewCampaign: false };
   }
 
   const key = PATH_TO_KEY[normalized] ?? 'overview';
@@ -183,10 +160,6 @@ export function buildRoutePath(
       return '/';
     case 'discover':
       return '/discover';
-    case 'products':
-      return '/products';
-    case 'brands':
-      return '/brands';
     case 'campaigns':
       return options?.openNewCampaign ? '/campaigns?new=1' : '/campaigns';
     case 'analytics':
